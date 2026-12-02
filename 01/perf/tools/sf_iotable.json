@@ -1,0 +1,573 @@
+{
+ "source": "/home/claude/csf/species-rs/src/iosurface.rs",
+ "classes": [
+  "Console",
+  "Credentials",
+  "Entropy",
+  "Environment",
+  "FileSystem",
+  "Memory",
+  "Network",
+  "Process",
+  "Time"
+ ],
+ "names": {
+  "__builtin_bswap16": [],
+  "__builtin_bswap32": [],
+  "__builtin_bswap64": [],
+  "__builtin_clz": [],
+  "__builtin_ctz": [],
+  "__builtin_expect": [],
+  "__builtin_isinf": [],
+  "__builtin_isnan": [],
+  "__builtin_popcount": [],
+  "__builtin_va_arg": [],
+  "__builtin_va_copy": [],
+  "__builtin_va_end": [],
+  "__builtin_va_start": [],
+  "_exit": [
+   "io.proc"
+  ],
+  "_longjmp": [
+   "io.proc"
+  ],
+  "_setjmp": [
+   "io.proc"
+  ],
+  "abort": [
+   "io.proc"
+  ],
+  "abs": [],
+  "accept": [
+   "io.net"
+  ],
+  "access": [
+   "io.file"
+  ],
+  "acos": [],
+  "arc4random": [
+   "rand"
+  ],
+  "asin": [],
+  "atan": [],
+  "atan2": [],
+  "atexit": [
+   "io.proc"
+  ],
+  "atoi": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "atol": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "atoll": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "bind": [
+   "io.net"
+  ],
+  "brk": [
+   "alloc"
+  ],
+  "bsearch": [
+   "reads.arg"
+  ],
+  "calloc": [
+   "alloc"
+  ],
+  "ceil": [],
+  "chdir": [
+   "io.env"
+  ],
+  "chmod": [
+   "io.file"
+  ],
+  "clock": [
+   "io.time"
+  ],
+  "clock_gettime": [
+   "io.time"
+  ],
+  "close": [
+   "io.file"
+  ],
+  "closedir": [
+   "io.file"
+  ],
+  "connect": [
+   "io.net"
+  ],
+  "copysign": [],
+  "cos": [],
+  "cosh": [],
+  "crypt": [
+   "io.cred",
+   "io.env"
+  ],
+  "div": [],
+  "execv": [
+   "io.proc"
+  ],
+  "execve": [
+   "io.proc"
+  ],
+  "execvp": [
+   "io.proc"
+  ],
+  "exit": [
+   "io.proc"
+  ],
+  "exp": [],
+  "fabs": [],
+  "fclose": [
+   "io.file"
+  ],
+  "fflush": [
+   "io.file"
+  ],
+  "fgets": [
+   "io.file"
+  ],
+  "floor": [],
+  "fmod": [],
+  "fopen": [
+   "io.file"
+  ],
+  "fork": [
+   "io.proc"
+  ],
+  "fprintf": [
+   "io.console"
+  ],
+  "fputs": [
+   "io.file"
+  ],
+  "fread": [
+   "io.file"
+  ],
+  "free": [
+   "free"
+  ],
+  "frexp": [],
+  "fscanf": [
+   "io.console"
+  ],
+  "fseek": [
+   "io.file"
+  ],
+  "fstat": [
+   "io.file"
+  ],
+  "ftell": [
+   "io.file"
+  ],
+  "fwrite": [
+   "io.file"
+  ],
+  "getaddrinfo": [
+   "io.net"
+  ],
+  "getchar": [
+   "io.console"
+  ],
+  "getcwd": [
+   "io.env"
+  ],
+  "getenv": [
+   "io.cred",
+   "io.env"
+  ],
+  "gethostbyname": [
+   "io.net"
+  ],
+  "getpass": [
+   "io.cred",
+   "io.env"
+  ],
+  "getpid": [
+   "io.env"
+  ],
+  "getpwnam": [
+   "io.cred",
+   "io.env"
+  ],
+  "getpwuid": [
+   "io.cred",
+   "io.env"
+  ],
+  "getrandom": [
+   "rand"
+  ],
+  "getspnam": [
+   "io.cred",
+   "io.env"
+  ],
+  "gettimeofday": [
+   "io.time"
+  ],
+  "getuid": [
+   "io.env"
+  ],
+  "gmtime": [
+   "io.time"
+  ],
+  "isalnum": [],
+  "isalpha": [],
+  "isblank": [],
+  "iscntrl": [],
+  "isdigit": [],
+  "isfinite": [],
+  "isgraph": [],
+  "isinf": [],
+  "islower": [],
+  "isnan": [],
+  "isprint": [],
+  "ispunct": [],
+  "isspace": [],
+  "isupper": [],
+  "isxdigit": [],
+  "kill": [
+   "io.proc"
+  ],
+  "labs": [],
+  "ldexp": [],
+  "ldiv": [],
+  "listen": [
+   "io.net"
+  ],
+  "llabs": [],
+  "lldiv": [],
+  "localeconv": [
+   "reads.arg"
+  ],
+  "localtime": [
+   "io.time"
+  ],
+  "log": [],
+  "log10": [],
+  "log2": [],
+  "longjmp": [
+   "io.proc"
+  ],
+  "lseek": [
+   "io.file"
+  ],
+  "lstat": [
+   "io.file"
+  ],
+  "malloc": [
+   "alloc"
+  ],
+  "memccpy": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "memchr": [
+   "reads.arg"
+  ],
+  "memcmp": [
+   "reads.arg"
+  ],
+  "memcpy": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "memmove": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "memrchr": [
+   "reads.arg"
+  ],
+  "memset": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "mkdir": [
+   "io.file"
+  ],
+  "mmap": [
+   "alloc"
+  ],
+  "modf": [],
+  "munmap": [
+   "free"
+  ],
+  "nan": [],
+  "nanosleep": [
+   "io.time"
+  ],
+  "open": [
+   "io.file"
+  ],
+  "openat": [
+   "io.file"
+  ],
+  "opendir": [
+   "io.file"
+  ],
+  "perror": [
+   "io.console"
+  ],
+  "poll": [
+   "io.net"
+  ],
+  "pow": [],
+  "printf": [
+   "io.console"
+  ],
+  "pthread_create": [
+   "io.proc"
+  ],
+  "putchar": [
+   "io.console"
+  ],
+  "putenv": [
+   "io.env"
+  ],
+  "puts": [
+   "io.console"
+  ],
+  "qsort": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "raise": [
+   "io.proc"
+  ],
+  "rand": [
+   "rand"
+  ],
+  "random": [
+   "rand"
+  ],
+  "read": [
+   "io.file"
+  ],
+  "readdir": [
+   "io.file"
+  ],
+  "realloc": [
+   "alloc",
+   "free"
+  ],
+  "recv": [
+   "io.net"
+  ],
+  "recvfrom": [
+   "io.net"
+  ],
+  "remove": [
+   "io.file"
+  ],
+  "rename": [
+   "io.file"
+  ],
+  "rmdir": [
+   "io.file"
+  ],
+  "round": [],
+  "sbrk": [
+   "alloc"
+  ],
+  "scanf": [
+   "io.console"
+  ],
+  "secure_getenv": [
+   "io.cred",
+   "io.env"
+  ],
+  "select": [
+   "io.net"
+  ],
+  "send": [
+   "io.net"
+  ],
+  "sendto": [
+   "io.net"
+  ],
+  "setenv": [
+   "io.env"
+  ],
+  "setjmp": [
+   "io.proc"
+  ],
+  "setlocale": [
+   "io.env"
+  ],
+  "setsockopt": [
+   "io.net"
+  ],
+  "siglongjmp": [
+   "io.proc"
+  ],
+  "signal": [
+   "io.proc"
+  ],
+  "signbit": [],
+  "sigsetjmp": [
+   "io.proc"
+  ],
+  "sin": [],
+  "sinh": [],
+  "sleep": [
+   "io.time"
+  ],
+  "snprintf": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "socket": [
+   "io.net"
+  ],
+  "sprintf": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "sqrt": [],
+  "srand": [
+   "rand"
+  ],
+  "stat": [
+   "io.file"
+  ],
+  "stpcpy": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strcat": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strchr": [
+   "reads.arg"
+  ],
+  "strcmp": [
+   "reads.arg"
+  ],
+  "strcoll": [
+   "reads.arg"
+  ],
+  "strcpy": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strcspn": [
+   "reads.arg"
+  ],
+  "strdup": [
+   "alloc"
+  ],
+  "strlen": [
+   "reads.arg"
+  ],
+  "strncat": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strncmp": [
+   "reads.arg"
+  ],
+  "strncpy": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strndup": [
+   "alloc"
+  ],
+  "strnlen": [
+   "reads.arg"
+  ],
+  "strpbrk": [
+   "reads.arg"
+  ],
+  "strrchr": [
+   "reads.arg"
+  ],
+  "strspn": [
+   "reads.arg"
+  ],
+  "strstr": [
+   "reads.arg"
+  ],
+  "strtod": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtof": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtok": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtol": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtold": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtoll": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtoul": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strtoull": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "strxfrm": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "system": [
+   "io.proc"
+  ],
+  "tan": [],
+  "tanh": [],
+  "time": [
+   "io.time"
+  ],
+  "toascii": [],
+  "tolower": [],
+  "toupper": [],
+  "trunc": [],
+  "unlink": [
+   "io.file"
+  ],
+  "unsetenv": [
+   "io.env"
+  ],
+  "usleep": [
+   "io.time"
+  ],
+  "va_copy": [],
+  "va_end": [],
+  "va_start": [],
+  "vfork": [
+   "io.proc"
+  ],
+  "vsnprintf": [
+   "reads.arg",
+   "writes.arg"
+  ],
+  "wait": [
+   "io.proc"
+  ],
+  "waitpid": [
+   "io.proc"
+  ],
+  "write": [
+   "io.file"
+  ]
+ }
+}

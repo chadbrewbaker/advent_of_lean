@@ -1,0 +1,75 @@
+== Day 1 tricks, Apple M2 Ultra, Tue Dec  1 12:50:20 CST 2026
+cc -O3 -mcpu=apple-m2 (Apple clang version 21.0.0 (clang-2100.1.1.101))
+
+== 1. versions and phases (hardware counters, min of 9 repeats)
+bytes 7880, IDs 1970
+  v7  baseline (umov IDs, memset, v6 scan)       51261734 317759715 ok
+  v10 trick 2: zero in the merge                 51261734 317759715 ok
+  v11 trick 3: offsets in vector, 64-bit moves   51261734 317759715 ok
+  v12 tricks 4+5: fused merge, vector select     51261734 317759715 ok
+  v13 trick 6: packed keys, 9-instr insert       51261734 317759715 ok
+  v14 trick 7: 4 x 16-bit tables                 51261734 317759715 ok
+  v15 trick 7: 2 x 16-bit tables                 51261734 317759715 ok
+  v16 trick 7: 8 byte tables, stride 1088        51261734 317759715 ok
+  v17 trick 8: pipelined counting                51261734 317759715 ok
+  v18 tricks 2-5, counting loop in assembly      51261734 317759715 ok
+all versions equal the Lean-proved answers (51261734, 317759715): yes
+random self-test, 6000 inputs x 10 versions against the general solver: 0 mismatches
+
+-- versions (min over 9 repeats of 20000 runs; cycles from hardware counters) --
+v7  baseline (umov IDs, memset, v6 scan)        21596.1 instr     4194.4 cycles    1285.8 ns   per run   (IPC 5.15; chk 0)
+v10 trick 2: zero in the merge                  21452.0 instr     4137.5 cycles    1244.2 ns   per run   (IPC 5.18; chk 0)
+v11 trick 3: offsets in vector, 64-bit moves    22930.4 instr     4084.2 cycles    1253.6 ns   per run   (IPC 5.61; chk 0)
+v12 tricks 4+5: fused merge, vector select      18330.1 instr     3035.9 cycles     930.8 ns   per run   (IPC 6.04; chk 0)
+v13 trick 6: packed keys, 9-instr insert        22552.1 instr     3727.3 cycles    1142.6 ns   per run   (IPC 6.05; chk 0)
+v14 trick 7: 4 x 16-bit tables                  17813.3 instr     2848.0 cycles     872.9 ns   per run   (IPC 6.25; chk 0)
+v15 trick 7: 2 x 16-bit tables                  17043.9 instr     2738.3 cycles     821.0 ns   per run   (IPC 6.22; chk 0)
+v16 trick 7: 8 byte tables, stride 1088         18326.9 instr     3000.5 cycles     898.3 ns   per run   (IPC 6.11; chk 0)
+v17 trick 8: pipelined counting                 18572.7 instr     2729.5 cycles     837.1 ns   per run   (IPC 6.80; chk 0)
+v18 tricks 2-5, counting loop in assembly       16604.9 instr     2953.7 cycles     902.2 ns   per run   (IPC 5.62; chk 0)
+
+-- trick 1: phases of v7 (each phase alone, same data) --
+v7 scan (block-skipping, scalar)                 6625.4 instr     1484.1 cycles     454.9 ns   per run   (IPC 4.46; chk 0)
+v7 merge + summaries                             2444.7 instr      369.6 cycles     111.0 ns   per run   (IPC 6.61; chk 0)
+v7 zero tables (memset 8 KB)                      660.1 instr      265.6 cycles      79.8 ns   per run   (IPC 2.49; chk 1)
+v7 count (parse + 1970 increments)              11905.5 instr     2129.7 cycles     654.9 ns   per run   (IPC 5.59; chk 1)
+
+-- trick 1: phases of v12 --
+v12 select (incl. 512 B copy)                     437.4 instr      127.4 cycles      39.0 ns   per run   (IPC 3.43; chk 0)
+v12   of which the copy                            41.4 instr       35.1 cycles      10.9 ns   per run   (IPC 1.18; chk 6)
+v12 merge + zero + summaries                     4428.0 instr      809.8 cycles     246.8 ns   per run   (IPC 5.47; chk 2)
+v12 count (parse + 1970 increments)             13380.6 instr     2080.2 cycles     633.8 ns   per run   (IPC 6.43; chk 1)
+empty call (harness overhead)                       3.0 instr        1.0 cycles       0.3 ns   per run   (IPC 3.00; chk 5)
+
+== 2. llvm-mca (static model) of each counting loop
+   _solve_v7     55 instr per 8 IDs   Block RThroughput 13.5   IPC 3.22
+   _solve_v12    61 instr per 8 IDs   Block RThroughput 16.0   IPC 2.83
+   _solve_v14    61 instr per 8 IDs   Block RThroughput 15.0   IPC 2.90
+   _solve_v15    61 instr per 8 IDs   Block RThroughput 13.3   IPC 3.20
+   _solve_v16    61 instr per 8 IDs   Block RThroughput 14.0   IPC 3.04
+   _solve_v17    54 instr per 8 IDs   Block RThroughput 15.0   IPC 3.47
+   _count_asm3: not found
+
+== 3. whole process (startup included), best of 5 x 40 runs
+       3170 µs   ./build/empty
+       3348 µs   ./build/day01_perf ../input.txt 1 answer
+       3353 µs   ./build/day01_fast ../input.txt
+       3270 µs   ./build/day01_fast_mmap ../input.txt
+   answers: 51261734 317759715 (read)   51261734 317759715 (mmap)
+   33864 bytes  build/day01_fast
+   33872 bytes  build/day01_fast_mmap
+   51384 bytes  build/day01_perf
+   16840 bytes  build/empty
+   dylibs of day01_fast: /usr/lib/libSystem.B.dylib 
+
+== 4. Lean: tricks 6 and 9
+✔ [8/10] Built Day01.Pack (2.2s)
+✔ [10/10] Built Day01.Updates (265ms)
+Build completed successfully (10 jobs).
+'Day01.Pack.net_eq_insK' depends on axioms: [propext, Quot.sound]
+'Day01.Pack.netMin_eq_insKMin' depends on axioms: [propext, Quot.sound]
+'Day01.Pack.topKey_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day01.Pack.botKey_wrap' depends on axioms: [propext, Quot.sound]
+'Day01.Updates.roofline_updates_input' depends on axioms: [propext, Quot.sound]
+
+== done Tue Dec  1 12:50:33 CST 2026

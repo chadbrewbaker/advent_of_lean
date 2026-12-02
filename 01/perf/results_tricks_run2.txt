@@ -1,0 +1,85 @@
+== Day 1 tricks, Apple M2 Ultra, Tue Dec  1 12:54:56 CST 2026
+cc -O3 -mcpu=apple-m2 (Apple clang version 21.0.0 (clang-2100.1.1.101))
+
+== 1. versions and phases (hardware counters, min of 9 repeats)
+bytes 7880, IDs 1970
+  v7  baseline (umov IDs, memset, v6 scan)       51261734 317759715 ok
+  v10 trick 2: zero in the merge                 51261734 317759715 ok
+  v11 trick 3: offsets in vector, 64-bit moves   51261734 317759715 ok
+  v12 tricks 4+5: fused merge, vector select     51261734 317759715 ok
+  v13 trick 6: packed keys, 9-instr insert       51261734 317759715 ok
+  v14 trick 7: 4 x 16-bit tables                 51261734 317759715 ok
+  v15 trick 7: 2 x 16-bit tables                 51261734 317759715 ok
+  v16 trick 7: 8 byte tables, stride 1088        51261734 317759715 ok
+  v17 trick 8: pipelined counting                51261734 317759715 ok
+  v18 tricks 2-5, counting loop in assembly      51261734 317759715 ok
+  v19 v17 + v15: pipelined, 2 x 16-bit tables    51261734 317759715 ok
+  v20 pipelined, 4 x 16-bit tables               51261734 317759715 ok
+  v21 pipelined, 1 x 16-bit table                51261734 317759715 ok
+all versions equal the Lean-proved answers (51261734, 317759715): yes
+random self-test, 6000 inputs x 13 versions against the general solver: 0 mismatches
+
+-- versions (min over 9 repeats of 20000 runs; cycles from hardware counters) --
+v7  baseline (umov IDs, memset, v6 scan)        21599.2 instr     4234.2 cycles    1270.6 ns   per run   (IPC 5.10; chk 0)
+v10 trick 2: zero in the merge                  21452.0 instr     4136.5 cycles    1268.0 ns   per run   (IPC 5.19; chk 0)
+v11 trick 3: offsets in vector, 64-bit moves    22929.2 instr     4079.8 cycles    1250.5 ns   per run   (IPC 5.62; chk 0)
+v12 tricks 4+5: fused merge, vector select      18328.9 instr     3026.8 cycles     924.8 ns   per run   (IPC 6.06; chk 0)
+v13 trick 6: packed keys, 9-instr insert        22552.4 instr     3728.8 cycles    1143.5 ns   per run   (IPC 6.05; chk 0)
+v14 trick 7: 4 x 16-bit tables                  17813.1 instr     2843.0 cycles     871.9 ns   per run   (IPC 6.27; chk 0)
+v15 trick 7: 2 x 16-bit tables                  17043.9 instr     2754.8 cycles     832.2 ns   per run   (IPC 6.19; chk 0)
+v16 trick 7: 8 byte tables, stride 1088         18327.3 instr     3003.3 cycles     914.1 ns   per run   (IPC 6.10; chk 0)
+v17 trick 8: pipelined counting                 18573.2 instr     2730.6 cycles     837.9 ns   per run   (IPC 6.80; chk 0)
+v18 tricks 2-5, counting loop in assembly       16604.9 instr     2954.2 cycles     881.0 ns   per run   (IPC 5.62; chk 0)
+v19 v17 + v15: pipelined, 2 x 16-bit tables     18269.3 instr     2569.1 cycles     785.5 ns   per run   (IPC 7.11; chk 0)
+v20 pipelined, 4 x 16-bit tables                19038.8 instr     2648.0 cycles     811.4 ns   per run   (IPC 7.19; chk 0)
+v21 pipelined, 1 x 16-bit table                 17390.8 instr     2489.7 cycles     762.1 ns   per run   (IPC 6.99; chk 0)
+
+-- trick 1: phases of v7 (each phase alone, same data) --
+v7 scan (block-skipping, scalar)                 6626.0 instr     1487.4 cycles     452.8 ns   per run   (IPC 4.45; chk 0)
+v7 merge + summaries                             2442.4 instr      366.8 cycles     112.0 ns   per run   (IPC 6.66; chk 0)
+v7 zero tables (memset 8 KB)                      659.4 instr      278.5 cycles      86.0 ns   per run   (IPC 2.37; chk 1)
+v7 count (parse + 1970 increments)              11906.4 instr     2129.9 cycles     654.1 ns   per run   (IPC 5.59; chk 1)
+
+-- trick 1: phases of v12 --
+v12 select (incl. 512 B copy)                     437.4 instr      127.8 cycles      39.1 ns   per run   (IPC 3.42; chk 0)
+v12   of which the copy                            41.4 instr       36.3 cycles      11.1 ns   per run   (IPC 1.14; chk 6)
+v12 merge + zero + summaries                     4425.4 instr      798.5 cycles     243.7 ns   per run   (IPC 5.54; chk 2)
+v12 count (parse + 1970 increments)             13380.6 instr     2080.6 cycles     635.2 ns   per run   (IPC 6.43; chk 1)
+
+-- trick 1: phases of v19 (select as v12) --
+v19 merge + zero + summaries (2 tables)          3209.4 instr      542.2 cycles     166.2 ns   per run   (IPC 5.92; chk 2)
+v19 count (pipelined, 16-bit)                   14600.6 instr     1883.7 cycles     577.1 ns   per run   (IPC 7.75; chk 1)
+empty call (harness overhead)                       3.0 instr        1.0 cycles       0.3 ns   per run   (IPC 3.01; chk 5)
+
+== 2. llvm-mca (static model) of each counting loop
+   _solve_v7     55 instr per 8 IDs   Block RThroughput 13.5   IPC 3.22
+   _solve_v12    61 instr per 8 IDs   Block RThroughput 16.0   IPC 2.83
+   _solve_v14    61 instr per 8 IDs   Block RThroughput 15.0   IPC 2.90
+   _solve_v15    61 instr per 8 IDs   Block RThroughput 13.3   IPC 3.20
+   _solve_v16    61 instr per 8 IDs   Block RThroughput 14.0   IPC 3.04
+   _solve_v17    54 instr per 8 IDs   Block RThroughput 15.0   IPC 3.47
+   _solve_v19    58 instr per 8 IDs   Block RThroughput 12.8   IPC 4.26
+   _solve_v20    58 instr per 8 IDs   Block RThroughput 14.0   IPC 3.91
+   _solve_v21    56 instr per 8 IDs   Block RThroughput 12.5   IPC 4.26
+
+== 3. whole process (startup included), best of 5 x 40 runs
+       3383 µs   ./build/empty
+       3651 µs   ./build/day01_perf ../input.txt 1 answer
+       3348 µs   ./build/day01_fast ../input.txt
+       3491 µs   ./build/day01_fast_mmap ../input.txt
+   answers: 51261734 317759715 (read)   51261734 317759715 (mmap)
+   33864 bytes  build/day01_fast
+   33872 bytes  build/day01_fast_mmap
+   51384 bytes  build/day01_perf
+   16840 bytes  build/empty
+   dylibs of day01_fast: /usr/lib/libSystem.B.dylib 
+
+== 4. Lean: tricks 6 and 9
+Build completed successfully (10 jobs).
+'Day01.Pack.net_eq_insK' depends on axioms: [propext, Quot.sound]
+'Day01.Pack.netMin_eq_insKMin' depends on axioms: [propext, Quot.sound]
+'Day01.Pack.topKey_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day01.Pack.botKey_wrap' depends on axioms: [propext, Quot.sound]
+'Day01.Updates.roofline_updates_input' depends on axioms: [propext, Quot.sound]
+
+== done Tue Dec  1 12:55:07 CST 2026
