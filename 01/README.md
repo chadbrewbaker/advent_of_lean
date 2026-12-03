@@ -18,6 +18,18 @@ Build from the repository root with `lake build`; core Lean 4.30, no Mathlib. To
 `01/run_day01.command`. The C performance work (17× fewer cycles than a straightforward C version) is in
 the last section, [Performance in C](#performance-in-c-from-the-straightforward-version-v0-to-v55-01perf).
 
+Everything for Day 1 is in this directory (paths below are relative to `01/`; `lakefile.toml` at the
+repository root points the `Day01` library and the `day01` executable here with `srcDir = "01"`):
+
+| Path | What it is |
+|---|---|
+| `problem1.txt`, `problem2.txt`, `input.txt` | puzzle statements and input |
+| `Day01.lean`, `Day01/*.lean` | the Lean library: model, proofs, verified fast solver |
+| `Main.lean` | the `day01` executable |
+| `bench/ref.c` | unverified C baseline used by `run_day01.command` |
+| `run_day01.command` | build, check axioms and time on the Mac (run from Finder or a terminal) |
+| `perf/` | C performance work: `day01_perf.c` (v0–v9), `day01_tricks.c` (v10–v59), `day01_fast.c`, `run_perf.command`, `run_tricks.command`, `gen/` (count-loop generator), `probes/` (machine microbenchmarks), `tools/` |
+
 ## 1. Counting facts (`Day01/Spec.lean`)
 
 | theorem | statement |

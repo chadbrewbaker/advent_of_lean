@@ -27,13 +27,13 @@ open Day01
 #print axioms fastSolve2_answer
 EOF
 lake env lean .lake/tmp/axioms.lean
-echo "   sorry/admit/native_decide in sources: $(cat Day01/*.lean Main.lean | grep -cE '\bsorry\b|\badmit\b|native_decide' )"
+echo "   sorry/admit/native_decide in sources: $(cat 01/Day01/*.lean 01/Main.lean | grep -cE '\bsorry\b|\badmit\b|native_decide' )"
 
 echo; echo "== 3. verified executable"
 ./.lake/build/bin/day01 01/input.txt 200000
 
 echo; echo "== 4. unverified C baseline (clang -O3 for this CPU)"
-cc -O3 -mcpu=apple-m2 bench/ref.c -o .lake/tmp/ref 2>/dev/null || cc -O3 -mcpu=native bench/ref.c -o .lake/tmp/ref
+cc -O3 -mcpu=apple-m2 01/bench/ref.c -o .lake/tmp/ref 2>/dev/null || cc -O3 -mcpu=native 01/bench/ref.c -o .lake/tmp/ref
 ./.lake/tmp/ref 01/input.txt 2000000
 
 echo; echo "== 5. whole-process time (startup included), 100 runs each"
