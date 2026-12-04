@@ -1,0 +1,58 @@
+# Day 2 on the x86 cloud workspace (AI-assisted (Claude), human review required)
+# Intel(R) Xeon(R) Processor @ 2.10GHz, family 6 model 207, KVM, 2 vCPU; cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# cc -O3 -march=native -std=c11 day02_fast.c; cycles = ns x the measured clock (a chain of dependent register adds)
+
+## puzzle input (1020 letters)
+input ../input.txt: 1020 letters; part 1 3690, part 2 6115
+v1 scalar one pass: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x1 AVX2 (vpshufb): agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x2 AVX-512 + GFNI: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x3 AVX-512 + GFNI, orange: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x4 AVX-512 vpermb, orange: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x5 AVX-512, ports balanced: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x6 AVX-512, aligned loads: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x7 AVX-512, vpermb + blend: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+x8 rotate + scalar pair (slower): agrees with v0 on the input and on 3 x 1101 + 200 random programs
+clock: 3.18 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)       39998.0     127036        124.545
+v1 scalar one pass                934.3       2968          2.909
+x1 AVX2 (vpshufb)                  64.1        204          0.200
+x2 AVX-512 + GFNI                  27.9         89          0.087
+x3 AVX-512 + GFNI, orange          25.4         81          0.079
+x4 AVX-512 vpermb, orange          25.1         80          0.078
+x5 AVX-512, ports balanced         19.1         61          0.059
+x6 AVX-512, aligned loads          18.2         58          0.057
+x7 AVX-512, vpermb + blend         17.3         55          0.054
+x8 rotate + scalar pair (slower)       20.1         64          0.062
+floors (02/Day02/X86.lean, ports 0 and 5): x5 32 cycles (16 blocks of 64, 4 vector ops each); x6, x7 40 cycles (5 each; any kernel without a split load, `aligned_floor`); vpermt2b shift 48 cycles
+
+## the input repeated 10 times (10200 letters)
+clock: 3.21 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)      437525.7    1404254        137.672
+v1 scalar one pass               8759.1      28113          2.756
+x1 AVX2 (vpshufb)                 338.1       1085          0.106
+x2 AVX-512 + GFNI                 252.5        810          0.079
+x3 AVX-512 + GFNI, orange         203.9        655          0.064
+x4 AVX-512 vpermb, orange         200.7        644          0.063
+x5 AVX-512, ports balanced        152.0        488          0.048
+x6 AVX-512, aligned loads         145.7        468          0.046
+x7 AVX-512, vpermb + blend        140.8        452          0.044
+x8 rotate + scalar pair (slower)      154.8        497          0.049
+floors (02/Day02/X86.lean, ports 0 and 5): x5 320 cycles (160 blocks of 64, 4 vector ops each); x6, x7 400 cycles (5 each; any kernel without a split load, `aligned_floor`); vpermt2b shift 480 cycles
+
+## the input repeated 60 times (61200 letters)
+clock: 3.26 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)     2562762.2    8353564        136.496
+v1 scalar one pass              56484.3     184116          3.008
+x1 AVX2 (vpshufb)                2087.4       6804          0.111
+x2 AVX-512 + GFNI                1847.2       6021          0.098
+x3 AVX-512 + GFNI, orange        1476.1       4811          0.079
+x4 AVX-512 vpermb, orange        1513.9       4935          0.081
+x5 AVX-512, ports balanced       1223.8       3989          0.065
+x6 AVX-512, aligned loads         944.0       3077          0.050
+x7 AVX-512, vpermb + blend        905.5       2952          0.048
+x8 rotate + scalar pair (slower)     1097.9       3579          0.058
+floors (02/Day02/X86.lean, ports 0 and 5): x5 1914 cycles (957 blocks of 64, 4 vector ops each); x6, x7 2393 cycles (5 each; any kernel without a split load, `aligned_floor`); vpermt2b shift 2871 cycles

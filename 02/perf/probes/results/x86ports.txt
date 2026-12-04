@@ -1,0 +1,52 @@
+# x86ports.c on Intel(R) Xeon(R) Processor @ 2.10GHz (family 6 model 207, KVM), 2026-12-03, two runs. AI-assisted (Claude), human review required.
+clock 3.21 GHz
+gf2p8affineqb (8 each)                                 7.92 cycles per iteration:  1.01 per cycle of each kind
+vpermb (8 each)                                        8.02 cycles per iteration:  1.00 per cycle of each kind
+vpcmpub (8 each)                                       8.01 cycles per iteration:  1.00 per cycle of each kind
+vpaddb (8 each)                                        3.96 cycles per iteration:  2.02 per cycle of each kind
+kmovq+popcnt (8 each)                                  7.97 cycles per iteration:  1.00 per cycle of each kind
+gf2p8affineqb + vpcmpub (8 each)                       7.82 cycles per iteration:  1.02 per cycle of each kind
+vpermb + vpcmpub (8 each)                             15.94 cycles per iteration:  0.50 per cycle of each kind
+gf2p8affineqb + vpermb (8 each)                        7.96 cycles per iteration:  1.00 per cycle of each kind
+gf2p8affineqb + gf2p8affineqb + vpcmpub + kmovq+popcnt (8 each)  23.55 cycles per iteration:  0.34 per cycle of each kind
+gf2p8affineqb + vpermb + vpcmpub + kmovq+popcnt (8 each)  15.90 cycles per iteration:  0.50 per cycle of each kind
+gf2p8affineqb + vpermb + vpcmpub + vpaddb{k} (8 each)  15.89 cycles per iteration:  0.50 per cycle of each kind
+vpermt2b (8 each)                                     15.86 cycles per iteration:  0.50 per cycle of each kind
+valignq (8 each)                                       7.95 cycles per iteration:  1.01 per cycle of each kind
+vpshldq (8 each)                                       7.95 cycles per iteration:  1.01 per cycle of each kind
+vpaddb{k} (8 each)                                     3.94 cycles per iteration:  2.03 per cycle of each kind
+vpermt2b + vpcmpub (8 each)                           23.93 cycles per iteration:  0.33 per cycle of each kind
+gf2p8affineqb + vpshldq (8 each)                      16.24 cycles per iteration:  0.49 per cycle of each kind
+vpshldq + vpcmpub (8 each)                            10.44 cycles per iteration:  0.77 per cycle of each kind
+valignq + vpcmpub (8 each)                            16.44 cycles per iteration:  0.49 per cycle of each kind
+gf2p8affineqb + valignq (8 each)                       8.16 cycles per iteration:  0.98 per cycle of each kind
+gf2p8affineqb + vpermt2b + vpcmpub + kmovq+popcnt (8 each)  23.89 cycles per iteration:  0.33 per cycle of each kind
+gf2p8affineqb + valignq + vpshldq + vpcmpub + vpaddb{k} (8 each)  19.96 cycles per iteration:  0.40 per cycle of each kind
+vpblendmb (8 each)                                     3.98 cycles per iteration:  2.01 per cycle of each kind
+gf2p8affineqb + vpermb + vpblendmb + vpcmpub + kmovq+popcnt (8 each)  19.11 cycles per iteration:  0.42 per cycle of each kind
+
+clock 3.21 GHz
+gf2p8affineqb (8 each)                                 7.92 cycles per iteration:  1.01 per cycle of each kind
+vpermb (8 each)                                        7.99 cycles per iteration:  1.00 per cycle of each kind
+vpcmpub (8 each)                                       7.89 cycles per iteration:  1.01 per cycle of each kind
+vpaddb (8 each)                                        4.15 cycles per iteration:  1.93 per cycle of each kind
+kmovq+popcnt (8 each)                                  7.92 cycles per iteration:  1.01 per cycle of each kind
+gf2p8affineqb + vpcmpub (8 each)                       7.91 cycles per iteration:  1.01 per cycle of each kind
+vpermb + vpcmpub (8 each)                             15.90 cycles per iteration:  0.50 per cycle of each kind
+gf2p8affineqb + vpermb (8 each)                        7.94 cycles per iteration:  1.01 per cycle of each kind
+gf2p8affineqb + gf2p8affineqb + vpcmpub + kmovq+popcnt (8 each)  23.87 cycles per iteration:  0.34 per cycle of each kind
+gf2p8affineqb + vpermb + vpcmpub + kmovq+popcnt (8 each)  15.83 cycles per iteration:  0.51 per cycle of each kind
+gf2p8affineqb + vpermb + vpcmpub + vpaddb{k} (8 each)  15.98 cycles per iteration:  0.50 per cycle of each kind
+vpermt2b (8 each)                                     15.85 cycles per iteration:  0.50 per cycle of each kind
+valignq (8 each)                                       7.92 cycles per iteration:  1.01 per cycle of each kind
+vpshldq (8 each)                                       7.93 cycles per iteration:  1.01 per cycle of each kind
+vpaddb{k} (8 each)                                     3.94 cycles per iteration:  2.03 per cycle of each kind
+vpermt2b + vpcmpub (8 each)                           23.84 cycles per iteration:  0.34 per cycle of each kind
+gf2p8affineqb + vpshldq (8 each)                      15.78 cycles per iteration:  0.51 per cycle of each kind
+vpshldq + vpcmpub (8 each)                             7.85 cycles per iteration:  1.02 per cycle of each kind
+valignq + vpcmpub (8 each)                            15.87 cycles per iteration:  0.50 per cycle of each kind
+gf2p8affineqb + valignq (8 each)                       7.88 cycles per iteration:  1.02 per cycle of each kind
+gf2p8affineqb + vpermt2b + vpcmpub + kmovq+popcnt (8 each)  23.88 cycles per iteration:  0.34 per cycle of each kind
+gf2p8affineqb + valignq + vpshldq + vpcmpub + vpaddb{k} (8 each)  19.92 cycles per iteration:  0.40 per cycle of each kind
+vpblendmb (8 each)                                     3.94 cycles per iteration:  2.03 per cycle of each kind
+gf2p8affineqb + vpermb + vpblendmb + vpcmpub + kmovq+popcnt (8 each)  19.77 cycles per iteration:  0.40 per cycle of each kind

@@ -1,0 +1,39 @@
+== Day 2 v0 benchmarks: Apple CPU, 4 cores visible (Linux VM?), Linux 6.8.0-149-generic aarch64, Thu Dec  3 03:32:49 UTC 2026
+cc: cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+
+== cc -O2
+input 02/input.txt: 1020 instructions; part 1 3690, part 2 6115
+                                       ns per run     ns per instr
+solve (fgetc, both parts, checks)         37561.8            36.83
+part 1 loop (from memory)                 14571.5            14.29
+part 2 (from the counts)                  20785.2            20.38
+examples self-check                        1487.2                 
+empty call (harness overhead)                 2.0                 
+process (spawn + run + exit)               795042                    (median 1229917, 300 runs)
+
+== cc -O3
+input 02/input.txt: 1020 instructions; part 1 3690, part 2 6115
+                                       ns per run     ns per instr
+solve (fgetc, both parts, checks)         30148.4            29.56
+part 1 loop (from memory)                  3639.9             3.57
+part 2 (from the counts)                  28063.0            27.51
+examples self-check                        1436.3                 
+empty call (harness overhead)                 2.0                 
+process (spawn + run + exit)               886958                    (median 1087666, 300 runs)
+
+== fast versions, cc -O3 (tests against v0 first)
+input 02/input.txt: 1020 letters; part 1 3690, part 2 6115
+v1 scalar one pass: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+v2 NEON: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+v3 NEON, superoptimized: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+v4 NEON + integer units: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+clock: 3.47 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)       32265.4     112090        109.892
+v1 scalar one pass                595.1       2067          2.027
+v2 NEON                            31.3        109          0.106
+v3 NEON, superoptimized            21.9         76          0.075
+v4 NEON + integer units            24.0         83          0.082
+floors (02/Day02/Roofline.lean): any algorithm 22 cycles (64 loads, 3 per cycle); the v2 kernel 96 cycles (384 SIMD ops, 4 per cycle); the v3 kernel 64 cycles (256 SIMD ops)
+
+== done Thu Dec  3 03:32:59 UTC 2026

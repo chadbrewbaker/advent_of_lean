@@ -1,5 +1,6 @@
 /.lake/
 01/results_mac.txt
+02/results_mac.txt
 01/perf/build/
 01/perf/results_perf.txt
 01/perf/results_tricks.txt

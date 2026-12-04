@@ -1,6 +1,6 @@
 name = "advent_of_lean"
 version = "0.1.0"
-defaultTargets = ["Day01", "day01"]
+defaultTargets = ["Day01", "day01", "Day02"]
 
 # Day 1 lives in 01/: the library Day01 (01/Day01.lean, 01/Day01/*.lean) and the executable (01/Main.lean)
 [[lean_lib]]
@@ -12,3 +12,8 @@ name = "day01"
 root = "Main"
 srcDir = "01"
 moreLeancArgs = ["-O3"]
+
+# Day 2 lives in 02/: the library Day02 (02/Day02.lean, 02/Day02/*.lean)
+[[lean_lib]]
+name = "Day02"
+srcDir = "02"

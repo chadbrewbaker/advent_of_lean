@@ -1,0 +1,20 @@
+== 10 x the input (10200 letters)
+input /tmp/in10.txt: 10200 letters; part 1 36900, part 2 61195
+clock: 3.47 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)      323095.0    1121722        109.973
+v1 scalar one pass               5954.1      20671          2.027
+v2 NEON                           280.9        975          0.096
+v3 NEON, superoptimized           194.7        676          0.066
+v4 NEON + integer units           197.9        687          0.067
+floors (02/Day02/Roofline.lean): any algorithm 213 cycles (638 loads, 3 per cycle); the v2 kernel 957 cycles (3828 SIMD ops, 4 per cycle); the v3 kernel 638 cycles (2552 SIMD ops)
+== 60 x the input (61200 letters)
+input /tmp/in60.txt: 61200 letters; part 1 221400, part 2 367195
+clock: 3.42 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)     1952372.4    6685484        109.240
+v1 scalar one pass              36182.3     123899          2.024
+v2 NEON                          1687.0       5777          0.094
+v3 NEON, superoptimized          1120.6       3837          0.063
+v4 NEON + integer units          1144.5       3919          0.064
+floors (02/Day02/Roofline.lean): any algorithm 1275 cycles (3825 loads, 3 per cycle); the v2 kernel 5738 cycles (22950 SIMD ops, 4 per cycle); the v3 kernel 3825 cycles (15300 SIMD ops)

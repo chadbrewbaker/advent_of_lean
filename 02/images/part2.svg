@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="526" viewBox="0 0 1030 526" role="img" aria-label="Part 2: rybryb typed travels 16; rearranged by the trick as rrbbyy it travels 32" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Part 2: rybryb typed travels 16; rearranged by the trick as rrbbyy it travels 32</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1030" height="526" fill="#fff"/>
+<text x="20.0" y="32.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#000">Part 2: rearrange the program so every move goes as far as possible</text>
+<text x="20.0" y="56.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#000">The same six letters, reordered: at each move take the unused letter that sends the robot furthest.</text>
+<text x="20.0" y="134.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#000">as typed</text>
+<text x="20.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" font-weight="normal" text-anchor="start" fill="#000">r y b r y b</text>
+<text x="20.0" y="176.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#000">total 16</text>
+<path d="M150.0,138 C150.0,87.0 300.0,87.0 300.0,137" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="225.0" y="93.2" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">r 6</text>
+<path d="M300.0,138 C300.0,117.0 350.0,117.0 350.0,137" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="325.0" y="115.8" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">y 2</text>
+<path d="M350.0,138 C350.0,117.0 400.0,117.0 400.0,137" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="375.0" y="115.8" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">b 2</text>
+<path d="M400.0,138 C400.0,117.0 450.0,117.0 450.0,137" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="425.0" y="115.8" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">r 2</text>
+<path d="M450.0,138 C450.0,117.0 500.0,117.0 500.0,137" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="475.0" y="115.8" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">y 2</text>
+<path d="M500.0,138 C500.0,117.0 550.0,117.0 550.0,137" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="525.0" y="115.8" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">b 2</text>
+<line x1="137.5" y1="150" x2="987.5" y2="150" stroke="#000" stroke-width="1"/>
+<text x="991.5" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#000">…</text>
+<circle cx="150.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="150.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<text x="150.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">0</text>
+<circle cx="175.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="175.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="200.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="200.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="225.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="225.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="250.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="250.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">b</text>
+<circle cx="275.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="275.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="300.0" cy="150" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="300.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">r</text>
+<text x="300.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">6</text>
+<circle cx="325.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="325.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="350.0" cy="150" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="350.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">y</text>
+<text x="350.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">8</text>
+<circle cx="375.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="375.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="400.0" cy="150" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="400.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">b</text>
+<text x="400.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">10</text>
+<circle cx="425.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="425.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="450.0" cy="150" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="450.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">r</text>
+<text x="450.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">12</text>
+<circle cx="475.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="475.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="500.0" cy="150" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="500.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">y</text>
+<text x="500.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">14</text>
+<circle cx="525.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="525.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="550.0" cy="150" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="550.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">b</text>
+<text x="550.0" y="173.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">16</text>
+<circle cx="575.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="575.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="600.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="600.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<circle cx="625.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="625.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="650.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="650.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="675.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="675.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="700.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="700.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">b</text>
+<circle cx="725.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="725.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="750.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="750.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<circle cx="775.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="775.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="800.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="800.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="825.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="825.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="850.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="850.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">b</text>
+<circle cx="875.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="875.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="900.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="900.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<circle cx="925.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="925.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="950.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="950.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="975.0" cy="150" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="975.0" y="154.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<text x="20.0" y="284.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#000">rearranged</text>
+<text x="20.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" font-weight="normal" text-anchor="start" fill="#000">r r b b y y</text>
+<text x="20.0" y="326.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#000">total 32</text>
+<path d="M150.0,288 C150.0,237.0 300.0,237.0 300.0,287" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="225.0" y="243.2" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">r 6</text>
+<path d="M300.0,288 C300.0,237.0 450.0,237.0 450.0,287" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="375.0" y="243.2" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">r 6</text>
+<path d="M450.0,288 C450.0,252.0 550.0,252.0 550.0,287" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="500.0" y="254.5" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">b 4</text>
+<path d="M550.0,288 C550.0,237.0 700.0,237.0 700.0,287" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="625.0" y="243.2" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">b 6</text>
+<path d="M700.0,288 C700.0,252.0 800.0,252.0 800.0,287" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="750.0" y="254.5" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">y 4</text>
+<path d="M800.0,288 C800.0,237.0 950.0,237.0 950.0,287" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="875.0" y="243.2" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">y 6</text>
+<line x1="137.5" y1="300" x2="987.5" y2="300" stroke="#000" stroke-width="1"/>
+<text x="991.5" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#000">…</text>
+<circle cx="150.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="150.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<text x="150.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">0</text>
+<circle cx="175.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="175.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="200.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="200.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="225.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="225.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="250.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="250.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">b</text>
+<circle cx="275.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="275.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="300.0" cy="300" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="300.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">r</text>
+<text x="300.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">6</text>
+<circle cx="325.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="325.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="350.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="350.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="375.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="375.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="400.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="400.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">b</text>
+<circle cx="425.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="425.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="450.0" cy="300" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="450.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">r</text>
+<text x="450.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">12</text>
+<circle cx="475.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="475.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="500.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="500.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="525.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="525.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="550.0" cy="300" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="550.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">b</text>
+<text x="550.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">16</text>
+<circle cx="575.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="575.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="600.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="600.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<circle cx="625.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="625.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="650.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="650.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">y</text>
+<circle cx="675.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="675.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="700.0" cy="300" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="700.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">b</text>
+<text x="700.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">22</text>
+<circle cx="725.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="725.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="750.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="750.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<circle cx="775.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="775.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="800.0" cy="300" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="800.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">y</text>
+<text x="800.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">26</text>
+<circle cx="825.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="825.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<circle cx="850.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="850.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">b</text>
+<circle cx="875.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="875.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">v</text>
+<circle cx="900.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="900.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">r</text>
+<circle cx="925.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="925.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">o</text>
+<circle cx="950.0" cy="300" r="10" fill="#000" stroke="#000" stroke-width="1.3"/>
+<text x="950.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">y</text>
+<text x="950.0" y="323.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#000">32</text>
+<circle cx="975.0" cy="300" r="10" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="975.0" y="304.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#000">g</text>
+<text x="20.0" y="386.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#000">the choice at each move</text>
+<rect x="20.0" y="402" width="155.0" height="104" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="97.5" y="420.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#000">move 1, on r</text>
+<rect x="50.0" y="428" width="95.0" height="19" fill="#000"/>
+<text x="97.5" y="442.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">r  goes 6</text>
+<text x="97.5" y="464.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#000">y  goes 2</text>
+<text x="97.5" y="486.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#000">b  goes 4</text>
+<rect x="187.0" y="402" width="155.0" height="104" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="264.5" y="420.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#000">move 2, on r</text>
+<rect x="217.0" y="428" width="95.0" height="19" fill="#000"/>
+<text x="264.5" y="442.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">r  goes 6</text>
+<text x="264.5" y="464.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#000">y  goes 2</text>
+<text x="264.5" y="486.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#000">b  goes 4</text>
+<rect x="354.0" y="402" width="155.0" height="104" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="431.5" y="420.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#000">move 3, on r</text>
+<text x="431.5" y="442.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#000">y  goes 2</text>
+<rect x="384.0" y="450" width="95.0" height="19" fill="#000"/>
+<text x="431.5" y="464.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">b  goes 4</text>
+<rect x="521.0" y="402" width="155.0" height="104" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="598.5" y="420.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#000">move 4, on b</text>
+<text x="598.5" y="442.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#000">y  goes 4</text>
+<rect x="551.0" y="450" width="95.0" height="19" fill="#000"/>
+<text x="598.5" y="464.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">b  goes 6</text>
+<rect x="688.0" y="402" width="155.0" height="104" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="765.5" y="420.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#000">move 5, on b</text>
+<rect x="718.0" y="428" width="95.0" height="19" fill="#000"/>
+<text x="765.5" y="442.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">y  goes 4</text>
+<rect x="855.0" y="402" width="155.0" height="104" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="932.5" y="420.0" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#000">move 6, on y</text>
+<rect x="885.0" y="428" width="95.0" height="19" fill="#000"/>
+<text x="932.5" y="442.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">y  goes 6</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozYjQ1MjM0Yy1hOWQ5LTQxZWEtODcxYy0zOGViMDBkZDUzNWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaA+e8bJFbmIiISjZztVEj2QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5YzEzZTk4Yy1iZTMwLTRiOTEtYmU5OS0xYzc0NTkxNWE1OTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNouErE7eM2o+RArJirAfS/YwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg13hNIQh8DXbdbvW9Pw86MyaQ79+kdEonWU+B8lmwp1mkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJOtSqmVdFlCo/tJ0i2Rz7oAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKJHhQIiqxnNwyM9Ab4vqtJoPBKITPhIVB24tqO6eYY7ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXJzZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNiNDUyMzRjLWE5ZDktNDFlYS04NzFjLTM4ZWIwMGRkNTM1ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI3MWY4M2EzLWNmNzQtNGFkYS04ZDM2LTlmN2UxOWMyNTY5YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDXeE0hCHwNdt1u9b0/DzozJpDv36R0SidZT4HyWbCnWaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+/SHja7S5QgtraXACeO0AVxplqoD70W3ahFdMf2XYc+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggv2qc6D9g6oDEVKJZjaIOkW5480q5OpYvoITYVsJMdhZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJc7rlCPPkNEUkHWZsnPWbKSFA91nnXT6O+SwTfFQGTLLtMtQYhMcT/XI9OpMUsE47g3FKLh1Kxw+qNW0we+/rI=</c2pa:manifest></metadata></svg>

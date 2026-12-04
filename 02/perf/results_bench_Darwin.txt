@@ -1,0 +1,53 @@
+== Day 2 v0 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Wed Dec  2 22:22:35 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+
+== cc -O2
+input 02/input.txt: 1020 instructions; part 1 3690, part 2 6115
+                                       ns per run     ns per instr
+solve (fgetc, both parts, checks)         73164.1            71.73
+part 1 loop (from memory)                  3077.3             3.02
+part 2 (from the counts)                  15303.2            15.00
+examples self-check                         812.5                 
+empty call (harness overhead)                 1.9                 
+process (spawn + run + exit)              1350000                    (median 1484000, 300 runs)
+
+== cc -O3
+input 02/input.txt: 1020 instructions; part 1 3690, part 2 6115
+                                       ns per run     ns per instr
+solve (fgetc, both parts, checks)         77558.6            76.04
+part 1 loop (from memory)                  4123.5             4.04
+part 2 (from the counts)                  20375.0            19.98
+examples self-check                         995.1                 
+empty call (harness overhead)                 1.9                 
+process (spawn + run + exit)              1347000                    (median 1523000, 300 runs)
+
+== fast versions, cc -O3 (tests against v0 first)
+input 02/input.txt: 1020 letters; part 1 3690, part 2 6115
+v1 scalar one pass: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+v2 NEON: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+v3 NEON, superoptimized: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+v4 NEON + integer units: agrees with v0 on the input and on 3 x 1101 + 200 random programs
+clock: 3.44 GHz (dependent adds)
+                                     ns     cycles  cycles/letter instructions counter cycles    IPC
+v0 (day02.c, from memory)       23757.8      81769         80.166       299500          82508   3.63
+v1 scalar one pass                314.3       1082          1.061         7440           1091   6.82
+v2 NEON                            30.6        105          0.103          595            107   5.59
+v3 NEON, superoptimized            21.1         73          0.071          457             73   6.24
+v4 NEON + integer units            22.5         77          0.076          561             78   7.16
+floors (02/Day02/Roofline.lean): any algorithm 22 cycles (64 loads, 3 per cycle); the v2 kernel 96 cycles (384 SIMD ops, 4 per cycle); the v3 kernel 64 cycles (256 SIMD ops)
+
+== instruction width probe (02/perf/probes/width.c)
+clock 3.37 GHz
+4 vector + 0 integer adds per group:   7.79 cycles per iteration,  4.36 instructions per cycle (34 per iteration)
+0 vector + 4 integer adds per group:   6.72 cycles per iteration,  5.06 instructions per cycle (34 per iteration)
+0 vector + 6 integer adds per group:   9.16 cycles per iteration,  5.46 instructions per cycle (50 per iteration)
+0 vector + 8 integer adds per group:  10.62 cycles per iteration,  6.22 instructions per cycle (66 per iteration)
+4 vector + 1 integer adds per group:   7.78 cycles per iteration,  5.40 instructions per cycle (42 per iteration)
+4 vector + 2 integer adds per group:   7.87 cycles per iteration,  6.35 instructions per cycle (50 per iteration)
+4 vector + 3 integer adds per group:   7.87 cycles per iteration,  7.37 instructions per cycle (58 per iteration)
+4 vector + 4 integer adds per group:   7.99 cycles per iteration,  8.26 instructions per cycle (66 per iteration)
+4 vector + 6 integer adds per group:   9.97 cycles per iteration,  8.23 instructions per cycle (82 per iteration)
+3 vector + 3 integer adds per group:   6.08 cycles per iteration,  8.23 instructions per cycle (50 per iteration)
+2 vector + 6 integer adds per group:   9.30 cycles per iteration,  7.10 instructions per cycle (66 per iteration)
+
+== done Wed Dec  2 22:22:46 CST 2026

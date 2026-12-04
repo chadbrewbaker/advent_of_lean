@@ -1,0 +1,26 @@
+# x86blocks.c on Intel(R) Xeon(R) Processor @ 2.10GHz (family 6 model 207, KVM), 2026-12-03, two runs. AI-assisted (Claude), human review required.
+clock 3.22 GHz
+one 64-byte load, aligned (add chain)         1.04 cycles per 64 letters
+one 64-byte load, one byte back (split)       1.48 cycles per 64 letters
+x5 block (aligned + split load)               3.07 cycles per 64 letters
+x5 block, aligned twin (wrong answer)         2.21 cycles per 64 letters
+x5 block, count in vector lanes               3.41 cycles per 64 letters
+x6 block (aligned, valignq + vpshldq)         2.68 cycles per 64 letters
+x6 block, count through memory                3.69 cycles per 64 letters
+x7 block (aligned, vpermb + vpblendmb, popcnt)  2.76 cycles per 64 letters
+block with vpermt2b shift                     3.45 cycles per 64 letters
+one 64-byte load one byte back, byte 0 masked off  1.98 cycles per 64 letters
+one vpgatherdd of 16 aligned dwords (per gather)  8.09 cycles per 64 letters
+
+clock 3.25 GHz
+one 64-byte load, aligned (add chain)         1.06 cycles per 64 letters
+one 64-byte load, one byte back (split)       1.49 cycles per 64 letters
+x5 block (aligned + split load)               2.92 cycles per 64 letters
+x5 block, aligned twin (wrong answer)         2.36 cycles per 64 letters
+x5 block, count in vector lanes               3.34 cycles per 64 letters
+x6 block (aligned, valignq + vpshldq)         2.69 cycles per 64 letters
+x6 block, count through memory                3.10 cycles per 64 letters
+x7 block (aligned, vpermb + vpblendmb, popcnt)  2.67 cycles per 64 letters
+block with vpermt2b shift                     3.12 cycles per 64 letters
+one 64-byte load one byte back, byte 0 masked off  1.81 cycles per 64 letters
+one vpgatherdd of 16 aligned dwords (per gather)  8.30 cycles per 64 letters

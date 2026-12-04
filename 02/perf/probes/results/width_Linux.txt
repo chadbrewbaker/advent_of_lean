@@ -1,0 +1,12 @@
+clock 3.47 GHz
+4 vector + 0 integer adds per group:   7.97 cycles per iteration,  4.27 instructions per cycle (34 per iteration)
+0 vector + 4 integer adds per group:   6.76 cycles per iteration,  5.03 instructions per cycle (34 per iteration)
+0 vector + 6 integer adds per group:   9.38 cycles per iteration,  5.33 instructions per cycle (50 per iteration)
+0 vector + 8 integer adds per group:  10.92 cycles per iteration,  6.05 instructions per cycle (66 per iteration)
+4 vector + 1 integer adds per group:   7.96 cycles per iteration,  5.28 instructions per cycle (42 per iteration)
+4 vector + 2 integer adds per group:   7.98 cycles per iteration,  6.27 instructions per cycle (50 per iteration)
+4 vector + 3 integer adds per group:   7.96 cycles per iteration,  7.29 instructions per cycle (58 per iteration)
+4 vector + 4 integer adds per group:   8.19 cycles per iteration,  8.06 instructions per cycle (66 per iteration)
+4 vector + 6 integer adds per group:  10.22 cycles per iteration,  8.02 instructions per cycle (82 per iteration)
+3 vector + 3 integer adds per group:   6.21 cycles per iteration,  8.05 instructions per cycle (50 per iteration)
+2 vector + 6 integer adds per group:   9.05 cycles per iteration,  7.29 instructions per cycle (66 per iteration)
