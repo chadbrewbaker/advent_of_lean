@@ -1,5 +1,68 @@
 # Day 2: Fulminating Farmland
 
+<!-- advent-riddle:start -->
+## The riddle: Door 2 · The Thunder Farm
+
+*From* The Advent Train, *the picture-book companion to* Roof to Proof. Text and illustrations © 2026 Chad Brewbaker, personal use only. Answers and analysis are further down.
+
+![On the thunder farm, storm thunder is collected and loaded onto the train in crates while two elves tinker with the watering robot. One holds the program on a clipboard, the other a wrench, and the robot sits on the waypoints that run across the field.](images/story1.svg)
+
+The first stop on the line is a farm, even so, \
+it doesn't grow carrots or cabbage. Oh no: \
+when the storm clouds roll over, the farmers climb high \
+and catch all the thunder that falls from the sky.
+
+They bottle it, box it, and stack it in crates \
+(which *rumble* like tummies when supper is late). \
+You wander away from the BOOMs and the bangs \
+and find two little elves with a robot that clangs.
+
+Its name is Sir Sprinkles. It waters. It weeds. \
+And it rolls down a path of bright rainbow-dot beads: \
+**red, orange, yellow, green, blue, violet**, then \
+**red, orange, yellow…** around once again.
+
+It starts on a red dot. It reads one letter, then \
+rolls to the *very next* dot of that color. And when \
+it's on red and it reads "r," it can't stay where it's at: \
+it rolls six whole dots to the next red. Like that!
+
+"How far will it go?" asks the elf with the wrench. \
+"Let's count," says the other, and sits on a bench.
+
+> #### The riddle
+>
+> Sir Sprinkles starts out on a red dot, and reads \
+> his program, **g y r**, and he goes where it leads. \
+> How many dots does he roll, start to end, \
+> before he can stop for a chat with a friend?
+
+---
+
+### The second door: the broken keys
+
+![The elves' keyboard has broken keys, so one elf rearranges the letter cards of the program from rybryb to rrbbyy under a chalkboard with the rule "furthest move first", and the robot races off along the waypoints.](images/story2.svg)
+
+"Not far enough!" groans the elf with the wrench. \
+"And our keyboard is broken!" (A terrible stench \
+of burnt thunder still hangs where the keys used to be.) \
+"We can't type a new letter. Not one. Not a *g*."
+
+"But wait!" says her friend, as she shuffles the cards. \
+"We can't make new letters, but we can swap yards: \
+we'll *rearrange* the letters we've got, in the way \
+that rolls Sir Sprinkles furthest of all, today!"
+
+> #### The riddle
+>
+> Same letters, **g**, **y** and **r**, but this time \
+> you may put them in any order. (No crime!) \
+> Which order rolls Sprinkles the furthest, and say: \
+> how many dots does he roll on his way?
+
+---
+<!-- advent-riddle:end -->
+
 AI-assisted (Claude), human review required.
 
 **Part 1: 3690.** That's 1020 instructions and 615 laps, ending on red: 6 · 615 + 0.

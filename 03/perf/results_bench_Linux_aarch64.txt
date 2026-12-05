@@ -1,0 +1,49 @@
+== Day 3 benchmarks: , 4 cores visible, Linux 6.8.0-149-generic aarch64, Sat Dec  5 01:06:04 UTC 2026
+cc: cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+
+== run 1
+answers: part 1 314, part 2 1596
+tests: every version agrees with ref on the input and 400 random maps
+clock: 3.34 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+ref (03/day03.c loops)              7701776     25748890
+v1 tables (C popcount)               568684      1901246
+v3 sweep (C popcount)                 99053       331159
+v1 tables (NEON)                     262268       876826
+v3 sweep (NEON)                       63058       210818
+v4 sweep (NEON, 4 units/step)         61792       206586
+  v1: masks + shift tables            22851        76397
+  v3: masks + shifted lines           13773        46047
+floors (03/Day03/Roofline.lean, SweepRoofline.lean; M2 model: 3 loads and 4 SIMD ops per cycle): any algorithm 415 cycles (any_floor_m2); v1 NEON 643,275 (neon_floor); v3 NEON 69,516 (neon_v3_floor); v4 NEON 69,532 SIMD (Optimal.v4_floor) against 68,812 for any program in the model (any_model_floor); issue (costkit floorgen): v3 73,861; v4 68,690 for its 16,652 four-unit steps (33 instructions each)
+
+== run 2
+answers: part 1 314, part 2 1596
+tests: every version agrees with ref on the input and 400 random maps
+clock: 3.35 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+ref (03/day03.c loops)              7723016     25904162
+v1 tables (C popcount)               571106      1915575
+v3 sweep (C popcount)                 99687       334365
+v1 tables (NEON)                     260702       874433
+v3 sweep (NEON)                       62311       209001
+v4 sweep (NEON, 4 units/step)         61471       206182
+  v1: masks + shift tables            22688        76100
+  v3: masks + shifted lines           13797        46277
+floors (03/Day03/Roofline.lean, SweepRoofline.lean; M2 model: 3 loads and 4 SIMD ops per cycle): any algorithm 415 cycles (any_floor_m2); v1 NEON 643,275 (neon_floor); v3 NEON 69,516 (neon_v3_floor); v4 NEON 69,532 SIMD (Optimal.v4_floor) against 68,812 for any program in the model (any_model_floor); issue (costkit floorgen): v3 73,861; v4 68,690 for its 16,652 four-unit steps (33 instructions each)
+
+== run 3
+answers: part 1 314, part 2 1596
+tests: every version agrees with ref on the input and 400 random maps
+clock: 3.33 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+ref (03/day03.c loops)              7749396     25833337
+v1 tables (C popcount)               572225      1907565
+v3 sweep (C popcount)                100168       333919
+v1 tables (NEON)                     269975       899986
+v3 sweep (NEON)                       62859       209546
+v4 sweep (NEON, 4 units/step)         62739       209145
+  v1: masks + shift tables            22965        76556
+  v3: masks + shifted lines           13753        45848
+floors (03/Day03/Roofline.lean, SweepRoofline.lean; M2 model: 3 loads and 4 SIMD ops per cycle): any algorithm 415 cycles (any_floor_m2); v1 NEON 643,275 (neon_floor); v3 NEON 69,516 (neon_v3_floor); v4 NEON 69,532 SIMD (Optimal.v4_floor) against 68,812 for any program in the model (any_model_floor); issue (costkit floorgen): v3 73,861; v4 68,690 for its 16,652 four-unit steps (33 instructions each)
+
+== done Sat Dec  5 01:07:14 UTC 2026

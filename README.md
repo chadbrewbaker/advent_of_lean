@@ -1,3 +1,34 @@
-Advent of Lean
+# Advent of Lean
 
-This repository contains LEAN4 and other supporting codes for modeling Advent of Code 2026 problems.
+![The Advent Train: a steam engine pulls twelve numbered boxcars through a snowy night. Cars 1 to 3 stand open, showing a crate, a jar of thunder and a pine tree; the rest are closed and tied with bows. Two elves wave from the snow.](images/advent-train.svg)
+
+This repository contains Lean 4 and other supporting code for modeling the Advent of Code 2026
+problems: a specification, proved-correct algorithms and lower bounds, proved roofline floors, and
+fast C and assembly kernels for the Apple M2 Ultra and x86, measured against those floors.
+
+## The Advent Train calendar
+
+Each door retells one day's puzzle as a riddle in verse, with pictures. Click a door to open it.
+
+| | | | |
+|:-:|:-:|:-:|:-:|
+| [**1**<br>The Dusty Shed](01/) | [**2**<br>The Thunder Farm](02/) | [**3**<br>The Foggy Forest](03/) | **4**<br>*opens Dec 4* |
+| **5**<br>*opens Dec 5* | **6**<br>*opens Dec 6* | **7**<br>*opens Dec 7* | **8**<br>*opens Dec 8* |
+| **9**<br>*opens Dec 9* | **10**<br>*opens Dec 10* | **11**<br>*opens Dec 11* | **12**<br>*opens Dec 12* |
+
+On GitHub, a door opens that day's folder. Its README starts with the riddle, followed by the Lean
+model, the proofs and the performance work.
+
+Every folder also has an **`index.html`**: the full chapter from *The Advent Train* as one
+self-contained web page, with the riddle, the pictures and three folds of answers:
+
+1. **Answers:** the riddle's solution.
+2. **Advanced answers:** how much work the best possible method needs, counted on paper.
+3. **Machine answers:** the fastest code we found for the Apple M2 Ultra and for x86, explained line
+   by line, with tabs for each machine.
+
+The root [`index.html`](index.html) is the same calendar as a clickable web page. Open it from a
+clone, or turn on GitHub Pages for this repository to browse it online.
+
+*The Advent Train* and its illustrations are © 2026 Chad Brewbaker, for personal use only. The
+official puzzles are at [adventofcode.com](https://adventofcode.com).

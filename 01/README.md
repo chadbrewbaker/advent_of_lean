@@ -1,5 +1,74 @@
 # Day 1 (Dusty Shed): the Lean model, parts 1 and 2
 
+<!-- advent-riddle:start -->
+## The riddle: Door 1 · The Dusty Shed
+
+*From* The Advent Train, *the picture-book companion to* Roof to Proof. Text and illustrations © 2026 Chad Brewbaker, personal use only. Answers and analysis are further down.
+
+![In a dusty shed full of cobwebs, elves load numbered crates onto an old steam train. One elf reads a long list of numbers from a scroll, and another points at the tallest stack of crates.](images/day01-story1.svg)
+
+The wind stole the hat of an elf they call Pru. \
+"The planes are all grounded! The parts are past due! \
+No parts and no presents!" She grabbed you, and then \
+she dragged you through snowdrifts again and again,
+
+past a sign reading KEEP OUT (EXCEPT IN A PINCH) \
+to a door that would only creak open an inch. \
+Inside: dust to your knees and a cobwebby gloom, \
+and a TRAIN, big and sleeping, that filled the whole room.
+
+"We'll ride the old rails to get all that we need! \
+But first we must load it, and load it with speed." \
+The crates were all stamped with a number, it's true, \
+but the list of what each of the numbers meant? *Phew.*
+
+That list had been nibbled, then nibbled some more, \
+by a mouse who'd moved in in the year '84. \
+"We need gizmos! Contraptions! Apparatuses too! \
+We had *heaps* of all three," says an elf. "Yes, it's true!"
+
+So if heaps is the clue, then the answer is plain: \
+find the numbers stamped *most* on the crates for the train.
+
+> #### The riddle
+>
+> Twenty-one crates in a long dusty line, \
+> stamped with numbers: please count them, and count them just fine:
+>
+> **5 9 4 8 8 8 2 5 4 9 4 5 3 5 3 3 3 3 8 3 5**
+>
+> The three that turn up the most often of all: \
+> multiply them to open the door in the wall.
+
+---
+
+### The second door: thingamajigs
+
+![An elf in a big coat trudges far across the shed, past tall stacks of crates, toward three lonely little crates at the very back labeled with question marks. A tiny mouse watches from a crate.](images/day01-story2.svg)
+
+The gizmos are loaded! Hooray! *Chuff-a-chuff!* \
+But the head elf just frowns: "That is not quite enough. \
+We still need some thingamajigs, and some bobs, \
+and some screws, for the screwiest screw-turning jobs."
+
+Now Grandpa Elf grumbled, for years, so they say, \
+"Those screws are so rare! I must walk all the day \
+past heaps upon heaps to the back of the shed \
+for one lonely crate!" (and then went back to bed).
+
+So flip it around: hunt the rare, not the many. \
+(But a number that's *never* stamped doesn't count any.)
+
+> #### The riddle
+>
+> The same twenty-one crates, the same dusty line: \
+> which three numbers turn up the *least* often? Then shine \
+> your torch on all three, multiply them, and you \
+> have the key to the caboose. (Grandpa thanks you too.)
+
+---
+<!-- advent-riddle:end -->
+
 AI-assisted (Claude), human review required.
 
 **Part 1: 51261734** (514 × 551 × 181), `Day01.input_answer`.
@@ -252,3 +321,55 @@ limits. All 51 versions pass. The algorithms behind the fast versions are proved
 Stating `Blocked`'s theorem exposed a real bug (inputs with more than 4,096 copies of one ID). The
 boundary test exposed a harness bug (v10 reading counts that v7 left in a shared table). The C code is
 not generated from the models: the correspondence is by construction, backed by the tests.
+
+## x86 in assembly (`perf/day01_x86.S`, `perf/day01_x86.c`, `Day01/MachineX86.lean`)
+
+The core is the Linux container's Xeon: Sapphire Rapids, with AVX-512 and VNNI. `day01_avx512` is a hand-written
+kernel for both parts.
+
+    cc -O3 -march=native -o day01_x86 01/perf/day01_x86.c 01/perf/day01_x86.S && ./day01_x86 01/input.txt
+
+**How it works:**
+* **Parsing, 16 records per instruction.** One VPDPBUSD multiplies each record's four bytes by 100, 10, 1, 0.
+  The accumulator starts at the counter region's address, so each result is directly the address of its byte
+  counter. That is the M2's v22/v25 trick: for any input bytes the address stays inside a 28 KB region mapped
+  below 4 GB, so a corrupt record cannot write outside it.
+* **Counting in two passes per chunk of 1,024 records.**
+  1. Compute and store the addresses, and do the format check (VPSUBB, VPMAXUB, one compare at the end).
+  2. One `mov edx, [addresses]` and one `add byte [rdx], 1` per record.
+* **Byte counters.** Their sum (VPSADBW) must equal the number of records, or a counter wrapped and the slow path
+  runs.
+* **Selection by levels.** The largest count, then the number of IDs at or above each level (VPCMPUB into mask
+  registers) until three. The answer is the IDs above that level and the smallest IDs at it. Part 2 works the
+  same way on count − 1, where absent IDs wrap to 255. Ties go to the smaller ID, as in v0.
+
+**What was tried first, and why it was slower:**
+* Reading the addresses back from a 64-byte store right away. Store forwarding failed at 133 cycles per 16
+  records, 16,400 cycles in all.
+* Moving the addresses to integer registers with VMOVQ/VPEXTRQ, as GCC does for the intrinsics version. Ports 0
+  and 5 then set the pace, about 3,250 cycles. That version is kept under `EXTRACT_REGS`.
+
+The two-pass loop reads its addresses from L1 instead. Each record then costs two loads and one store, and the
+stores set the pace.
+
+**Measured** (`perf/results_x86.txt`, three runs, best of 15 × 20,000 calls, clock from dependent adds):
+
+| Version | ns | Cycles |
+|---|---:|---:|
+| v0, straightforward C | 6,760–7,080 | 20,400–22,100 |
+| x86, C intrinsics (same algorithm) | 947–976 | 2,860–3,120 |
+| **x86, assembly** | **713–733** | **2,210–2,340** |
+
+The assembly kernel is about 9.5× faster than v0, and about 25% faster than the same algorithm written with
+intrinsics. All three return the Lean-proved answers. On 6,121 random and boundary inputs, which include corrupt
+bytes, cut records, counts of 254–513 and fewer than three IDs, both fast versions agree with v0.
+
+**How close it is:**
+* `MachineX86.lean` proves 985 cycles for any histogram of 1,970 records, and 1,055 for this kernel's 2,110 stores.
+  These use the published two stores per cycle.
+* Measured, the 1,970 counter stores alone, to the input's own addresses, take 1,840–1,940 cycles (0.93–0.98 per
+  store). Byte stores to scattered addresses retire at about 1.1 per cycle on this core, not 2.
+* So the kernel is about 1.2× the cost of its own counter stores. Going lower would need fewer stores than one per
+  record, which no read-modify-write histogram allows.
+* On this core x86 lands at about 1.5× the M2's 1,512 cycles. The M2 retires about 1.5 scattered byte updates per
+  cycle.

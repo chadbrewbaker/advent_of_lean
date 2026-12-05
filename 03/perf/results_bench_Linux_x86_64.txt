@@ -1,0 +1,66 @@
+== Day 3 benchmarks: Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores visible, Linux 6.18.44-fc-v1252 x86_64, Fri Dec  4 15:21:02 CST 2026
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+== run 1
+answers: part 1 314, part 2 1596
+tests: every version agrees with ref on the input and 400 random maps
+clock: 3.13 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+ref (03/day03.c loops)             14087662     44138609
+v1 tables (C popcount)               420755      1318284
+v3 sweep (C popcount)                119864       375550
+v1 tables (AVX-512)                  208154       652177
+v3 sweep (x86, 128-bit)               93104       291706
+  v1: masks + shift tables            31959       100132
+  v3: masks + shifted lines           20741        64983
+floors (03/Day03/Roofline.lean, SweepRoofline.lean): any algorithm 156 cycles (any_floor_x86); v1 AVX-512 246,230 (avx512_floor), 382,289 counting split loads (avx512_floor_split); v3 x86 69,516 (x86_v3_floor: 3 loads and 1 VPOPCNTQ per cycle)
+
+== run 2
+answers: part 1 314, part 2 1596
+tests: every version agrees with ref on the input and 400 random maps
+clock: 3.22 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+ref (03/day03.c loops)             13569402     43703718
+v1 tables (C popcount)               429358      1382856
+v3 sweep (C popcount)                116949       376663
+v1 tables (AVX-512)                  210644       678433
+v3 sweep (x86, 128-bit)               93761       301982
+  v1: masks + shift tables            32546       104823
+  v3: masks + shifted lines           19386        62436
+floors (03/Day03/Roofline.lean, SweepRoofline.lean): any algorithm 156 cycles (any_floor_x86); v1 AVX-512 246,230 (avx512_floor), 382,289 counting split loads (avx512_floor_split); v3 x86 69,516 (x86_v3_floor: 3 loads and 1 VPOPCNTQ per cycle)
+
+== run 3
+answers: part 1 314, part 2 1596
+tests: every version agrees with ref on the input and 400 random maps
+clock: 3.32 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+ref (03/day03.c loops)             13388565     44405684
+v1 tables (C popcount)               413739      1372244
+v3 sweep (C popcount)                118490       392994
+v1 tables (AVX-512)                  207410       687913
+v3 sweep (x86, 128-bit)               92225       305881
+  v1: masks + shift tables            31229       103576
+  v3: masks + shifted lines           19337        64135
+floors (03/Day03/Roofline.lean, SweepRoofline.lean): any algorithm 156 cycles (any_floor_x86); v1 AVX-512 246,230 (avx512_floor), 382,289 counting split loads (avx512_floor_split); v3 x86 69,516 (x86_v3_floor: 3 loads and 1 VPOPCNTQ per cycle)
+
+== AVX-512 probe (03/perf/probes/x86pop.c)
+clock 3.19 GHz
+vpopcntq (8)                         7.66 cycles per iteration:  1.04 per cycle
+vpternlogq (8)                       3.80 cycles per iteration:  2.11 per cycle
+vpandq (8)                           4.09 cycles per iteration:  1.96 per cycle
+vpaddq (8)                           3.82 cycles per iteration:  2.09 per cycle
+64-byte loads (8)                    4.54 cycles per iteration:  1.76 per cycle
+vpopcntq + vpternlogq (8 each)       8.06 cycles per iteration:  1.98 per cycle
+pop + tern + and + add (8 each)     17.06 cycles per iteration:  1.88 per cycle
+pop + tern + and + add + 4 loads (8 each)  25.79 cycles per iteration:  2.48 per cycle
+128-bit (the v3 sweep kernel):
+xmm vpopcntq (8)                     8.07 cycles per iteration:  0.99 per cycle
+xmm vpternlogq (8)                   2.93 cycles per iteration:  2.73 per cycle
+xmm vpaddq (8)                       2.89 cycles per iteration:  2.77 per cycle
+16-byte loads, 48-byte stride (8)    4.48 cycles per iteration:  1.79 per cycle
+xmm tern + pop + add (8 each)        8.85 cycles per iteration:  2.71 per cycle
+xmm tern + pop + add + 3 loads (8 each)  11.37 cycles per iteration:  4.22 per cycle
+kernel, 4 rows, aligned loads:      2.71 cycles per iteration
+kernel, 4 rows, 3 split loads:      3.84 cycles per iteration
+
+== done Fri Dec  4 15:22:35 CST 2026

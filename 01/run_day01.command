@@ -25,6 +25,8 @@ open Day01
 #print axioms lower_bound2
 #print axioms readAll2_correct
 #print axioms fastSolve2_answer
+#print axioms Day01.MachineX86.hist_floor_x86_input
+#print axioms Day01.MachineX86.asm_floor_input
 EOF
 lake env lean .lake/tmp/axioms.lean
 echo "   sorry/admit/native_decide in sources: $(cat 01/Day01/*.lean 01/Main.lean | grep -cE '\bsorry\b|\badmit\b|native_decide' )"

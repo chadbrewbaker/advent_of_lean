@@ -16,3 +16,4 @@ import Day01.Blocked
 import Day01.Machine
 import Day01.Cand
 import Day01.CandModel
+import Day01.MachineX86
