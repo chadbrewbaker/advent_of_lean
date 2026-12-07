@@ -14,7 +14,8 @@
 #
 # CONTRACT (the notation of clang's -fbounds-safety; for asmsafe)
 # contract: uint64_t d1_count(const uint8_t *__counted_by(n) p, uint64_t n, uint32_t *__counted_by(1000) counts);
-# contract: uint64_t d1_select(const uint32_t *__counted_by(1000) counts, uint64_t *__counted_by(2) out);
+# contract: void d1_select(const uint32_t *__counted_by(1000) counts, uint64_t *__counted_by(8) keys);
+# contract: uint64_t d1_answers(const uint64_t *__counted_by(8) keys, uint64_t *__counted_by(2) out);
 
         .set    BUFSZ, 1048576
         .set    SYS_read, 0
@@ -70,8 +71,11 @@ _start:
         jnz     .Lbad_input
 
         leaq    counts(%rip), %rdi            # pick the winners
-        leaq    answers(%rip), %rsi
+        leaq    keys(%rip), %rsi
         call    d1_select
+        leaq    keys(%rip), %rdi
+        leaq    answers(%rip), %rsi
+        call    d1_answers
         movq    %rax, %r14                    # bit 0: part 1 determined, bit 1: part 2
 
         leaq    out(%rip), %rdi               # "part 1: ...\npart 2: ...\n"
@@ -200,13 +204,11 @@ d1_count:
         ret
         .size   d1_count, .-d1_count
 
-# d1_select(rdi = counts[1000], rsi = out[2]) -> rax = bit 0: part 1 determined, bit 1: part 2.
+# d1_select(rdi = counts[1000], rsi = keys[8]): the four largest and four smallest nonzero keys.
 # One pass over the 1000 counters keeps the four largest and the four smallest nonzero counts, each
 # as a key count << 32 | id (so keys order by count first). Each counter goes through a chain of
 # compare-exchanges (cmov, no branches): the key is inserted and the one that falls off is dropped.
 # A zero count enters the top chain as 0 and the bottom chain as all ones, so it changes neither.
-# Part 1 is determined when the third largest count is positive and above the fourth; part 2 when at
-# least three IDs occur and the third smallest count is below the fourth (or there is no fourth).
         .globl  d1_select
 d1_select:
         pushq   %rbx
@@ -266,34 +268,14 @@ d1_select:
         cmpq    $999, %rcx                    #  bound through; inc with < 1000 loses it)
         jbe     .Ls_loop
 
-        movl    %r8d, %eax                    # out[0] = id1 * id2 * id3
-        movl    %r9d, %edx
-        imulq   %rdx, %rax
-        movl    %r10d, %edx
-        imulq   %rdx, %rax
-        movq    %rax, (%rsi)
-        movl    %r12d, %eax                   # out[1] = the three rarest IDs' product
-        movl    %r13d, %edx
-        imulq   %rdx, %rax
-        movl    %r14d, %edx
-        imulq   %rdx, %rax
-        movq    %rax, 8(%rsi)
-
-        xorl    %eax, %eax                    # determinacy
-        xorl    %ecx, %ecx
-        movq    %r10, %rbx
-        shrq    $32, %rbx                     # third largest count (0: fewer than three IDs occur)
-        movq    %r11, %rdx
-        shrq    $32, %rdx                     # fourth largest (0: there is no fourth)
-        cmpq    %rdx, %rbx
-        seta    %al                           # part 1: third > fourth (so the third is > 0 too)
-        movq    %r14, %rbx
-        shrq    $32, %rbx                     # third smallest count (all ones: fewer than three)
-        movq    %r15, %rdx
-        shrq    $32, %rdx                     # fourth smallest (all ones: there is no fourth)
-        cmpq    %rdx, %rbx
-        setb    %cl                           # part 2: third < fourth; the all-ones sentinel is
-        leaq    (%rax,%rcx,2), %rax           # above every real count, so this covers both edge cases
+        movq    %r8, (%rsi)                   # keys[0..3]: the four largest, keys[4..7]: the four smallest
+        movq    %r9, 8(%rsi)
+        movq    %r10, 16(%rsi)
+        movq    %r11, 24(%rsi)
+        movq    %r12, 32(%rsi)
+        movq    %r13, 40(%rsi)
+        movq    %r14, 48(%rsi)
+        movq    %r15, 56(%rsi)
         popq    %r15
         popq    %r14
         popq    %r13
@@ -302,6 +284,39 @@ d1_select:
         popq    %rbx
         ret
         .size   d1_select, .-d1_select
+
+# d1_answers(rdi = keys[8], rsi = out[2]) -> rax = bit 0: part 1 determined, bit 1: part 2.
+# out = the two products of IDs. Part 1 is determined when the third largest count is above the
+# fourth (so it is positive); part 2 when the third smallest count is below the fourth. The empty
+# keys are 0 at the top and all ones at the bottom, so the same two comparisons cover "fewer than
+# three IDs occur" and "there is no fourth".
+        .globl  d1_answers
+d1_answers:
+        movl    (%rdi), %eax                  # out[0] = id1 * id2 * id3
+        movl    8(%rdi), %edx
+        imulq   %rdx, %rax
+        movl    16(%rdi), %edx
+        imulq   %rdx, %rax
+        movq    %rax, (%rsi)
+        movl    32(%rdi), %eax                # out[1] = the three rarest IDs' product
+        movl    40(%rdi), %edx
+        imulq   %rdx, %rax
+        movl    48(%rdi), %edx
+        imulq   %rdx, %rax
+        movq    %rax, 8(%rsi)
+        xorl    %eax, %eax
+        xorl    %ecx, %ecx
+        movl    20(%rdi), %r8d                # third largest count (high half of key 2)
+        movl    28(%rdi), %r9d                # fourth largest
+        cmpl    %r9d, %r8d
+        seta    %al                           # part 1: third > fourth
+        movl    52(%rdi), %r8d                # third smallest count
+        movl    60(%rdi), %r9d                # fourth smallest
+        cmpl    %r9d, %r8d
+        setb    %cl                           # part 2: third < fourth
+        leaq    (%rax,%rcx,2), %rax
+        ret
+        .size   d1_answers, .-d1_answers
 
 # ------------------------------------------------------------------ data
         .section .rodata
@@ -320,6 +335,7 @@ msg_bad_id:       .ascii "day01: an ID is 1000 or more\n"
         .p2align 6
 buf:     .zero BUFSZ
 counts:  .zero 4000
+keys:    .zero 64
 answers: .zero 16
 digits:  .zero 24
 out:     .zero 128

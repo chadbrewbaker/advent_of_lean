@@ -1,0 +1,43 @@
+== Day 5 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Sun Dec  6 19:42:30 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+
+== run 1
+answers: part 1 23672, part 2 40676585
+tests: the formulas match press on every v for 300 random button sets; every version agrees with ref
+       on the input and on random button sets (300 for part 1, 60 for part 2); the assembly's presses match on every v for the input and 299 random button sets
+clock: 3.33 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (05/day05.c)               10241        34118         161733          34855
+part 1 v2 (bfs, integers)              1153         3840          20923           3913
+part 1 v3 (bfs, unswitched)             609         2029          11740           2066
+part 2 ref (05/day05.c)             2788625      9290336       49737050        9534882
+part 2 v2 (levels, SIMD)              39451       131432         766195         133774
+part 2 asm                            22925        76376         446009          77978
+
+== run 2
+answers: part 1 23672, part 2 40676585
+tests: the formulas match press on every v for 300 random button sets; every version agrees with ref
+       on the input and on random button sets (300 for part 1, 60 for part 2); the assembly's presses match on every v for the input and 299 random button sets
+clock: 3.32 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (05/day05.c)               10383        34504         161774          35206
+part 1 v2 (bfs, integers)              1157         3845          20926           3974
+part 1 v3 (bfs, unswitched)             614         2040          11741           2098
+part 2 ref (05/day05.c)             2816656      9359848       49747115        9619747
+part 2 v2 (levels, SIMD)              38812       128972         766235         132802
+part 2 asm                            22102        73447         445752          76510
+
+== run 3
+answers: part 1 23672, part 2 40676585
+tests: the formulas match press on every v for 300 random button sets; every version agrees with ref
+       on the input and on random button sets (300 for part 1, 60 for part 2); the assembly's presses match on every v for the input and 299 random button sets
+clock: 3.33 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (05/day05.c)               10294        34280         161807          35304
+part 1 v2 (bfs, integers)              1165         3879          20927           3973
+part 1 v3 (bfs, unswitched)             611         2034          11739           2055
+part 2 ref (05/day05.c)             2790219      9291534       49735770        9587384
+part 2 v2 (levels, SIMD)              39505       131553         766316         134947
+part 2 asm                            22736        75711         445912          77032
+
+== done Sun Dec  6 19:42:50 CST 2026

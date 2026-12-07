@@ -1,0 +1,245 @@
+
+.lake/tmp/day07_asm.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <d7_parse>:
+   0:	stp	x19, x20, [sp, #-96]!
+   4:	stp	x21, x22, [sp, #16]
+   8:	stp	x23, x24, [sp, #32]
+   c:	stp	x25, x26, [sp, #48]
+  10:	stp	x27, x28, [sp, #64]
+  14:	ldr	x1, [x0, #64]
+  18:	str	x1, [sp, #80]
+  1c:	ldp	x19, x20, [x0]
+  20:	ldp	x21, x22, [x0, #16]
+  24:	ldp	x23, x24, [x0, #32]
+  28:	ldp	x25, x26, [x0, #48]
+  2c:	ldr	x27, [x0, #72]
+  30:	mov	x9, #0x4040404040404040    	// #4629771061636907072
+  34:	mov	x10, #0x3030303030303030    	// #3472328296227680304
+  38:	mov	x11, #0xf0f0f0f0f0f0f0f0    	// #-1085102592571150096
+  3c:	mov	x12, #0xff000000ff          	// #1095216660735
+  40:	mov	x13, #0x64                  	// #100
+  44:	movk	x13, #0x4240, lsl #32
+  48:	movk	x13, #0xf, lsl #48
+  4c:	mov	x14, #0x1                   	// #1
+  50:	movk	x14, #0x2710, lsl #32
+  54:	mov	x0, #0x0                   	// #0
+  58:	mov	x1, #0x0                   	// #0
+  5c:	mov	x2, #0x0                   	// #0
+  60:	mov	x3, #0x0                   	// #0
+  64:	mov	x4, #0x0                   	// #0
+  68:	mov	x17, #0xffffffffffffffff    	// #-1
+  6c:	add	x5, x25, #0xc
+  70:	ldr	x6, [x19, x1]
+  74:	bic	x7, x9, x6
+  78:	rbit	x7, x7
+  7c:	clz	x7, x7
+  80:	and	x8, x7, #0x78
+  84:	lsl	x8, x17, x8
+  88:	bic	x6, x6, x8
+  8c:	str	x6, [x22, x0, lsl #3]
+  90:	add	w7, w1, w7, lsr #3
+  94:	str	w7, [x27, x0, lsl #2]
+  98:	add	w8, w7, #0x4
+  9c:	ldrb	w15, [x19, w8, uxtw]
+  a0:	ldr	w8, [x20, x0, lsl #2]
+  a4:	add	w1, w8, #0x1
+  a8:	cmp	w15, #0x62
+  ac:	cset	w16, eq  // eq = none
+  b0:	csel	x6, x4, x3, eq  // eq = none
+  b4:	cinc	x4, x4, eq  // eq = none
+  b8:	sub	x3, x3, x16
+  bc:	cmp	w15, #0x61
+  c0:	cinc	w16, w16, ne  // ne = any
+  c4:	cinc	x3, x3, ne  // ne = any
+  c8:	csel	x6, x2, x6, eq  // eq = none
+  cc:	cinc	x2, x2, eq  // eq = none
+  d0:	str	w16, [x5], #24
+  d4:	add	x6, x6, x16, lsl #11
+  d8:	str	w0, [x26, x6, lsl #2]
+  dc:	add	x0, x0, #0x1
+  e0:	cmp	x0, x21
+  e4:	b.cc	70 <d7_parse+0x70>  // b.lo, b.ul, b.last
+  e8:	ldr	x5, [sp, #80]
+  ec:	stp	w2, w3, [x5]
+  f0:	str	w4, [x5, #8]
+  f4:	mov	x0, #0x0                   	// #0
+  f8:	cbz	x2, 1f4 <d7_parse+0x1f4>
+  fc:	ldr	w1, [x26, x0, lsl #2]
+ 100:	ldr	w5, [x27, x1, lsl #2]
+ 104:	add	x5, x19, x5
+ 108:	add	x5, x5, #0x7
+ 10c:	ldrb	w16, [x5]
+ 110:	cmp	w16, #0x2d
+ 114:	cset	w16, eq  // eq = none
+ 118:	add	x5, x5, x16
+ 11c:	ldr	x7, [x5]
+ 120:	eor	x7, x7, x10
+ 124:	and	x8, x7, x11
+ 128:	rbit	x8, x8
+ 12c:	clz	x8, x8
+ 130:	and	x8, x8, #0xfffffffffffffff8
+ 134:	mov	x15, #0x40                  	// #64
+ 138:	sub	x15, x15, x8
+ 13c:	lsl	x7, x7, x15
+ 140:	add	x5, x5, x8, lsr #3
+ 144:	add	x8, x7, x7, lsl #2
+ 148:	lsr	x15, x7, #8
+ 14c:	add	x7, x15, x8, lsl #1
+ 150:	lsr	x8, x7, #16
+ 154:	and	x7, x7, x12
+ 158:	and	x8, x8, x12
+ 15c:	mul	x8, x8, x14
+ 160:	madd	x7, x7, x13, x8
+ 164:	lsr	x7, x7, #32
+ 168:	cmp	w16, #0x0
+ 16c:	cneg	w6, w7, ne  // ne = any
+ 170:	mov	w17, w6
+ 174:	add	x5, x5, #0x1
+ 178:	ldrb	w16, [x5]
+ 17c:	cmp	w16, #0x2d
+ 180:	cset	w16, eq  // eq = none
+ 184:	add	x5, x5, x16
+ 188:	ldr	x7, [x5]
+ 18c:	eor	x7, x7, x10
+ 190:	and	x8, x7, x11
+ 194:	rbit	x8, x8
+ 198:	clz	x8, x8
+ 19c:	and	x8, x8, #0xfffffffffffffff8
+ 1a0:	mov	x15, #0x40                  	// #64
+ 1a4:	sub	x15, x15, x8
+ 1a8:	lsl	x7, x7, x15
+ 1ac:	add	x5, x5, x8, lsr #3
+ 1b0:	add	x8, x7, x7, lsl #2
+ 1b4:	lsr	x15, x7, #8
+ 1b8:	add	x7, x15, x8, lsl #1
+ 1bc:	lsr	x8, x7, #16
+ 1c0:	and	x7, x7, x12
+ 1c4:	and	x8, x8, x12
+ 1c8:	mul	x8, x8, x14
+ 1cc:	madd	x7, x7, x13, x8
+ 1d0:	lsr	x7, x7, #32
+ 1d4:	cmp	w16, #0x0
+ 1d8:	cneg	w6, w7, ne  // ne = any
+ 1dc:	mov	x8, #0x18                  	// #24
+ 1e0:	madd	x8, x1, x8, x25
+ 1e4:	stp	w17, w6, [x8, #16]
+ 1e8:	add	x0, x0, #0x1
+ 1ec:	cmp	x0, x2
+ 1f0:	b.cc	fc <d7_parse+0xfc>  // b.lo, b.ul, b.last
+ 1f4:	add	x2, x26, #0x2, lsl #12
+ 1f8:	mov	x0, #0x0                   	// #0
+ 1fc:	cbz	x3, 320 <d7_parse+0x320>
+ 200:	ldr	w1, [x2, x0, lsl #2]
+ 204:	ldr	w5, [x27, x1, lsl #2]
+ 208:	add	x5, x19, x5
+ 20c:	add	x5, x5, #0x4
+ 210:	ldrb	w16, [x5]
+ 214:	cmp	w16, #0x2d
+ 218:	cset	w16, eq  // eq = none
+ 21c:	add	x5, x5, #0x1
+ 220:	ldr	x7, [x5]
+ 224:	eor	x7, x7, x10
+ 228:	and	x8, x7, x11
+ 22c:	rbit	x8, x8
+ 230:	clz	x8, x8
+ 234:	and	x8, x8, #0xfffffffffffffff8
+ 238:	mov	x15, #0x40                  	// #64
+ 23c:	sub	x15, x15, x8
+ 240:	lsl	x7, x7, x15
+ 244:	add	x5, x5, x8, lsr #3
+ 248:	add	x8, x7, x7, lsl #2
+ 24c:	lsr	x15, x7, #8
+ 250:	add	x7, x15, x8, lsl #1
+ 254:	lsr	x8, x7, #16
+ 258:	and	x7, x7, x12
+ 25c:	and	x8, x8, x12
+ 260:	mul	x8, x8, x14
+ 264:	madd	x7, x7, x13, x8
+ 268:	lsr	x7, x7, #32
+ 26c:	cmp	w16, #0x0
+ 270:	cneg	w6, w7, ne  // ne = any
+ 274:	mov	w17, w6
+ 278:	add	x5, x5, #0x1
+ 27c:	ldrb	w16, [x5]
+ 280:	cmp	w16, #0x2d
+ 284:	cset	w16, eq  // eq = none
+ 288:	add	x5, x5, #0x1
+ 28c:	ldr	x7, [x5]
+ 290:	eor	x7, x7, x10
+ 294:	and	x8, x7, x11
+ 298:	rbit	x8, x8
+ 29c:	clz	x8, x8
+ 2a0:	and	x8, x8, #0xfffffffffffffff8
+ 2a4:	mov	x15, #0x40                  	// #64
+ 2a8:	sub	x15, x15, x8
+ 2ac:	lsl	x7, x7, x15
+ 2b0:	add	x5, x5, x8, lsr #3
+ 2b4:	add	x8, x7, x7, lsl #2
+ 2b8:	lsr	x15, x7, #8
+ 2bc:	add	x7, x15, x8, lsl #1
+ 2c0:	lsr	x8, x7, #16
+ 2c4:	and	x7, x7, x12
+ 2c8:	and	x8, x8, x12
+ 2cc:	mul	x8, x8, x14
+ 2d0:	madd	x7, x7, x13, x8
+ 2d4:	lsr	x7, x7, #32
+ 2d8:	cmp	w16, #0x0
+ 2dc:	cneg	w6, w7, ne  // ne = any
+ 2e0:	mov	x8, #0x18                  	// #24
+ 2e4:	madd	x8, x1, x8, x25
+ 2e8:	stp	w17, w6, [x8, #16]
+ 2ec:	ldr	w7, [x20, x1, lsl #2]
+ 2f0:	add	x15, x19, x7
+ 2f4:	ldur	x6, [x15, #-8]
+ 2f8:	bic	x16, x9, x6
+ 2fc:	orr	x16, x16, #0x1
+ 300:	clz	x16, x16
+ 304:	mov	x15, #0x41                  	// #65
+ 308:	sub	x15, x15, x16
+ 30c:	lsr	x6, x6, x15
+ 310:	str	x6, [x23, x1, lsl #3]
+ 314:	add	x0, x0, #0x1
+ 318:	cmp	x0, x3
+ 31c:	b.cc	200 <d7_parse+0x200>  // b.lo, b.ul, b.last
+ 320:	add	x2, x2, #0x2, lsl #12
+ 324:	mov	x0, #0x0                   	// #0
+ 328:	cbz	x4, 3a0 <d7_parse+0x3a0>
+ 32c:	ldr	w1, [x2, x0, lsl #2]
+ 330:	ldr	w5, [x27, x1, lsl #2]
+ 334:	add	x5, x19, x5
+ 338:	ldur	x6, [x5, #12]
+ 33c:	bic	x7, x9, x6
+ 340:	rbit	x7, x7
+ 344:	clz	x7, x7
+ 348:	and	x7, x7, #0xfffffffffffffff8
+ 34c:	mov	x8, #0x40                  	// #64
+ 350:	sub	x8, x8, x7
+ 354:	lsl	x6, x6, x8
+ 358:	lsr	x6, x6, x8
+ 35c:	str	x6, [x23, x1, lsl #3]
+ 360:	ldr	w7, [x20, x1, lsl #2]
+ 364:	add	x15, x19, x7
+ 368:	ldur	x6, [x15, #-8]
+ 36c:	bic	x16, x9, x6
+ 370:	orr	x16, x16, #0x1
+ 374:	clz	x16, x16
+ 378:	mov	x15, #0x41                  	// #65
+ 37c:	sub	x15, x15, x16
+ 380:	lsr	x6, x6, x15
+ 384:	str	x6, [x24, x1, lsl #3]
+ 388:	mov	x8, #0x18                  	// #24
+ 38c:	madd	x8, x1, x8, x25
+ 390:	str	xzr, [x8, #16]
+ 394:	add	x0, x0, #0x1
+ 398:	cmp	x0, x4
+ 39c:	b.cc	32c <d7_parse+0x32c>  // b.lo, b.ul, b.last
+ 3a0:	ldp	x27, x28, [sp, #64]
+ 3a4:	ldp	x25, x26, [sp, #48]
+ 3a8:	ldp	x23, x24, [sp, #32]
+ 3ac:	ldp	x21, x22, [sp, #16]
+ 3b0:	ldp	x19, x20, [sp], #96
+ 3b4:	ret

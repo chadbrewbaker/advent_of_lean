@@ -1,0 +1,46 @@
+== Day 6 benchmarks: , 4 cores visible, Linux 6.8.0-149-generic aarch64, Sun Dec  6 21:14:36 UTC 2026
+cc: cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+count: part 1 v1: 21069 bytes, 51 boundary steps, 20 diagonal steps
+count: part 2 v2: 4854 tokens, 171 boundary steps, 78 straight steps
+count: part 1 v3: 4854 tokens, 51 boundary steps, 20 diagonal steps, 6 straight steps
+count: part 2 v3: 4854 tokens, 171 boundary steps, 78 straight steps
+trips: token_ends 330 (64-byte blocks), windows 4854, convert 606 (vector) + 6 (scalar), wires 4854
+answers: part 1 943, part 2 43,58
+tests: every token of 1-4 digits between any separators; all 21,970 windows through the lane kernel;
+       every version agrees with ref on the input
+       and on 1000 random grid manuals (odd sides 3..41, random ids, lines and placements)
+
+== run 1
+                                         ns       cycles   instructions counter cycles
+part 1 ref (06/day06.c)            25417062     84283376
+part 1 v1 (bytes, walks)              18070        59920
+part 1 v2 (SWAR, walks)               13412        44475
+part 1 v3 (SIMD, walks)               10592        35122
+part 2 ref (06/day06.c)               98603       326969
+part 2 v1 (bytes, walks)              18704        62023
+part 2 v2 (SWAR, walks)               14131        46859
+part 2 v3 (SIMD, walks)               11367        37694
+
+== run 2
+                                         ns       cycles   instructions counter cycles
+part 1 ref (06/day06.c)            25621167     84796348
+part 1 v1 (bytes, walks)              16695        55255
+part 1 v2 (SWAR, walks)               13376        44268
+part 1 v3 (SIMD, walks)               10598        35075
+part 2 ref (06/day06.c)               99237       328436
+part 2 v1 (bytes, walks)              18764        62101
+part 2 v2 (SWAR, walks)               14112        46704
+part 2 v3 (SIMD, walks)               11374        37642
+
+== run 3
+                                         ns       cycles   instructions counter cycles
+part 1 ref (06/day06.c)            24498646     83048090
+part 1 v1 (bytes, walks)              18243        61842
+part 1 v2 (SWAR, walks)               13451        45598
+part 1 v3 (SIMD, walks)               10672        36178
+part 2 ref (06/day06.c)               99104       335954
+part 2 v1 (bytes, walks)              17936        60800
+part 2 v2 (SWAR, walks)               13786        46733
+part 2 v3 (SIMD, walks)               11250        38135
+
+== done Sun Dec  6 21:15:12 UTC 2026

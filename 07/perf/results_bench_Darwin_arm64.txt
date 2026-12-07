@@ -1,0 +1,72 @@
+== Day 7 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Mon Dec  7 00:47:58 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+count: 825 lines (trips of the line loop), 939 names, 374 equations, 156 parameters, 42 constraints
+answers: part 1 17845,13930, part 2 11957,19491
+random + input outcomes: part 1 none 1152 / placed 1851; part 2 not forced 183 / off grid 0 / forced 2820
+tests: every version agrees with ref on the input and on 1000 random instruction sets
+       (consistent by construction; names placed forwards, only backwards, or nowhere)
+
+== run 1
+clock: 3.49 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                           9193      32078       170199        31902        85189        85160
+parse v2 (alone)                           6617      23090       118086        23091        24845        24873
+parse v3 (alone)                           6460      22542       119374        22569        22518        22543
+part 1 ref (07/day07.c)                 6478500   22605785     95072743     22626153
+part 1 v1 (bytes, worklist)               11102      38739       208891        38747       110252       109943
+part 1 v2 (line passes, worklist)          8917      31113       149805        31116        30964        31000
+part 1 v3 (asm lines, worklist)            8736      30484       151094        30518        30342        30376
+part 2 ref (07/day07.c)                 6471875   22582668     95072142     22604626
+part 2 v1 (bytes, groups mod p)           41188     143718       637660       143873       245798       246074
+part 2 v2 (line passes, lean forms)       27852      97184       504703        97289       124048       124126
+part 2 v3 (asm lines, lean forms)         27649      96477       505980        96569       126085       126226
+v3 piece: newlines                         1046       3648        22059         3651
+v3 piece: line passes (asm)                3578      12486        66892        12458
+v3 piece: keys to ids                      1589       5545        30421         5531
+v3 piece: part 1 worklist                  1939       6767        31723         6753
+v3 piece: part 2 forms                    20813      72623       386615        72590
+
+== run 2
+clock: 3.46 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                           8614      29803       170199        30017        85446        86037
+parse v2 (alone)                           6603      22844       118086        23014        22808        23026
+parse v3 (alone)                           6442      22288       119376        22503        22287        22501
+part 1 ref (07/day07.c)                 6426500   22235221     95072566     22444838
+part 1 v1 (bytes, worklist)               11113      38451       208884        38823       109023       109869
+part 1 v2 (line passes, worklist)          8830      30551       149800        30843        30714        31011
+part 1 v3 (asm lines, worklist)            8654      29942       151089        30229        30289        30580
+part 2 ref (07/day07.c)                 6429875   22246898     95072807     22450571
+part 2 v1 (bytes, groups mod p)           40937     141637       637635       142656       243952       246235
+part 2 v2 (line passes, lean forms)       27776      96103       504691        97034       125057       125677
+part 2 v3 (asm lines, lean forms)         27775      96101       505987        96692       122944       124136
+v3 piece: newlines                         1046       3619        22059         3653
+v3 piece: line passes (asm)                3568      12345        66892        12461
+v3 piece: keys to ids                      1579       5464        30421         5516
+v3 piece: part 1 worklist                  1937       6700        31723         6764
+v3 piece: part 2 forms                    20811      72003       386613        72697
+
+== run 3
+clock: 3.49 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                           8584      29972       170198        29984        83508        83535
+parse v2 (alone)                           6592      23014       118085        23024        23004        23011
+parse v3 (alone)                           6436      22471       119374        22483        22474        22485
+part 1 ref (07/day07.c)                 6419375   22412918     95072706     22416600
+part 1 v1 (bytes, worklist)               11104      38767       208884        38788       110530       110572
+part 1 v2 (line passes, worklist)          8847      30889       149800        30906        31117        31138
+part 1 v3 (asm lines, worklist)            8697      30364       151089        30382        30469        30484
+part 2 ref (07/day07.c)                 6423875   22428630     95072409     22436655
+part 2 v1 (bytes, groups mod p)           41155     143692       637640       143763       246570       246701
+part 2 v2 (line passes, lean forms)       27741      96857       504690        96881       127446       127515
+part 2 v3 (asm lines, lean forms)         27553      96201       505983        96254       128057       128104
+v3 piece: newlines                         1045       3650        22059         3652
+v3 piece: line passes (asm)                3568      12456        66892        12460
+v3 piece: keys to ids                      1579       5514        30421         5517
+v3 piece: part 1 worklist                  1936       6760        31723         6763
+v3 piece: part 2 forms                    20859      72829       386612        72865
+
+== done Mon Dec  7 00:49:02 CST 2026

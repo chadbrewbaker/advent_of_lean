@@ -452,6 +452,144 @@ jnb     .L3</code></pre><div class="iolegend"><span class="key io-load">load</sp
 <p>Counting instructions only, that is about <span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>16</mn><mo>≈</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">1 + 1 + 2 + 1 + 16 + 16 \approx 37</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">37</span></span></span></span></span> per 16 records, against 83 on the M2. Whether it is faster depends on how many loads and stores per cycle this core sustains for scattered byte updates. That must be measured, not guessed.</p>
 </details>
 </div>
+<h4 id="the-whole-program-in-assembly">The whole program, in assembly</h4>
+<p>The kernels above are functions. The complete Day 1 executable, with its file handling, is also written in assembly: <code>01/asm</code> in the companion repository, one file per machine, built with <code>as</code> and <code>ld</code> only, with no C and no libc. Its system calls are the red lines. Here is the part that reads the input:</p>
+<pre class="asm"><code>1:      movl    $SYS_openat, %eax             <span class="c"># fd = openat(AT_FDCWD, path, O_RDONLY)</span>
+        movq    $AT_FDCWD, %rdi
+        xorl    %edx, %edx
+        xorl    %r10d, %r10d
+<span class="io io-os" title="OS call">        syscall</span>
+        testq   %rax, %rax
+        js      .Lcant_read
+        movq    %rax, %r12                    <span class="c"># fd</span>
+        xorl    %r13d, %r13d                  <span class="c"># bytes read so far</span>
+.Lread:
+        movl    $BUFSZ, %edx
+        subq    %r13, %rdx                    <span class="c"># room left</span>
+        jz      .Ltoo_big
+        movl    $SYS_read, %eax               <span class="c"># read(fd, buf + n, room)</span>
+        movq    %r12, %rdi
+        leaq    buf(%rip), %rsi
+        addq    %r13, %rsi
+<span class="io io-os" title="OS call">        syscall</span>
+        testq   %rax, %rax
+        js      .Lcant_read
+        jz      .Lread_done
+        addq    %rax, %r13
+        jmp     .Lread
+.Lread_done:
+        movl    $SYS_close, %eax              <span class="c"># close(fd)</span>
+        movq    %r12, %rdi
+<span class="io io-os" title="OS call">        syscall</span></code></pre><div class="iolegend"><span class="key io-os">OS call</span> 3</div>
+<pre class="asm"><code>1:      mov     x0, #AT_FDCWD                 <span class="c">// fd = openat(AT_FDCWD, path, O_RDONLY)</span>
+        mov     x2, #0
+        mov     x3, #0
+        mov     x8, #SYS_openat
+<span class="io io-os" title="OS call">        svc     #0</span>
+        tbnz    x0, #63, .Lcant_read
+        mov     x19, x0                       <span class="c">// fd</span>
+        mov     x20, #0                       <span class="c">// bytes read so far</span>
+        adrp    x21, buf
+        add     x21, x21, :lo12:buf
+.Lread:
+        mov     x2, #BUFSZ
+        sub     x2, x2, x20                   <span class="c">// room left</span>
+        cbz     x2, .Ltoo_big
+        mov     x0, x19                       <span class="c">// read(fd, buf + n, room)</span>
+        add     x1, x21, x20
+        mov     x8, #SYS_read
+<span class="io io-os" title="OS call">        svc     #0</span>
+        tbnz    x0, #63, .Lcant_read
+        cbz     x0, .Lread_done
+        add     x20, x20, x0
+        b       .Lread
+.Lread_done:
+        mov     x0, x19                       <span class="c">// close(fd)</span>
+        mov     x8, #SYS_close
+<span class="io io-os" title="OS call">        svc     #0</span></code></pre><div class="iolegend"><span class="key io-os">OS call</span> 3</div>
+<p>The whole process takes about 131 µs on the M2 Ultra’s Linux VM, less than <code>/bin/true</code>, because there is no dynamic loader and no libc to start. Its three kernels (<code>d1_count</code> reads the IDs, <code>d1_select</code> keeps the four commonest and four rarest, <code>d1_answers</code> multiplies and checks for ties) are proved memory-safe on both machines by the same tool as Door 2’s. The five system calls, in <code>_start</code>, are outside that proof.</p>
+</details>
+<details class="answers code">
+<summary>
+Code answers: the whole puzzle in easy-to-read C
+</summary>
+<p>One short C program that reads the puzzle’s input (one crate number per line) and answers both doors. It is written to be read, not to be fast; the Machine answers are the fast version. A tally does all the work: one counter per crate number, then three passes over the counters to pick the winners. Nothing is sorted.</p>
+<pre class="c"><code>/* Door 1: the three numbers stamped most often, and the three stamped least often.
+   Input: one crate number per line.   cc -O2 -o day01 day01.c &amp;&amp; ./day01 &lt; input.txt */
+#include &lt;stdio.h&gt;
+
+#define MAXID 1000                     /* crate numbers are 0..999 */
+
+int count[MAXID];                      /* count[id] = how many crates have this number */
+
+/* The id with the largest (most = 1) or smallest (most = 0) count, among ids that appear and
+   are not taken yet. */
+int pick(int taken[], int most)
+{
+    int best = -1;
+    for (int id = 0; id &lt; MAXID; id++) {
+        if (count[id] == 0 || taken[id]) continue;
+        if (best &lt; 0 || (most ? count[id] &gt; count[best] : count[id] &lt; count[best])) best = id;
+    }
+    return best;
+}
+
+/* Multiply the three ids that pick() finds, one after another. */
+long password(int most)
+{
+    int taken[MAXID] = {0};
+    long product = 1;
+    for (int k = 0; k &lt; 3; k++) {
+        int id = pick(taken, most);
+        taken[id] = 1;
+        product *= id;
+    }
+    return product;
+}
+
+int main(void)
+{
+    int id;
+    while (scanf(&quot;%d&quot;, &amp;id) == 1)      /* tally every crate */
+        if (id &gt;= 0 &amp;&amp; id &lt; MAXID) count[id]++;
+    printf(&quot;first door:  %ld\n&quot;, password(1));
+    printf(&quot;second door: %ld\n&quot;, password(0));
+    return 0;
+}</code></pre>
+<p>To try it on the riddle:</p>
+<pre><code>cc -O2 -o day01 day01.c
+printf &#39;%s\n&#39; 3 3 3 3 3 3 5 5 5 5 5 8 8 8 8 4 4 4 9 9 2 | ./day01</code></pre>
+<p>It prints <strong>120 and 72</strong>. It also gives the puzzle’s own examples, and the same answers on the full puzzle input that the Lean proofs certify (tested, not proved: the C code itself is not verified).</p>
+</details>
+<details class="answers code">
+<summary>
+Lean answers: the whole puzzle in easy-to-read Lean
+</summary>
+<p>The same method as the C, as a short Lean 4 program (core Lean, no libraries). The tally is a fold over the crate numbers into an array of counters; picking the winners sorts the numbers that appear by their counts and keeps three. This is a <em>program</em>, not a proof: the proofs that these answers are right live in the companion repository.</p>
+<pre class="lean"><code>/-! Door 1: the three numbers stamped most often, and the three stamped least often.
+    Input: one crate number per line.      lean --run Day01.lean &lt; input.txt -/
+
+/-- How many crates carry each number 0..999. -/
+def tally (ids : List Nat) : Array Nat :=
+  ids.foldl (fun counts id =&gt; counts.modify id (· + 1)) (Array.replicate 1000 0)
+
+/-- The three numbers that appear most often (`most = true`) or least often (`most = false`),
+    among the numbers that appear at all. -/
+def threeBy (counts : Array Nat) (most : Bool) : List Nat :=
+  let present := (List.range 1000).filter (fun id =&gt; counts[id]! &gt; 0)
+  let before (a b : Nat) : Bool :=
+    if most then counts[a]! ≥ counts[b]! else counts[a]! ≤ counts[b]!
+  (present.mergeSort before).take 3
+
+def main : IO Unit := do
+  let text ← (← IO.getStdin).readToEnd
+  let ids := (text.splitOn &quot;\n&quot;).filterMap (fun line =&gt; line.trimAscii.toString.toNat?)
+  let counts := tally ids
+  IO.println s!&quot;first door:  {(threeBy counts true).foldl (· * ·) 1}&quot;
+  IO.println s!&quot;second door: {(threeBy counts false).foldl (· * ·) 1}&quot;</code></pre>
+<p>To try it on the riddle (Lean 4.30):</p>
+<pre><code>printf &#39;%s\n&#39; 3 3 3 3 3 3 5 5 5 5 5 8 8 8 8 4 4 4 9 9 2 | lean --run Day01.lean</code></pre>
+<p>It prints <strong>120 and 72</strong>. For the full puzzle, <code>lake build</code> in the book’s <code>advent/lean</code> folder makes one fast executable per door (<code>.lake/build/bin/day01 &lt; input.txt</code>); it gives the puzzle’s examples and the same answers that the Lean proofs certify (tested).</p>
 </details>
 </section></main><script>
 document.querySelectorAll('div.tabs').forEach(function(box){

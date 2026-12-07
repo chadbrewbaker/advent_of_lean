@@ -1,0 +1,43 @@
+== Day 5 benchmarks: Intel(R) Xeon(R) Processor @ 2.30GHz, 2 cores visible, Linux 6.18.44-fc-v1252 x86_64, Sun Dec  6 19:41:25 CST 2026
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+== run 1
+answers: part 1 23672, part 2 40676585
+tests: the formulas match press on every v for 300 random button sets; every version agrees with ref
+       on the input and on random button sets (300 for part 1, 60 for part 2); the assembly's presses match on every v for the input and 299 random button sets
+clock: 3.76 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (05/day05.c)               11071        41681
+part 1 v2 (bfs, integers)              1118         4210
+part 1 v3 (bfs, unswitched)             690         2599
+part 2 ref (05/day05.c)             2543402      9575668
+part 2 v2 (levels, SIMD)              53044       199705
+part 2 asm                            16624        62589
+
+== run 2
+answers: part 1 23672, part 2 40676585
+tests: the formulas match press on every v for 300 random button sets; every version agrees with ref
+       on the input and on random button sets (300 for part 1, 60 for part 2); the assembly's presses match on every v for the input and 299 random button sets
+clock: 3.84 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (05/day05.c)               10873        41719
+part 1 v2 (bfs, integers)              1217         4669
+part 1 v3 (bfs, unswitched)             711         2730
+part 2 ref (05/day05.c)             2547578      9774870
+part 2 v2 (levels, SIMD)              55337       212325
+part 2 asm                            14774        56685
+
+== run 3
+answers: part 1 23672, part 2 40676585
+tests: the formulas match press on every v for 300 random button sets; every version agrees with ref
+       on the input and on random button sets (300 for part 1, 60 for part 2); the assembly's presses match on every v for the input and 299 random button sets
+clock: 3.81 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (05/day05.c)               11073        42226
+part 1 v2 (bfs, integers)              1235         4709
+part 1 v3 (bfs, unswitched)             744         2836
+part 2 ref (05/day05.c)             3836384     14630219
+part 2 v2 (levels, SIMD)              89230       340281
+part 2 asm                            14199        54148
+
+== done Sun Dec  6 19:41:43 CST 2026

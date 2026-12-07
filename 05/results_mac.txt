@@ -1,0 +1,34 @@
+== Day 5 on Apple M2 Ultra, 26.5, Sat Dec  5 00:56:40 CST 2026
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+
+== 1. lake build Day05 (spec, proofs, examples, kernel checks of the input and the part 2 certificate; a few minutes)
+Build completed successfully (9 jobs).
+   126 s
+
+== 2. axioms of the main theorems (expected: at most propext, Classical.choice, Quot.sound)
+'Day05.mem_reach' depends on axioms: [propext, Quot.sound]
+'Day05.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day05.ex_buttons' does not depend on any axioms
+'Day05.ex_reach' depends on axioms: [propext, Quot.sound]
+'Day05.ex_answer' depends on axioms: [propext, Quot.sound]
+'Day05.input_answer' depends on axioms: [propext, Quot.sound]
+'Day05.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day05.reachable_le_mask' depends on axioms: [propext, Quot.sound]
+'Day05.mask_le_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day05.answer2_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day05.ex2_limit' does not depend on any axioms
+'Day05.ex2_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day05.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   sorry/admit/native_decide in sources: 0
+
+== 3. the buttons in 05/Day05/Input.lean are 05/input.txt
+   same: [*8] [8] [oct] [/2] [*9] [1->9] [0->9] [bksp] [2]
+
+== 4. C solution
+   examples ok (4268, 35332647); 9 buttons, 91 distinct numbers in 3 presses
+   part 1: 23672
+   part 2: 40676585 (8837 distinct numbers)
+   part 1   C: 23672   Lean (input_answer): 23672   agree
+   part 2   C: 40676585   Lean (part2): 40676585   agree
+
+== done Sat Dec  5 00:58:47 CST 2026

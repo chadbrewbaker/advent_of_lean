@@ -1,0 +1,31 @@
+== Day 6 on Apple M2 Ultra, 26.5, Sun Dec  6 16:48:41 CST 2026
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+
+== 1. lake build Day06 (spec, proofs, examples, the input's grid certificate, part 2's cases; under a minute)
+Build completed successfully (24 jobs).
+   2 s
+
+== 2. axioms of the main theorems (expected: at most propext, Classical.choice, Quot.sound)
+'Day06.middle_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.middle_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.check_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.check_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.ex_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.path_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.dist_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.ex2_placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.ex2_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day06.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   sorry/admit/native_decide in sources: 0
+
+== 3. the manual in 06/Day06/Input.lean is 06/input.txt
+   same: 1574 lines
+
+== 4. C solution
+   part 1: 943 (1681 lights)
+   part 2: 43,58
+   part 1   C: 943   Lean (part1): 943   agree
+   part 2   C: 43,58   Lean (part2): 43,58   agree
+
+== done Sun Dec  6 16:48:45 CST 2026

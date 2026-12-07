@@ -378,6 +378,117 @@ addq    %rdx, %rcx                    <span class="c"># running total (four tota
 </details>
 </div>
 </details>
+<details class="answers code">
+<summary>
+Code answers: the whole puzzle in easy-to-read C
+</summary>
+<p>One short C program that reads the puzzle’s input (the program, one line of color letters) and answers both doors. It is written to be read, not to be fast; the Machine answers are the fast version. The second door simply plays the elves’ trick move by move. The Advanced answers show it always comes to <span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">6n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mord mathnormal">n</span></span></span></span></span> minus the largest key, so a single pass would do, but the trick itself is easier to trust.</p>
+<pre class="c"><code>/* Door 2: how far the robot walks. The waypoints repeat r o y g b v, and the robot starts on red.
+   Input: the program, one line of color letters.   cc -O2 -o day02 day02.c &amp;&amp; ./day02 &lt; input.txt */
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+/* A color&#39;s place in the repeating pattern: r 0, o 1, y 2, g 3, b 4, v 5. */
+int place(char c)
+{
+    return (int)(strchr(&quot;roygbv&quot;, c) - &quot;roygbv&quot;);
+}
+
+/* Steps from color `from` to the next waypoint of color `to` (always 1 to 6: never 0). */
+int steps(int from, int to)
+{
+    int d = (to - from + 6) % 6;
+    return d == 0 ? 6 : d;
+}
+
+int main(void)
+{
+    char prog[100000];
+    if (scanf(&quot;%99999s&quot;, prog) != 1) return 1;
+    int n = (int)strlen(prog);
+
+    /* First door: follow the program as written. */
+    long total = 0;
+    int at = 0;                                       /* start on red */
+    for (int i = 0; i &lt; n; i++) {
+        total += steps(at, place(prog[i]));
+        at = place(prog[i]);
+    }
+    printf(&quot;first door:  %ld\n&quot;, total);
+
+    /* Second door: the elves&#39; trick. At every move, use the instruction that moves the
+       robot furthest, among the ones not used yet. */
+    int left[6] = {0};                                /* how many of each color remain */
+    for (int i = 0; i &lt; n; i++) left[place(prog[i])]++;
+    total = 0;
+    at = 0;
+    for (int move = 0; move &lt; n; move++) {
+        int best = -1;
+        for (int c = 0; c &lt; 6; c++)
+            if (left[c] &gt; 0 &amp;&amp; (best &lt; 0 || steps(at, c) &gt; steps(at, best))) best = c;
+        total += steps(at, best);
+        left[best]--;
+        at = best;
+    }
+    printf(&quot;second door: %ld\n&quot;, total);
+    return 0;
+}</code></pre>
+<p>To try it on the riddle:</p>
+<pre><code>cc -O2 -o day02 day02.c
+echo gyr | ./day02</code></pre>
+<p>It prints <strong>12 and 14</strong>. It also gives the puzzle’s own examples, and the same answers on the full puzzle input that the Lean proofs certify (tested, not proved: the C code itself is not verified).</p>
+</details>
+<details class="answers code">
+<summary>
+Lean answers: the whole puzzle in easy-to-read Lean
+</summary>
+<p>The same method as the C, as a short Lean 4 program (core Lean, no libraries). Both doors are small loops written in Lean’s <code>do</code> notation, with <code>let mut</code> for the robot’s position and the running total, so they read almost like the C. This is a <em>program</em>, not a proof: the proofs that these answers are right live in the companion repository.</p>
+<pre class="lean"><code>/-! Door 2: how far the robot walks. The waypoints repeat r o y g b v, and the robot starts on red.
+    Input: the program, one line of color letters.      lean --run Day02.lean &lt; input.txt -/
+
+/-- A color&#39;s place in the repeating pattern: r 0, o 1, y 2, g 3, b 4, v 5. -/
+def place : Char → Nat
+  | &#39;r&#39; =&gt; 0 | &#39;o&#39; =&gt; 1 | &#39;y&#39; =&gt; 2 | &#39;g&#39; =&gt; 3 | &#39;b&#39; =&gt; 4 | _ =&gt; 5
+
+/-- Steps from color `here` to the next waypoint of color `there`: always 1 to 6, never 0. -/
+def steps (here there : Nat) : Nat :=
+  let d := (there + 6 - here) % 6
+  if d == 0 then 6 else d
+
+/-- First door: follow the program as written. -/
+def walk (prog : List Nat) : Nat := Id.run do
+  let mut at_ := 0          -- start on red
+  let mut total := 0
+  for c in prog do
+    total := total + steps at_ c
+    at_ := c
+  return total
+
+/-- Second door: the elves&#39; trick. At every move, use the instruction (not used yet) that moves
+    the robot furthest. -/
+def trick (prog : List Nat) : Nat := Id.run do
+  let mut left := Array.replicate 6 0          -- how many of each color remain
+  for c in prog do
+    left := left.modify c (· + 1)
+  let mut at_ := 0
+  let mut total := 0
+  for _ in prog do
+    let usable := (List.range 6).filter (fun c =&gt; left[c]! &gt; 0)
+    let best := usable.foldl (fun b c =&gt; if steps at_ c &gt; steps at_ b then c else b) usable.head!
+    total := total + steps at_ best
+    left := left.modify best (· - 1)
+    at_ := best
+  return total
+
+def main : IO Unit := do
+  let text ← (← IO.getStdin).readToEnd
+  let prog := (text.toList.filter Char.isAlpha).map place
+  IO.println s!&quot;first door:  {walk prog}&quot;
+  IO.println s!&quot;second door: {trick prog}&quot;</code></pre>
+<p>To try it on the riddle (Lean 4.30):</p>
+<pre><code>echo gyr | lean --run Day02.lean</code></pre>
+<p>It prints <strong>12 and 14</strong>. For the full puzzle, <code>lake build</code> in the book’s <code>advent/lean</code> folder makes one fast executable per door (<code>.lake/build/bin/day02 &lt; input.txt</code>); it gives the puzzle’s examples and the same answers that the Lean proofs certify (tested).</p>
+</details>
 </section></main><script>
 document.querySelectorAll('div.tabs').forEach(function(box){
   var tabs=[].slice.call(box.querySelectorAll(':scope > details.tab'));

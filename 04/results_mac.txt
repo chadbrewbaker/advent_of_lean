@@ -1,0 +1,63 @@
+== Day 4 on Apple M2 Ultra, 26.5, Fri Dec  4 23:32:50 CST 2026
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+
+== 1. lake build Day04 (spec, proofs, examples, kernel checks of the input and the part 2 certificate)
+Build completed successfully (29 jobs).
+   1 s
+
+== 2. axioms of the main theorems (expected: at most propext, Classical.choice, Quot.sound)
+'Day04.prints_fits' depends on axioms: [propext]
+'Day04.fits_prints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.cost_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex_prints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.input_chars' depends on axioms: [propext]
+'Day04.input_answer' depends on axioms: [propext]
+'Day04.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.chk_prints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.conflict_not_fits' depends on axioms: [propext, Quot.sound]
+'Day04.minCost_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.cost_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex2_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex2_prints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.ex2_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.input2_cert' depends on axioms: [propext]
+'Day04.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Roofline.lower_bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Roofline.lower_bound2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Roofline.load_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Roofline.any_floor_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Roofline.any_floor_x86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Roofline.p1_issue_floor_measured' depends on axioms: [propext, Quot.sound]
+'Day04.Roofline.p2_issue_floor_measured' depends on axioms: [propext, Quot.sound]
+'Day04.Roofline.asm_p1_issue_floor_measured' depends on axioms: [propext, Quot.sound]
+'Day04.Roofline.asm_p2_issue_floor_measured' depends on axioms: [propext, Quot.sound]
+'Day04.Roofline2.code_conflict' depends on axioms: [propext, Quot.sound]
+'Day04.Roofline2.exact_column' depends on axioms: [propext, Quot.sound]
+'Day04.Roofline2.cost_eq_one_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day04.Floors.AsmM2P1.all_issue' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.AsmM2P2.all_issue' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.AsmXeonP1.all_vec512' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.AsmXeonP2.all_alu' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.XeonP1.all_alu' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.XeonP2.all_alu' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.M2gccP1.all_issue' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.M2gccP2.all_alu' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.M2clangP1.all_issue' depends on axioms: [propext, Quot.sound]
+'Day04.Floors.M2clangP2.all_alu' depends on axioms: [propext, Quot.sound]
+   sorry/admit/native_decide in sources: 0
+
+== 3. the input in 04/Day04/InputData.lean is 04/input.txt
+   same barcodes, 4022 rows
+
+== 4. C solution
+   examples ok (16, 16); 4022 barcodes, 20000 cells
+   part 1: 8001
+   part 2: 1597
+   part 1   C: 8001   Lean (input_answer): 8001   agree
+   part 2   C: 1597   Lean (part2): 1597   agree
+
+== done Fri Dec  4 23:32:52 CST 2026

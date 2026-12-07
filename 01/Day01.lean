@@ -17,3 +17,4 @@ import Day01.Machine
 import Day01.Cand
 import Day01.CandModel
 import Day01.MachineX86
+import Day01.AsmLanes

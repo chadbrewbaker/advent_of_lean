@@ -1,6 +1,6 @@
 name = "advent_of_lean"
 version = "0.1.0"
-defaultTargets = ["Day01", "day01", "Day02", "Day03"]
+defaultTargets = ["Day01", "day01", "Day02", "Day03", "Day04", "Day05", "Day06", "Day07"]
 
 # Day 1 lives in 01/: the library Day01 (01/Day01.lean, 01/Day01/*.lean) and the executable (01/Main.lean)
 [[lean_lib]]
@@ -23,6 +23,16 @@ srcDir = "02"
 name = "Day03"
 srcDir = "03"
 
+# Day 4 lives in 04/: the library Day04 (04/Day04.lean, 04/Day04/*.lean)
+[[lean_lib]]
+name = "Day04"
+srcDir = "04"
+
+# Day 5 lives in 05/: the library Day05 (05/Day05.lean, 05/Day05/*.lean)
+[[lean_lib]]
+name = "Day05"
+srcDir = "05"
+
 # Day 2 without C: Lean reads the input and calls the assembly kernels in 02/asm.
 # Run 02/asm/build.sh first; it assembles the kernel for this machine into 02/asm/build/day02.o.
 [[lean_exe]]
@@ -42,3 +52,13 @@ srcDir = "02/asm/certs"
 [[lean_lib]]
 name = "AsmSafe01"
 srcDir = "01/asm/certs"
+
+# Day 6 lives in 06/: the library Day06 (06/Day06.lean, 06/Day06/*.lean)
+[[lean_lib]]
+name = "Day06"
+srcDir = "06"
+
+# Day 7 lives in 07/: the library Day07 (07/Day07.lean, 07/Day07/*.lean)
+[[lean_lib]]
+name = "Day07"
+srcDir = "07"

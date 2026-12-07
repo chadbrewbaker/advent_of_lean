@@ -1,0 +1,108 @@
+== Day 7 benchmarks: , 4 cores visible, Linux 6.8.0-149-generic aarch64, Mon Dec  7 06:46:42 UTC 2026
+cc: cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+07/perf/day07_fast.c: In function ‘main’:
+07/perf/day07_fast.c:941:65: warning: ‘%s’ directive output may be truncated writing up to 4799 bytes into a region of size 64 [-Wformat-truncation=]
+  941 |             if (kind == 0 && rn(4)) { snprintf(line[nl++], 64, "%s is at %lld,%lld", nm[i], (long long)X[i], (long long)Y[i]); }
+      |                                                                 ^~
+07/perf/day07_fast.c:941:64: note: directive argument in the range [0, 39998]
+  941 |             if (kind == 0 && rn(4)) { snprintf(line[nl++], 64, "%s is at %lld,%lld", nm[i], (long long)X[i], (long long)Y[i]); }
+      |                                                                ^~~~~~~~~~~~~~~~~~~~
+07/perf/day07_fast.c:941:64: note: directive argument in the range [0, 39998]
+In file included from /usr/include/stdio.h:894,
+                 from 07/perf/../day07.c:19,
+                 from 07/perf/day07_fast.c:38:
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin___snprintf_chk’ output between 11 and 4818 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+count: 825 lines (trips of the line loop), 939 names, 374 equations, 156 parameters, 42 constraints
+07/perf/day07_fast.c: In function ‘main’:
+07/perf/day07_fast.c:941:65: warning: ‘%s’ directive output may be truncated writing up to 4799 bytes into a region of size 64 [-Wformat-truncation=]
+  941 |             if (kind == 0 && rn(4)) { snprintf(line[nl++], 64, "%s is at %lld,%lld", nm[i], (long long)X[i], (long long)Y[i]); }
+      |                                                                 ^~
+07/perf/day07_fast.c:941:64: note: directive argument in the range [0, 39998]
+  941 |             if (kind == 0 && rn(4)) { snprintf(line[nl++], 64, "%s is at %lld,%lld", nm[i], (long long)X[i], (long long)Y[i]); }
+      |                                                                ^~~~~~~~~~~~~~~~~~~~
+07/perf/day07_fast.c:941:64: note: directive argument in the range [0, 39998]
+In file included from /usr/include/stdio.h:894,
+                 from 07/perf/../day07.c:19,
+                 from 07/perf/day07_fast.c:38:
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin___snprintf_chk’ output between 11 and 4818 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+answers: part 1 17845,13930, part 2 11957,19491
+random + input outcomes: part 1 none 1152 / placed 1851; part 2 not forced 183 / off grid 0 / forced 2820
+tests: every version agrees with ref on the input and on 1000 random instruction sets
+       (consistent by construction; names placed forwards, only backwards, or nowhere)
+
+== run 1
+clock: 3.46 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                           8389      29042                                  83579
+parse v2 (alone)                           7500      25965                                  27501
+parse v3 (alone)                           6691      23163                                  23763
+part 1 ref (07/day07.c)                 4877591   16885961                          
+part 1 v1 (bytes, worklist)               11423      39546                                 115059
+part 1 v2 (line passes, worklist)          9599      33232                                  35614
+part 1 v3 (asm lines, worklist)            8783      30406                                  30990
+part 2 ref (07/day07.c)                 4880695   16896707                          
+part 2 v1 (bytes, groups mod p)           39462     136616                                 247574
+part 2 v2 (line passes, lean forms)       31402     108712                                 141063
+part 2 v3 (asm lines, lean forms)         30624     106018                                 134208
+v3 piece: newlines                          878       3041
+v3 piece: line passes (asm)                3717      12868
+v3 piece: keys to ids                      1970       6821
+v3 piece: part 1 worklist                  1915       6630
+v3 piece: part 2 forms                    23513      81399
+
+== run 2
+clock: 3.46 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                           8396      29090                                  83827
+parse v2 (alone)                           7516      26042                                  27946
+parse v3 (alone)                           6711      23251                                  23505
+part 1 ref (07/day07.c)                 4898065   16970342                          
+part 1 v1 (bytes, worklist)               11643      40341                                 114706
+part 1 v2 (line passes, worklist)          9629      33363                                  36242
+part 1 v3 (asm lines, worklist)            8825      30577                                  31154
+part 2 ref (07/day07.c)                 4909427   17009708                          
+part 2 v1 (bytes, groups mod p)           39504     136869                                 241632
+part 2 v2 (line passes, lean forms)       31426     108883                                 140833
+part 2 v3 (asm lines, lean forms)         30641     106161                                 134637
+v3 piece: newlines                          875       3031
+v3 piece: line passes (asm)                3712      12861
+v3 piece: keys to ids                      1968       6820
+v3 piece: part 1 worklist                  1916       6637
+v3 piece: part 2 forms                    23545      81576
+
+== run 3
+clock: 3.46 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                           8432      29211                                  84243
+parse v2 (alone)                           7501      25988                                  27790
+parse v3 (alone)                           6694      23192                                  23519
+part 1 ref (07/day07.c)                 4893141   16951675                          
+part 1 v1 (bytes, worklist)               11433      39607                                 112845
+part 1 v2 (line passes, worklist)          9622      33333                                  35147
+part 1 v3 (asm lines, worklist)            8807      30512                                  31371
+part 2 ref (07/day07.c)                 4917094   17034657                          
+part 2 v1 (bytes, groups mod p)           41021     142111                                 243301
+part 2 v2 (line passes, lean forms)       31621     109547                                 142096
+part 2 v3 (asm lines, lean forms)         30732     106468                                 138677
+v3 piece: newlines                          875       3031
+v3 piece: line passes (asm)                3707      12844
+v3 piece: keys to ids                      1968       6816
+v3 piece: part 1 worklist                  1915       6634
+v3 piece: part 2 forms                    23544      81567
+
+== done Mon Dec  7 06:47:48 UTC 2026

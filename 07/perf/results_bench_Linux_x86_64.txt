@@ -1,0 +1,72 @@
+== Day 7 benchmarks: Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores visible, Linux 6.18.44-fc-v1252 x86_64, Mon Dec  7 00:45:18 CST 2026
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+count: 825 lines (trips of the line loop), 939 names, 374 equations, 156 parameters, 42 constraints
+answers: part 1 17845,13930, part 2 11957,19491
+random + input outcomes: part 1 none 1152 / placed 1851; part 2 not forced 183 / off grid 0 / forced 2820
+tests: every version agrees with ref on the input and on 1000 random instruction sets
+       (consistent by construction; names placed forwards, only backwards, or nowhere)
+
+== run 1
+clock: 2.82 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                          12175      34367                                 118548
+parse v2 (alone)                          14717      41545                                  48691
+parse v3 (alone)                          13876      39169                                  39196
+part 1 ref (07/day07.c)                 9665348   27283647                          
+part 1 v1 (bytes, worklist)               16465      46477                                 183414
+part 1 v2 (line passes, worklist)         18313      51695                                  65907
+part 1 v3 (asm lines, worklist)           17910      50556                                  52540
+part 2 ref (07/day07.c)                 9551359   26961873                          
+part 2 v1 (bytes, groups mod p)           74260     209625                                 356355
+part 2 v2 (line passes, lean forms)       51777     146159                                 223675
+part 2 v3 (asm lines, lean forms)         51579     145600                                 219052
+v3 piece: newlines                         1305       3684
+v3 piece: line passes (asm)                7380      20833
+v3 piece: keys to ids                      4692      13246
+v3 piece: part 1 worklist                  3115       8793
+v3 piece: part 2 forms                    36611     103346
+
+== run 2
+clock: 2.82 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                          12784      36005                                 128458
+parse v2 (alone)                          18393      51804                                  47036
+parse v3 (alone)                          13310      37487                                  39237
+part 1 ref (07/day07.c)                 9615871   27083452                          
+part 1 v1 (bytes, worklist)               15800      44503                                 168155
+part 1 v2 (line passes, worklist)         32661      91990                                 106575
+part 1 v3 (asm lines, worklist)           28603      80561                                  90970
+part 2 ref (07/day07.c)                 9915000   27925960                          
+part 2 v1 (bytes, groups mod p)           86697     244186                                 362868
+part 2 v2 (line passes, lean forms)       52620     148207                                 230923
+part 2 v3 (asm lines, lean forms)         49686     139943                                 204302
+v3 piece: newlines                         1275       3591
+v3 piece: line passes (asm)                7082      19947
+v3 piece: keys to ids                      4703      13247
+v3 piece: part 1 worklist                  2929       8250
+v3 piece: part 2 forms                    37949     106886
+
+== run 3
+clock: 2.79 GHz (dependent adds)
+                                     same input                                             fresh             
+                                             ns     cycles instructions   ctr cycles       cycles   ctr cycles
+parse v1 (alone)                          11705      32636                                 116422
+parse v2 (alone)                          15056      41980                                  47943
+parse v3 (alone)                          13793      38458                                  39605
+part 1 ref (07/day07.c)                10063132   28058294                          
+part 1 v1 (bytes, worklist)               15616      43541                                 162236
+part 1 v2 (line passes, worklist)         18206      50763                                  65026
+part 1 v3 (asm lines, worklist)           16837      46944                                  54426
+part 2 ref (07/day07.c)                10013237   27919174                          
+part 2 v1 (bytes, groups mod p)           72650     202565                                 353361
+part 2 v2 (line passes, lean forms)       52029     145068                                 211491
+part 2 v3 (asm lines, lean forms)         49287     137423                                 202812
+v3 piece: newlines                         1380       3848
+v3 piece: line passes (asm)                7156      19952
+v3 piece: keys to ids                      4719      13156
+v3 piece: part 1 worklist                  3098       8637
+v3 piece: part 2 forms                    55272     154111
+
+== done Mon Dec  7 00:46:29 CST 2026

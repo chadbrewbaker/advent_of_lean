@@ -1,0 +1,76 @@
+== Day 4 benchmarks: Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores visible, Linux 6.18.44-fc-v1252 x86_64, Fri Dec  4 23:26:08 CST 2026
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+trips: part 1 swar 4022 lines, simd 2011 pairs; part 2 scan 1317399 cell steps, simd 83775 chunks + 272 scalar steps (p < 16); probe 12483 probe steps (10845 in the loop), 1300 chunks, 0 scalar steps
+
+== every line of 1..8 cells
+exhaustive: every version agrees with ref on all 6725600 lines of 1..8 cells (part 1 and part 2), with and without a newline
+
+== run 1
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+clock: 3.23 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (04/day04.c)              163991       529591
+part 1 swar (8 cells/word)            55068       177835
+part 1 simd (SSE2, 2 lines)           22082        71312
+part 1 v2 (column-major)               3378        10910
+part 1 asm                             3406        11000
+part 2 ref (04/day04.c)              176554       570161
+part 2 scan (early exit)            1338164      4321445
+part 2 simd (SSE2, 16 cells)         134529       434445
+part 2 probe + simd (SSE2)            56632       182885
+part 2 v2 (probe 64, max/min)          3396        10968
+part 2 asm                             2091         6754
+  v2: line ends (split_pos)             553         1787
+  v2: + slots (split_slots)            2760         8914
+  v2: join + probes                    1797         5804
+  v2: join                              505         1632
+  reading the lines alone             13109        42336
+
+== run 2
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+clock: 3.25 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (04/day04.c)              161866       526822
+part 1 swar (8 cells/word)            53290       173441
+part 1 simd (SSE2, 2 lines)           21718        70685
+part 1 v2 (column-major)               3430        11165
+part 1 asm                             3464        11273
+part 2 ref (04/day04.c)              195469       636189
+part 2 scan (early exit)            1254783      4083913
+part 2 simd (SSE2, 16 cells)         139569       454252
+part 2 probe + simd (SSE2)            51759       168459
+part 2 v2 (probe 64, max/min)          2499         8132
+part 2 asm                             2052         6679
+  v2: line ends (split_pos)             662         2154
+  v2: + slots (split_slots)            2266         7375
+  v2: join + probes                    1568         5104
+  v2: join                              443         1442
+  reading the lines alone             12593        40986
+
+== run 3
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+clock: 3.19 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (04/day04.c)              181908       580655
+part 1 swar (8 cells/word)            73548       234767
+part 1 simd (SSE2, 2 lines)           21619        69007
+part 1 v2 (column-major)               3403        10862
+part 1 asm                             3241        10345
+part 2 ref (04/day04.c)              166619       531854
+part 2 scan (early exit)            1280981      4088931
+part 2 simd (SSE2, 16 cells)         141690       452279
+part 2 probe + simd (SSE2)            49438       157808
+part 2 v2 (probe 64, max/min)          2527         8067
+part 2 asm                             2165         6911
+  v2: line ends (split_pos)             619         1977
+  v2: + slots (split_slots)            2199         7019
+  v2: join + probes                    1734         5536
+  v2: join                              573         1828
+  reading the lines alone             12252        39108
+
+== done Fri Dec  4 23:27:07 CST 2026

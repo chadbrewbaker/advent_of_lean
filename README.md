@@ -1,6 +1,6 @@
 # Advent of Lean
 
-![The Advent Train: a steam engine pulls twelve numbered boxcars through a snowy night. Cars 1 to 3 stand open, showing a crate, a jar of thunder and a pine tree; the rest are closed and tied with bows. Two elves wave from the snow.](images/advent-train.svg)
+![The Advent Train: a steam engine pulls twelve numbered boxcars through a snowy night. Cars 1 to 6 stand open, showing a crate, a jar of thunder, a pine tree, a parabola, a little microwave and a tiny grid of lights; the rest are closed and tied with bows. Two elves wave from the snow.](images/advent-train.svg)
 
 This repository contains Lean 4 and other supporting code for modeling the Advent of Code 2026
 problems: a specification, proved-correct algorithms and lower bounds, proved roofline floors, and
@@ -12,8 +12,8 @@ Each door retells one day's puzzle as a riddle in verse, with pictures. Click a 
 
 | | | | |
 |:-:|:-:|:-:|:-:|
-| [**1**<br>The Dusty Shed](01/) | [**2**<br>The Thunder Farm](02/) | [**3**<br>The Foggy Forest](03/) | **4**<br>*opens Dec 4* |
-| **5**<br>*opens Dec 5* | **6**<br>*opens Dec 6* | **7**<br>*opens Dec 7* | **8**<br>*opens Dec 8* |
+| [**1**<br>The Dusty Shed](01/) | [**2**<br>The Thunder Farm](02/) | [**3**<br>The Foggy Forest](03/) | [**4**<br>The Perilous Pier](04/) |
+| [**5**<br>The Fancy Microwave](05/) | [**6**<br>The Foggy Airfield](06/) | **7**<br>*opens Dec 7* | **8**<br>*opens Dec 8* |
 | **9**<br>*opens Dec 9* | **10**<br>*opens Dec 10* | **11**<br>*opens Dec 11* | **12**<br>*opens Dec 12* |
 
 On GitHub, a door opens that day's folder. Its README starts with the riddle, followed by the Lean

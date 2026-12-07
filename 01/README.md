@@ -343,6 +343,14 @@ kernel for both parts.
   registers) until three. The answer is the IDs above that level and the smallest IDs at it. Part 2 works the
   same way on count − 1, where absent IDs wrap to 255. Ties go to the smaller ID, as in v0.
 
+**Checked per record** (AI-assisted, human review required):
+* `Day01/AsmLanes.lean` (core Lean, `bv_decide`): the format check (`vpsubb` of "000\n", then at most 9, 9, 9, 0
+  per byte) passes exactly on three digits and a newline (`format_iff`), and then the dot product with 100,
+  10, 1, 0 is 5328 + the ID, with the ID below 1000 (`addr_eq`).
+* `asm/check/lane_equiv_x86.py` (z3) reads the constants and the instructions of `.Lpass1` and `.Lcheck` out
+  of `day01_x86.S` and proves the same for the running maximum over several records, so the text that runs is
+  what the Lean lemma is about. A changed limit byte is caught.
+
 **What was tried first, and why it was slower:**
 * Reading the addresses back from a 64-byte store right away. Store forwarding failed at 133 cycles per 16
   records, 16,400 cycles in all.

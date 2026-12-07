@@ -1,0 +1,76 @@
+== Day 4 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Fri Dec  4 23:30:06 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+trips: part 1 swar 4022 lines, simd 2011 pairs; part 2 scan 1317399 cell steps, simd 83775 chunks + 272 scalar steps (p < 16); probe 12483 probe steps (10845 in the loop), 1300 chunks, 0 scalar steps
+
+== every line of 1..8 cells
+exhaustive: every version agrees with ref on all 6725600 lines of 1..8 cells (part 1 and part 2), with and without a newline
+
+== run 1
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+clock: 3.39 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (04/day04.c)               92531       313790         637556         318177
+part 1 swar (8 cells/word)            22427        76056         412134          75389
+part 1 simd (NEON, 2 lines)           18305        62075         341737          60872
+part 1 v2 (column-major)               9417        31935         171346          31418
+part 1 asm                             4901        16619          84868          16349
+part 2 ref (04/day04.c)               95432       323626         500485         317431
+part 2 scan (early exit)            1299203      4405829       12194813        4320086
+part 2 simd (NEON, 16 cells)         110955       376268        2247060         365796
+part 2 probe + simd (NEON)            27177        92161         392276          90520
+part 2 v2 (probe 64, max/min)          4623        15678         115055          15626
+part 2 asm                             2814         9544          67370           9414
+  v2: line ends (split_pos)            3242        10994
+  v2: + slots (split_slots)            7004        23752
+  v2: join + probes                    3695        12529
+  v2: join                             2460         8342
+  reading the lines alone             10779        36554
+
+== run 2
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+clock: 3.38 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (04/day04.c)               96330       325603         637536         323768
+part 1 swar (8 cells/word)            22393        75690         412186          75513
+part 1 simd (NEON, 2 lines)           18132        61289         341795          61537
+part 1 v2 (column-major)               9349        31602         171359          31434
+part 1 asm                             4841        16362          84885          16372
+part 2 ref (04/day04.c)               94835       320549         500423         312118
+part 2 scan (early exit)            1301109      4397845       12195439        4314459
+part 2 simd (NEON, 16 cells)         109514       370164        2246839         364801
+part 2 probe + simd (NEON)            25635        86649         392322          87990
+part 2 v2 (probe 64, max/min)          4701        15888         115054          15643
+part 2 asm                             2794         9445          67374           9422
+  v2: line ends (split_pos)            3249        10983
+  v2: + slots (split_slots)            6939        23453
+  v2: join + probes                    3703        12517
+  v2: join                             2515         8501
+  reading the lines alone             10796        36490
+
+== run 3
+answers: part 1 8001, part 2 1597
+tests: every version agrees with ref on the input and 600 random documents
+clock: 3.35 GHz (dependent adds)
+                                         ns       cycles   instructions counter cycles
+part 1 ref (04/day04.c)               95838       321225         637854         327479
+part 1 swar (8 cells/word)            22540        75548         412135          75278
+part 1 simd (NEON, 2 lines)           18525        62090         341756          60907
+part 1 v2 (column-major)               9409        31538         171352          31411
+part 1 asm                             4957        16616          84871          16352
+part 2 ref (04/day04.c)               96471       323346         500567         314156
+part 2 scan (early exit)            1310750      4393307       12194727        4322846
+part 2 simd (NEON, 16 cells)         108131       362428        2246908         366931
+part 2 probe + simd (NEON)            26634        89270         392273          86301
+part 2 v2 (probe 64, max/min)          4688        15714         115049          15617
+part 2 asm                             2827         9476          67371           9411
+  v2: line ends (split_pos)            3237        10850
+  v2: + slots (split_slots)            7023        23540
+  v2: join + probes                    3688        12363
+  v2: join                             2485         8329
+  reading the lines alone             10760        36065
+
+== done Fri Dec  4 23:30:59 CST 2026

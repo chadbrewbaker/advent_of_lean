@@ -9,7 +9,8 @@
 //
 // CONTRACT (the notation of clang's -fbounds-safety; for asmsafe)
 // contract: uint64_t d1_count(const uint8_t *__counted_by(n) p, uint64_t n, uint32_t *__counted_by(1000) counts);
-// contract: uint64_t d1_select(const uint32_t *__counted_by(1000) counts, uint64_t *__counted_by(2) out);
+// contract: void d1_select(const uint32_t *__counted_by(1000) counts, uint64_t *__counted_by(8) keys);
+// contract: uint64_t d1_answers(const uint64_t *__counted_by(8) keys, uint64_t *__counted_by(2) out);
 
         .set    BUFSZ, 1048576
         .set    SYS_openat, 56
@@ -67,10 +68,15 @@ _start:
 
         adrp    x0, counts                    // pick the winners
         add     x0, x0, :lo12:counts
+        adrp    x1, keys
+        add     x1, x1, :lo12:keys
+        bl      d1_select
+        adrp    x0, keys
+        add     x0, x0, :lo12:keys
         adrp    x22, answers
         add     x22, x22, :lo12:answers
         mov     x1, x22
-        bl      d1_select
+        bl      d1_answers
         mov     x23, x0                       // bit 0: part 1 determined, bit 1: part 2
 
         adrp    x24, out                      // "part 1: ...\npart 2: ...\n"
@@ -199,7 +205,7 @@ d1_count:
         ret
         .size   d1_count, .-d1_count
 
-// d1_select(x0 = counts[1000], x1 = out[2]) -> x0 = bit 0: part 1 determined, bit 1: part 2.
+// d1_select(x0 = counts[1000], x1 = keys[8]): the four largest and four smallest nonzero keys.
 // Keys count << 32 | id; the four largest (x3 >= x4 >= x5 >= x6) and the four smallest nonzero
 // (x7 <= x9 <= x10 <= x11), each counter through a chain of compare-exchanges (csel, no branches).
 // A zero count enters the top chain as 0 and the bottom chain as all ones. As in the x86 file.
@@ -253,30 +259,39 @@ d1_select:
         cmp     x12, #999                     // (<= 999 rather than < 1000: the form asmsafe's
         b.ls    .Ls_loop                      //  lifter keeps the loop bound through)
 
-        and     x13, x3, #0xffffffff          // out[0] = id1 * id2 * id3
-        and     x14, x4, #0xffffffff
-        mul     x13, x13, x14
-        and     x14, x5, #0xffffffff
-        mul     x13, x13, x14
-        str     x13, [x1]
-        and     x13, x7, #0xffffffff          // out[1]
-        and     x14, x9, #0xffffffff
-        mul     x13, x13, x14
-        and     x14, x10, #0xffffffff
-        mul     x13, x13, x14
-        str     x13, [x1, #8]
-
-        lsr     x13, x5, #32                  // determinacy: third largest count (0: fewer than three)
-        lsr     x14, x6, #32                  // fourth largest (0: none)
-        cmp     x13, x14
-        cset    x0, hi                        // part 1: third > fourth
-        lsr     x13, x10, #32                 // third smallest (all ones: fewer than three)
-        lsr     x14, x11, #32                 // fourth smallest (all ones: none)
-        cmp     x13, x14
-        cset    x15, lo                       // part 2: third < fourth (all ones is above every count)
-        orr     x0, x0, x15, lsl #1
+        stp     x3, x4, [x1]                  // keys[0..3]: the four largest, keys[4..7]: the four smallest
+        stp     x5, x6, [x1, #16]
+        stp     x7, x9, [x1, #32]
+        stp     x10, x11, [x1, #48]
         ret
         .size   d1_select, .-d1_select
+
+// d1_answers(x0 = keys[8], x1 = out[2]) -> x0 = bit 0: part 1 determined, bit 1: part 2. As in the x86 file.
+        .globl  d1_answers
+d1_answers:
+        ldr     w9, [x0]                      // out[0] = id1 * id2 * id3
+        ldr     w10, [x0, #8]
+        mul     x9, x9, x10
+        ldr     w10, [x0, #16]
+        mul     x9, x9, x10
+        str     x9, [x1]
+        ldr     w9, [x0, #32]                 // out[1] = the three rarest IDs' product
+        ldr     w10, [x0, #40]
+        mul     x9, x9, x10
+        ldr     w10, [x0, #48]
+        mul     x9, x9, x10
+        str     x9, [x1, #8]
+        ldr     w9, [x0, #20]                 // third largest count (high half of key 2)
+        ldr     w10, [x0, #28]                // fourth largest
+        cmp     w9, w10
+        cset    x11, hi                       // part 1: third > fourth
+        ldr     w9, [x0, #52]                 // third smallest count
+        ldr     w10, [x0, #60]                // fourth smallest
+        cmp     w9, w10
+        cset    x12, lo                       // part 2: third < fourth
+        orr     x0, x11, x12, lsl #1
+        ret
+        .size   d1_answers, .-d1_answers
 
 // ------------------------------------------------------------------ data
         .section .rodata
@@ -295,6 +310,7 @@ msg_bad_id:       .ascii "day01: an ID is 1000 or more\n"
         .p2align 6
 buf:     .zero BUFSZ
 counts:  .zero 4000
+keys:    .zero 64
 answers: .zero 16
 digits:  .zero 24
 out:     .zero 128

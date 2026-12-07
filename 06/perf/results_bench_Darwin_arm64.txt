@@ -1,0 +1,46 @@
+== Day 6 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Sun Dec  6 15:12:05 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+count: part 1 v1: 21069 bytes, 51 boundary steps, 20 diagonal steps
+count: part 2 v2: 4854 tokens, 171 boundary steps, 78 straight steps
+count: part 1 v3: 4854 tokens, 51 boundary steps, 20 diagonal steps, 6 straight steps
+count: part 2 v3: 4854 tokens, 171 boundary steps, 78 straight steps
+trips: token_ends 330 (64-byte blocks), windows 4854, convert 606 (vector) + 6 (scalar), wires 4854
+answers: part 1 943, part 2 43,58
+tests: every token of 1-4 digits between any separators; all 21,970 windows through the lane kernel;
+       every version agrees with ref on the input
+       and on 1000 random grid manuals (odd sides 3..41, random ids, lines and placements)
+
+== run 1
+                                         ns       cycles   instructions counter cycles
+part 1 ref (06/day06.c)            26440500     92235140      132518050       92284182
+part 1 v1 (bytes, walks)              17067        59538         224765          57663
+part 1 v2 (SWAR, walks)               12389        43218         223023          42722
+part 1 v3 (SIMD, walks)               10229        35683         201154          34846
+part 2 ref (06/day06.c)              109045       380393        1208194         373329
+part 2 v1 (bytes, walks)              18941        66073         240206          65758
+part 2 v2 (SWAR, walks)               13036        45476         238448          45219
+part 2 v3 (SIMD, walks)               10855        37866         216633          37663
+
+== run 2
+                                         ns       cycles   instructions counter cycles
+part 1 ref (06/day06.c)            27636000     92437755      132869325       94048950
+part 1 v1 (bytes, walks)              16050        53686         224780          55188
+part 1 v2 (SWAR, walks)               12409        41506         222987          42985
+part 1 v3 (SIMD, walks)               10087        33740         201129          34983
+part 2 ref (06/day06.c)              106881       357498        1207195         370592
+part 2 v1 (bytes, walks)              20322        67974         240379          69647
+part 2 v2 (SWAR, walks)               13127        43909         238478          45498
+part 2 v3 (SIMD, walks)               11025        36877         216677          37808
+
+== run 3
+                                         ns       cycles   instructions counter cycles
+part 1 ref (06/day06.c)            27444000     94240966      132863505       93813231
+part 1 v1 (bytes, walks)              14698        50473         224655          51307
+part 1 v2 (SWAR, walks)               12214        41941         222944          42626
+part 1 v3 (SIMD, walks)                9984        34284         201090          34859
+part 2 ref (06/day06.c)              104350       358330        1206990         364337
+part 2 v1 (bytes, walks)              19049        65414         240146          66540
+part 2 v2 (SWAR, walks)               12888        44256         238435          45159
+part 2 v3 (SIMD, walks)               10676        36660         216579          37408
+
+== done Sun Dec  6 15:12:42 CST 2026
