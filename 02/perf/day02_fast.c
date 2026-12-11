@@ -746,6 +746,7 @@ static double measure_ghz(void)
     return best;
 }
 
+#ifndef BENCH_NO_MAIN   /* bench/ includes this file for its solvers */
 int main(int argc, char **argv)
 {
     const char *path = argc > 1 ? argv[1] : "02/input.txt";
@@ -819,3 +820,4 @@ int main(int argc, char **argv)
 #endif
     return 0;
 }
+#endif

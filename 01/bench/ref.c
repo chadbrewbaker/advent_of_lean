@@ -12,7 +12,7 @@ static uint64_t solve(const unsigned char *p, size_t n, int rare) {
     uint32_t cur = 0; int in = 0;
     for (size_t i = 0; i < n; i++) {
         unsigned d = (unsigned)p[i] - '0';
-        if (d < 10) { cur = cur * 10 + d; in = 1; }
+        if (d < 10) { if (cur < 1000) cur = cur * 10 + d; in = 1; }     /* 4+ digits: an ID no longer, and no wraparound */
         else if (in) { if (cur < 1000) cnt[cur]++; cur = 0; in = 0; }
     }
     if (in && cur < 1000) cnt[cur]++;
@@ -30,7 +30,9 @@ int main(int argc, char **argv) {
     const char *path = argc > 1 ? argv[1] : "input.txt";
     long iters = argc > 2 ? atol(argv[2]) : 100000;
     FILE *f = fopen(path, "rb"); if (!f) { perror(path); return 1; }
-    static unsigned char buf[1 << 20]; size_t n = fread(buf, 1, sizeof buf, f); fclose(f);
+    static unsigned char buf[1 << 20]; size_t n = fread(buf, 1, sizeof buf, f);
+    if (n == sizeof buf && fgetc(f) != EOF) { fprintf(stderr, "%s: larger than 1 MB\n", path); return 1; }
+    fclose(f);
     for (int rare = 0; rare < 2; rare++) {
         uint64_t ans = solve(buf, n, rare), acc = 0;
         struct timespec t0, t1; clock_gettime(CLOCK_MONOTONIC, &t0);

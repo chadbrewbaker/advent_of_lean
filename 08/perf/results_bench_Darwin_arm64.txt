@@ -1,0 +1,79 @@
+== Day 8 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Tue Dec  8 10:47:50 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+67108863 intervals checked, q < 2^51 (up to q = 2251799780130815): 0 failures
+first failure above: n = 134217728 (q about 2^53.0)
+67108863 intervals checked, q < 2^51 (up to q = 2251799780130815): 0 failures
+first failure above: n = 134217728 (q about 2^53.0)
+ref: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb
+v1: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v2: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v3: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v4: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v5: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v6: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v7: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+v8: part 1 dqgcpfcbfqgcbvdq, part 2 pfvdqgbcpfvdqqfb ok
+random: 0 wrong
+one level of the walk, fed back: v7 square root 40.3, v7 table 13.0, v8 square root 28.8 (counter cycles per level)
+
+== run 1
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref1         340.9 ns       1180 ctr cycles       7990 instructions
+  part 1 v1           413.4 ns       1426 ctr cycles       4244 instructions
+  part 1 v2            98.7 ns        341 ctr cycles       1038 instructions
+  part 1 v3            81.6 ns        281 ctr cycles        988 instructions
+  part 1 v4            73.4 ns        251 ctr cycles        948 instructions
+  part 1 v5            25.4 ns         88 ctr cycles        434 instructions
+  part 1 v6             9.2 ns         32 ctr cycles        210 instructions
+  part 1 v7             7.2 ns         25 ctr cycles        185 instructions
+  part 1 v8             7.3 ns         26 ctr cycles        187 instructions
+  part 2 v1          2511.6 ns       8648 ctr cycles      14787 instructions
+  part 2 v2           233.1 ns        806 ctr cycles       1531 instructions
+  part 2 v3           131.8 ns        455 ctr cycles       1342 instructions
+  part 2 v4            84.0 ns        290 ctr cycles       1298 instructions
+  part 2 v5            37.0 ns        128 ctr cycles        485 instructions
+  part 2 v6            16.2 ns         56 ctr cycles        281 instructions
+  part 2 v7            15.2 ns         53 ctr cycles        243 instructions
+  part 2 v8            12.8 ns         45 ctr cycles        248 instructions
+
+== run 2
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref1         339.8 ns       1179 ctr cycles       7990 instructions
+  part 1 v1           411.9 ns       1421 ctr cycles       4244 instructions
+  part 1 v2            98.8 ns        341 ctr cycles       1038 instructions
+  part 1 v3            81.2 ns        280 ctr cycles        988 instructions
+  part 1 v4            73.2 ns        250 ctr cycles        948 instructions
+  part 1 v5            25.8 ns         88 ctr cycles        434 instructions
+  part 1 v6             9.2 ns         32 ctr cycles        210 instructions
+  part 1 v7             7.2 ns         25 ctr cycles        185 instructions
+  part 1 v8             7.3 ns         26 ctr cycles        187 instructions
+  part 2 v1          2510.5 ns       8649 ctr cycles      14788 instructions
+  part 2 v2           233.4 ns        806 ctr cycles       1531 instructions
+  part 2 v3           131.6 ns        455 ctr cycles       1342 instructions
+  part 2 v4            83.8 ns        289 ctr cycles       1298 instructions
+  part 2 v5            36.9 ns        128 ctr cycles        485 instructions
+  part 2 v6            16.3 ns         56 ctr cycles        281 instructions
+  part 2 v7            15.2 ns         53 ctr cycles        243 instructions
+  part 2 v8            12.8 ns         45 ctr cycles        248 instructions
+
+== run 3
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref1         338.2 ns       1176 ctr cycles       7990 instructions
+  part 1 v1           412.5 ns       1422 ctr cycles       4245 instructions
+  part 1 v2            98.3 ns        341 ctr cycles       1038 instructions
+  part 1 v3            81.1 ns        280 ctr cycles        988 instructions
+  part 1 v4            74.4 ns        256 ctr cycles        948 instructions
+  part 1 v5            26.0 ns         90 ctr cycles        434 instructions
+  part 1 v6             9.2 ns         32 ctr cycles        210 instructions
+  part 1 v7             7.3 ns         25 ctr cycles        185 instructions
+  part 1 v8             7.3 ns         26 ctr cycles        187 instructions
+  part 2 v1          2503.5 ns       8639 ctr cycles      14786 instructions
+  part 2 v2           233.4 ns        805 ctr cycles       1531 instructions
+  part 2 v3           131.4 ns        454 ctr cycles       1342 instructions
+  part 2 v4            84.2 ns        291 ctr cycles       1298 instructions
+  part 2 v5            36.9 ns        128 ctr cycles        485 instructions
+  part 2 v6            16.3 ns         57 ctr cycles        281 instructions
+  part 2 v7            15.1 ns         53 ctr cycles        243 instructions
+  part 2 v8            12.9 ns         45 ctr cycles        248 instructions
+
+== done Tue Dec  8 10:48:14 CST 2026

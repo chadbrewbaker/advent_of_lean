@@ -1,0 +1,35 @@
+== Day 10 on Apple M2 Ultra, 26.5, Thu Dec 10 17:46:21 CST 2026
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+
+== 1. lake build Day10 (spec, certificate checker, examples, the input's answer)
+Build completed successfully (11 jobs).
+   26 s
+
+== 2. axioms of the main theorems (expected: at most propext, Classical.choice, Quot.sound)
+'Day10.minMoves_unique' depends on axioms: [propext, Quot.sound]
+'Day10.answer_unique' depends on axioms: [propext, Quot.sound]
+'Day10.minMoves_of_labels' depends on axioms: [propext, Quot.sound]
+'Day10.minMoves_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day10.ex_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day10.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day10.part1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day10.answer2_unique' depends on axioms: [propext, Quot.sound]
+'Day10.ex1_word' depends on axioms: [propext, Quot.sound]
+'Day10.ex1_after5' depends on axioms: [propext, Quot.sound]
+   sorry/admit/native_decide in sources: 0
+
+== 3. the input in 10/Day10/Data.lean is 10/input.txt
+   same
+
+== 4. C solution
+   region 1: 48 (part 1), 25 (part 2; A* expanded 3235 joint states)
+   region 2: 104 (part 1), 23 (part 2; A* expanded 26960 joint states)
+   region 3: 84 (part 1), 34 (part 2; A* expanded 19774 joint states)
+   region 4: 124 (part 1), 72 (part 2; A* expanded 51533 joint states)
+   region 5: 712 (part 1), 481 (part 2; A* expanded 128946 joint states)
+   part 1: 37021630464
+   part 2: 677055600
+   part 1   C: 37021630464   Lean (part1): 37021630464   agree
+   part 2   C: 677055600   (Lean: spec and the examples' sequences; the minimum itself is the C search's)
+
+== done Thu Dec 10 17:46:49 CST 2026

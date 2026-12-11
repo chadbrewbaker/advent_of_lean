@@ -148,19 +148,15 @@ SYM(d5_presses):
         b.ne    1b
         b       .Lp_done
 .Lp_oct:
-        movi    v19.8h, #7
         movi    v20.8h, #16, lsl #8           // 4096
 1:      ldr     q16, [x9], #16
-        ushr    v21.8h, v16.8h, #3
-        ushr    v22.8h, v16.8h, #6
-        ushr    v23.8h, v16.8h, #9
-        and     v21.16b, v21.16b, v19.16b     // d1
-        and     v22.16b, v22.16b, v19.16b     // d2
-        and     v23.16b, v23.16b, v19.16b     // d3
+        ushr    v21.8h, v16.8h, #3            // u1 = v >> 3   (no masks: for v < 4096,
+        ushr    v22.8h, v16.8h, #6            // u2 = v >> 6    v + 2 u1 + 20 u2 + 200 u3 = v + 2 d1 + 36 d2 + 488 d3;
+        ushr    v23.8h, v16.8h, #9            // u3 = v >> 9    santa swar day5-oct-short)
         mov     v18.16b, v16.16b
-        mla     v18.8h, v21.8h, v0.h[2]       // + 2 d1
-        mla     v18.8h, v22.8h, v0.h[3]       // + 36 d2
-        mla     v18.8h, v23.8h, v0.h[4]       // + 488 d3
+        mla     v18.8h, v21.8h, v0.h[2]       // + 2 u1
+        mla     v18.8h, v22.8h, v0.h[3]       // + 20 u2
+        mla     v18.8h, v23.8h, v0.h[4]       // + 200 u3
         cmhi    v17.8h, v20.8h, v16.8h        // v < 4096
         bif     v18.16b, v16.16b, v17.16b
         EMIT
@@ -366,7 +362,7 @@ END(SYM(d5_sum))
 
         RODATA
         .p2align 4
-d5a_k:  .short 3277, 10, 2, 36, 488, 0, 0, 0  /* by-element constants: v / 10 = sqdmulh(v, 3277) for v <= 9999 */
+d5a_k:  .short 3277, 10, 2, 20, 200, 0, 0, 0  /* by-element constants: v / 10 = sqdmulh(v, 3277) for v <= 9999 */
 OBJ(d5a_k, 16)
 d5a_w:  .byte 1, 2, 4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128
 OBJ(d5a_w, 16)

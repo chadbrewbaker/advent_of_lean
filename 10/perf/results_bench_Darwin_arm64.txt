@@ -1,0 +1,42 @@
+== Day 10 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Thu Dec 10 19:07:16 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+ref: 37021630464 677055600
+all versions agree on the input and the extra files
+
+== run 1
+v3   part 1       52.1 us   part 2     7508.9 us
+v4   part 1       55.1 us   part 2     9647.0 us
+v5   part 1       16.3 us   part 2     1910.6 us
+v6   part 1       16.2 us   part 2     1461.1 us
+v7   part 1       16.2 us   part 2     1313.7 us
+v8   part 1       16.1 us   part 2     1181.1 us
+v9   part 1       17.4 us   part 2      995.7 us
+v10  part 1       17.3 us   part 2      956.5 us
+v11  part 1       16.8 us   part 2      908.4 us
+v12  part 1       16.1 us   part 2      859.1 us
+
+== run 2
+v3   part 1       55.8 us   part 2     7626.5 us
+v4   part 1       59.9 us   part 2     9689.5 us
+v5   part 1       17.4 us   part 2     1918.0 us
+v6   part 1       16.0 us   part 2     1461.4 us
+v7   part 1       16.2 us   part 2     1316.7 us
+v8   part 1       17.1 us   part 2     1181.7 us
+v9   part 1       18.9 us   part 2     1000.2 us
+v10  part 1       17.3 us   part 2      957.8 us
+v11  part 1       16.7 us   part 2      915.3 us
+v12  part 1       16.6 us   part 2      859.2 us
+
+== run 3
+v3   part 1       68.2 us   part 2     7513.7 us
+v4   part 1       57.9 us   part 2     9601.1 us
+v5   part 1       16.1 us   part 2     1896.5 us
+v6   part 1       16.1 us   part 2     1451.2 us
+v7   part 1       15.9 us   part 2     1304.8 us
+v8   part 1       16.5 us   part 2     1166.6 us
+v9   part 1       18.5 us   part 2      990.5 us
+v10  part 1       17.3 us   part 2      952.9 us
+v11  part 1       16.8 us   part 2      904.9 us
+v12  part 1       16.7 us   part 2      854.5 us
+
+== done Thu Dec 10 19:08:08 CST 2026

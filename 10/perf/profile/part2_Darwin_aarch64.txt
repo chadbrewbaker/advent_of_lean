@@ -1,0 +1,25 @@
+bench/day10/solutions/../frozen/repo_best.Darwin_aarch64.s: 1648 blocks, 9318 instruction lines
+10/input.txt: part 2, 1000 calls, answers right
+annotated: .lake/tmp/bench/profile/day10-repo_best_frozen/repo_best.Darwin_aarch64.s.counts
+
+instructions executed per call: 10,775,237
+
+by function (instructions per call):
+       9,872,584   91.6%  _p2_v8  (repo_best.Darwin_aarch64.s)
+         360,330    3.3%  _hget  (repo_best.Darwin_aarch64.s)
+         287,722    2.7%  _s2_need_a  (repo_best.Darwin_aarch64.s)
+         247,277    2.3%  _s2_need_b  (repo_best.Darwin_aarch64.s)
+           7,297    0.1%  _hash_reset  (repo_best.Darwin_aarch64.s)
+              28    0.0%  _bench_p2  (repo_best.Darwin_aarch64.s)
+
+hottest lines (executions per call):
+      38,388.0  repo_best.Darwin_aarch64.s:10231  ldr	x24, [x20, x22, lsl #3]
+      38,388.0  repo_best.Darwin_aarch64.s:10232  cmp	x24, x25
+      38,388.0  repo_best.Darwin_aarch64.s:10233  b.eq	LBB2_1090
+      31,961.0  repo_best.Darwin_aarch64.s:10235  add	x8, sp, #4, lsl #12             ; =16384
+      31,961.0  repo_best.Darwin_aarch64.s:10236  add	x8, x8, #352
+      31,961.0  repo_best.Darwin_aarch64.s:10237  ldr	x25, [x8, x22, lsl #3]
+      31,961.0  repo_best.Darwin_aarch64.s:10238  ldr	w8, [sp, #288]                  ; 4-byte Folded Reload
+      31,961.0  repo_best.Darwin_aarch64.s:10239  cbz	w8, LBB2_1097
+folded stacks: .lake/tmp/bench/profile/day10-repo_best_frozen/flame.folded (7 stacks, 10,775,237 instructions per call)
+flame graph: .lake/tmp/bench/profile/day10-repo_best_frozen/flame.svg (15 frames)

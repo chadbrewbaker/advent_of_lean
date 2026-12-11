@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2522" viewBox="0 0 1240 2522" font-family="Helvetica, Arial, sans-serif">
+<rect width="1240" height="2522" fill="#fff"/>
+<text x="40" y="34" font-size="17" font-weight="bold" fill="#1f1f1f">A whole run, step by step: Apple M2 Ultra (Darwin_aarch64)</text>
+<text x="40" y="72" font-size="14" font-weight="bold" fill="#1f1f1f">Day 1<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 2.78 ms · pure code 0.3% of it</tspan></text>
+<text x="40" y="94" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 2.34 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="94" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 402.6 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="100" width="976.44" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 2.34 ms median, 185 page faults</title></rect>
+<rect x="1016.44" y="100" width="15.43" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 37.0 µs median</title></rect>
+<rect x="1031.87" y="100" width="168.13" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 402.6 µs median</title></rect>
+<text x="1024.2" y="122" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 37.0 µs</text>
+<path d="M1016.44,110 L40,191 L1200,191 L1031.87,110 Z" fill="#000" fill-opacity="0.04"/>
+<text x="218.2" y="136.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 18.6 µs</text>
+<text x="218.2" y="149.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="218.2" y="162.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="331.6" y1="191" x2="331.6" y2="167.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="331.6" cy="191" r="2" fill="#9a9a9a"/>
+<text x="624.2" y="136.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 7.5 µs, 2 page faults</text>
+<text x="624.2" y="149.0" font-size="10.5" fill="#5c5c5c">Copies the 7.7 KB input from the file cache</text>
+<text x="624.2" y="162.0" font-size="10.5" fill="#5c5c5c">into memory.</text>
+<line x1="740.3" y1="191" x2="740.3" y2="167.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="740.3" cy="191" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="149.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 2.8 µs</text>
+<text x="1075.8" y="162.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1156.2" y1="191" x2="1156.2" y2="167.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1156.2" cy="191" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="191" width="583.26" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 18.6 µs median</title></rect>
+<text x="331.6" y="207" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="623.26" y="191" width="234.12" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 7.5 µs median, 2 page faults</title></rect>
+<text x="740.3" y="207" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="857.38" y="191" width="70.62" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 2.2 µs median, 1 page faults</title></rect>
+<text x="892.7" y="207" font-size="10.5" fill="#fff" text-anchor="middle">init</text>
+<rect x="928.00" y="191" width="146.48" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 4.7 µs median, 2 page faults</title></rect>
+<text x="1001.2" y="207" font-size="10.5" fill="#fff" text-anchor="middle">part 1</text>
+<rect x="1074.48" y="191" width="37.92" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 1.2 µs median</title></rect>
+<rect x="1112.40" y="191" width="87.60" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 2.8 µs median</title></rect>
+<text x="1156.2" y="207" font-size="10.5" fill="#fff" text-anchor="middle">write</text>
+<rect x="928.00" y="218" width="13.59" height="5" fill="#6b2a0c"><title>part 1 warm: 433 ns</title></rect>
+<rect x="1074.48" y="218" width="13.59" height="5" fill="#6b2a0c"><title>part 2 warm: 433 ns</title></rect>
+<line x1="892.7" y1="215" x2="264.4" y2="254.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="892.7" cy="215" r="2" fill="#9a9a9a"/>
+<text x="198.0" y="258.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 2.2 µs</text>
+<text x="198.0" y="271.0" font-size="10.5" fill="#5c5c5c">x86-64: check the CPU for AVX-512</text>
+<text x="198.0" y="284.0" font-size="10.5" fill="#5c5c5c">and set up the counting area.</text>
+<text x="198.0" y="297.0" font-size="10.5" fill="#5c5c5c">AArch64: nothing to set up.</text>
+<text x="198.0" y="314.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="198.0" y="327.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_init (bench/day01/frozen/repo_best.Darwin_aarch64.s): 1 instructions per call; lines run: 8831</title>repo_best.Darwin_aarch64.s:8831  bench_init  100%</text>
+<line x1="1001.2" y1="223" x2="792.5" y2="254.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1001.2" cy="223" r="2" fill="#9a9a9a"/>
+<text x="522.0" y="258.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 4.7 µs cold, 433 ns warm, 2 page faults</text>
+<text x="522.0" y="271.0" font-size="10.5" fill="#5c5c5c">One vector pass counts how often each crate number</text>
+<text x="522.0" y="284.0" font-size="10.5" fill="#5c5c5c">occurs, then multiplies the three most common.</text>
+<text x="522.0" y="301.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="522.0" y="314.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_solve_v55 (bench/day01/frozen/repo_best.Darwin_aarch64.s): 11,025 instructions per call; lines run: 9670-9723,9749-9773,9780-10174,10178-10194,10200-10275,10332-10372,10445-10906,11441-11701</title>repo_best.Darwin_aarch64.s:9670–11701  solve_v55  100%</text>
+<text x="522.0" y="327.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p1 repo_best.Darwin_aarch64.s:8844-8862</title>+ 1 more function, under 1%</text>
+<line x1="1093.4" y1="223" x2="1061.4" y2="254.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1093.4" cy="223" r="2" fill="#9a9a9a"/>
+<text x="876.0" y="258.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 1.2 µs cold, 433 ns warm</text>
+<text x="876.0" y="271.0" font-size="10.5" fill="#5c5c5c">The same pass again (it gives both answers), this time</text>
+<text x="876.0" y="284.0" font-size="10.5" fill="#5c5c5c">multiplying the three least common.</text>
+<text x="876.0" y="301.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="876.0" y="314.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_solve_v55 (bench/day01/frozen/repo_best.Darwin_aarch64.s): 11,025 instructions per call; lines run: 9670-9723,9749-9773,9780-10174,10178-10194,10200-10275,10332-10372,10445-10906,11441-11701</title>repo_best.Darwin_aarch64.s:9670–11701  solve_v55  100%</text>
+<text x="876.0" y="327.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p2 repo_best.Darwin_aarch64.s:8876-8894</title>+ 1 more function, under 1%</text>
+<line x1="40" y1="362" x2="1200" y2="362" stroke="#e4e4e4"/>
+<text x="40" y="396" font-size="14" font-weight="bold" fill="#1f1f1f">Day 2<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 2.88 ms · pure code 0.1% of it</tspan></text>
+<text x="40" y="418" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 2.42 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="418" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 423.4 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="424" width="976.77" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 2.42 ms median, 184 page faults</title></rect>
+<rect x="1016.77" y="424" width="12.63" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 31.3 µs median</title></rect>
+<rect x="1029.40" y="424" width="170.60" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 423.4 µs median</title></rect>
+<text x="1023.1" y="446" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 31.3 µs</text>
+<path d="M1016.77,434 L40,515 L1200,515 L1029.40,434 Z" fill="#000" fill-opacity="0.04"/>
+<text x="291.4" y="460.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 19.7 µs</text>
+<text x="291.4" y="473.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="291.4" y="486.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="404.8" y1="515" x2="404.8" y2="491.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="404.8" cy="515" r="2" fill="#9a9a9a"/>
+<text x="793.5" y="460.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 7.1 µs, 2 page faults</text>
+<text x="793.5" y="473.0" font-size="10.5" fill="#5c5c5c">Copies the 1021-byte input from the file</text>
+<text x="793.5" y="486.0" font-size="10.5" fill="#5c5c5c">cache into memory.</text>
+<line x1="901.5" y1="515" x2="901.5" y2="491.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="901.5" cy="515" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="473.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 2.8 µs</text>
+<text x="1075.8" y="486.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1149.1" y1="515" x2="1149.1" y2="491.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1149.1" cy="515" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="515" width="729.60" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 19.7 µs median</title></rect>
+<text x="404.8" y="531" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="769.60" y="515" width="263.77" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 7.1 µs median, 2 page faults</title></rect>
+<text x="901.5" y="531" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="1033.37" y="515" width="20.07" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 542 ns median</title></rect>
+<rect x="1053.44" y="515" width="24.69" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 667 ns median</title></rect>
+<rect x="1078.13" y="515" width="20.07" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 542 ns median</title></rect>
+<rect x="1098.19" y="515" width="101.81" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 2.8 µs median</title></rect>
+<text x="1149.1" y="531" font-size="10.5" fill="#fff" text-anchor="middle">write</text>
+<rect x="1053.44" y="542" width="0.81" height="5" fill="#6b2a0c"><title>part 1 warm: 22 ns</title></rect>
+<rect x="1078.13" y="542" width="0.81" height="5" fill="#6b2a0c"><title>part 2 warm: 22 ns</title></rect>
+<line x1="1043.4" y1="539" x2="509.8" y2="578.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1043.4" cy="539" r="2" fill="#9a9a9a"/>
+<text x="443.4" y="582.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 542 ns</text>
+<text x="443.4" y="595.0" font-size="10.5" fill="#5c5c5c">Nothing to set up.</text>
+<line x1="1065.8" y1="547" x2="750.4" y2="578.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1065.8" cy="547" r="2" fill="#9a9a9a"/>
+<text x="570.6" y="582.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 667 ns cold, 22 ns warm</text>
+<text x="570.6" y="595.0" font-size="10.5" fill="#5c5c5c">Turns the robot&#x27;s letters into rainbow colors, 16 (NEON)</text>
+<text x="570.6" y="608.0" font-size="10.5" fill="#5c5c5c">or 64 (AVX-512) at a time, and adds up the steps it</text>
+<text x="570.6" y="621.0" font-size="10.5" fill="#5c5c5c">rolls.</text>
+<text x="570.6" y="638.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="570.6" y="651.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_solve_v3 (bench/day02/frozen/repo_best.Darwin_aarch64.s): 445 instructions per call; lines run: 144-145,180-209,220-276,391-426</title>repo_best.Darwin_aarch64.s:144–426  solve_v3  93%</text>
+<text x="570.6" y="664.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p1 (bench/day02/frozen/repo_best.Darwin_aarch64.s): 35 instructions per call; lines run: 24-63</title>repo_best.Darwin_aarch64.s:24–63  bench_p1  7%</text>
+<line x1="1088.2" y1="547" x2="1082.8" y2="578.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1088.2" cy="547" r="2" fill="#9a9a9a"/>
+<text x="903.0" y="582.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 542 ns cold, 22 ns warm</text>
+<text x="903.0" y="595.0" font-size="10.5" fill="#5c5c5c">The same pass again (it gives both answers): with the</text>
+<text x="903.0" y="608.0" font-size="10.5" fill="#5c5c5c">letters reordered to go furthest, the distance is 6 per</text>
+<text x="903.0" y="621.0" font-size="10.5" fill="#5c5c5c">letter minus how far back the farthest color is.</text>
+<text x="903.0" y="638.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="903.0" y="651.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_solve_v3 (bench/day02/frozen/repo_best.Darwin_aarch64.s): 445 instructions per call; lines run: 144-145,180-209,220-276,391-426</title>repo_best.Darwin_aarch64.s:144–426  solve_v3  93%</text>
+<text x="903.0" y="664.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p2 (bench/day02/frozen/repo_best.Darwin_aarch64.s): 35 instructions per call; lines run: 77-116</title>repo_best.Darwin_aarch64.s:77–116  bench_p2  7%</text>
+<line x1="40" y1="686" x2="1200" y2="686" stroke="#e4e4e4"/>
+<text x="40" y="720" font-size="14" font-weight="bold" fill="#1f1f1f">Day 3<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 2.88 ms · pure code 8.3% of it</tspan></text>
+<text x="40" y="742" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 2.24 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="742" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 374.6 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="748" width="899.72" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 2.24 ms median, 184 page faults</title></rect>
+<rect x="939.72" y="748" width="109.53" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 272.2 µs median</title></rect>
+<rect x="1049.26" y="748" width="150.74" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 374.6 µs median</title></rect>
+<text x="994.5" y="770" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 272.2 µs</text>
+<path d="M939.72,758 L40,839 L1200,839 L1049.26,758 Z" fill="#000" fill-opacity="0.04"/>
+<text x="40.0" y="784.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 17.1 µs</text>
+<text x="40.0" y="797.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="40.0" y="810.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="76.5" y1="839" x2="76.5" y2="815.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="76.5" cy="839" r="2" fill="#9a9a9a"/>
+<text x="296.8" y="784.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 11.9 µs, 4 page faults</text>
+<text x="296.8" y="797.0" font-size="10.5" fill="#5c5c5c">Copies the 19.6 KB input from the file cache</text>
+<text x="296.8" y="810.0" font-size="10.5" fill="#5c5c5c">into memory.</text>
+<line x1="138.3" y1="839" x2="292.8" y2="780.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="138.3" cy="839" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="797.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 3.3 µs</text>
+<text x="1075.8" y="810.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1192.9" y1="839" x2="1192.9" y2="815.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1192.9" cy="839" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="839" width="72.98" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 17.1 µs median</title></rect>
+<text x="76.5" y="855" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="112.98" y="839" width="50.60" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 11.9 µs median, 4 page faults</title></rect>
+<text x="138.3" y="855" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="163.58" y="839" width="2.31" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 542 ns median</title></rect>
+<rect x="165.89" y="839" width="637.26" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 149.5 µs median, 42 page faults</title></rect>
+<text x="484.5" y="855" font-size="10.5" fill="#fff" text-anchor="middle">part 1  ·  solve_sweep4_neon 89–1791</text>
+<rect x="803.15" y="839" width="382.64" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 89.8 µs median</title></rect>
+<text x="994.5" y="855" font-size="10.5" fill="#fff" text-anchor="middle">part 2  ·  solve_sweep4_neon 89–1791</text>
+<rect x="1185.80" y="839" width="14.20" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 3.3 µs median</title></rect>
+<rect x="165.89" y="866" width="271.37" height="5" fill="#6b2a0c"><title>part 1 warm: 63.7 µs</title></rect>
+<rect x="803.15" y="866" width="263.48" height="5" fill="#6b2a0c"><title>part 2 warm: 61.8 µs</title></rect>
+<line x1="164.7" y1="863" x2="164.7" y2="894.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="164.7" cy="863" r="2" fill="#9a9a9a"/>
+<text x="116.1" y="906.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 542 ns</text>
+<text x="116.1" y="919.0" font-size="10.5" fill="#5c5c5c">Nothing to set up.</text>
+<line x1="484.5" y1="871" x2="484.5" y2="894.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="484.5" cy="871" r="2" fill="#9a9a9a"/>
+<text x="307.5" y="906.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 149.5 µs cold, 63.7 µs warm, 42 page faults</text>
+<text x="307.5" y="919.0" font-size="10.5" fill="#5c5c5c">Sweeps the tree map once, row by row, counting squares</text>
+<text x="307.5" y="932.0" font-size="10.5" fill="#5c5c5c">with a tree on all four corners (upright for part 1;</text>
+<text x="307.5" y="945.0" font-size="10.5" fill="#5c5c5c">tilted ones too for part 2).</text>
+<text x="307.5" y="962.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="307.5" y="975.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_solve_sweep4_neon (bench/day03/frozen/repo_best.Darwin_aarch64.s): 950,244 instructions per call; lines run: 89-170,175-219,222-246,330-506,510-1426,1432-1456,1786-1791</title>repo_best.Darwin_aarch64.s:89–1791  solve_sweep4_neon  100%</text>
+<text x="307.5" y="988.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p1 repo_best.Darwin_aarch64.s:23-45</title>+ 1 more function, under 1%</text>
+<line x1="994.5" y1="871" x2="994.5" y2="894.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="994.5" cy="871" r="2" fill="#9a9a9a"/>
+<text x="817.5" y="906.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 89.8 µs cold, 61.8 µs warm</text>
+<text x="817.5" y="919.0" font-size="10.5" fill="#5c5c5c">The same sweep again (it gives both counts), this time</text>
+<text x="817.5" y="932.0" font-size="10.5" fill="#5c5c5c">reporting squares at any angle.</text>
+<text x="817.5" y="949.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="817.5" y="962.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_solve_sweep4_neon (bench/day03/frozen/repo_best.Darwin_aarch64.s): 950,244 instructions per call; lines run: 89-170,175-219,222-246,330-506,510-1426,1432-1456,1786-1791</title>repo_best.Darwin_aarch64.s:89–1791  solve_sweep4_neon  100%</text>
+<text x="817.5" y="975.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p2 repo_best.Darwin_aarch64.s:59-81</title>+ 1 more function, under 1%</text>
+<line x1="40" y1="1010" x2="1200" y2="1010" stroke="#e4e4e4"/>
+<text x="40" y="1044" font-size="14" font-weight="bold" fill="#1f1f1f">Day 4<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 4.21 ms · pure code 0.9% of it</tspan></text>
+<text x="40" y="1066" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 3.42 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="1066" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 683.6 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="1072" width="944.05" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 3.42 ms median, 184 page faults</title></rect>
+<rect x="984.05" y="1072" width="27.53" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 99.9 µs median</title></rect>
+<rect x="1011.58" y="1072" width="188.42" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 683.6 µs median</title></rect>
+<text x="997.8" y="1094" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 99.9 µs</text>
+<path d="M984.05,1082 L40,1163 L1200,1163 L1011.58,1082 Z" fill="#000" fill-opacity="0.04"/>
+<text x="115.3" y="1108.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 32.5 µs</text>
+<text x="115.3" y="1121.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="115.3" y="1134.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="228.7" y1="1163" x2="228.7" y2="1139.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="228.7" cy="1163" r="2" fill="#9a9a9a"/>
+<text x="426.2" y="1108.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 22.0 µs, 3 page faults</text>
+<text x="426.2" y="1121.0" font-size="10.5" fill="#5c5c5c">Copies the 23.5 KB input from the file cache</text>
+<text x="426.2" y="1134.0" font-size="10.5" fill="#5c5c5c">into memory.</text>
+<line x1="545.0" y1="1163" x2="545.0" y2="1139.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="545.0" cy="1163" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="1121.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 8.5 µs</text>
+<text x="1075.8" y="1134.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1150.6" y1="1163" x2="1150.6" y2="1139.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1150.6" cy="1163" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="1163" width="377.47" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 32.5 µs median</title></rect>
+<text x="228.7" y="1179" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="417.47" y="1163" width="255.03" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 22.0 µs median, 3 page faults</title></rect>
+<text x="545.0" y="1179" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="672.50" y="1163" width="12.10" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 1.0 µs median</title></rect>
+<rect x="684.61" y="1163" width="275.36" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 23.7 µs median, 5 page faults</title></rect>
+<text x="822.3" y="1179" font-size="10.5" fill="#fff" text-anchor="middle">part 1  ·  d4_split_pos 64–190, d4_p1k 285–385</text>
+<rect x="959.96" y="1163" width="141.31" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 12.2 µs median, 2 page faults</title></rect>
+<text x="1030.6" y="1179" font-size="10.5" fill="#fff" text-anchor="middle">part 2</text>
+<rect x="1101.28" y="1163" width="98.72" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 8.5 µs median</title></rect>
+<text x="1150.6" y="1179" font-size="10.5" fill="#fff" text-anchor="middle">write</text>
+<rect x="684.61" y="1190" width="56.46" height="5" fill="#6b2a0c"><title>part 1 warm: 4.9 µs</title></rect>
+<rect x="959.96" y="1190" width="32.57" height="5" fill="#6b2a0c"><title>part 2 warm: 2.8 µs</title></rect>
+<line x1="678.6" y1="1187" x2="357.4" y2="1226.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="678.6" cy="1187" r="2" fill="#9a9a9a"/>
+<text x="291.0" y="1230.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 1.0 µs</text>
+<text x="291.0" y="1243.0" font-size="10.5" fill="#5c5c5c">Builds the lookup tables the barcode</text>
+<text x="291.0" y="1256.0" font-size="10.5" fill="#5c5c5c">kernels use.</text>
+<text x="291.0" y="1273.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="291.0" y="1286.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_init (bench/day04/frozen/repo_best.Darwin_aarch64.s): 1 instructions per call; lines run: 18</title>repo_best.Darwin_aarch64.s:18  bench_init  100%</text>
+<line x1="822.3" y1="1195" x2="822.3" y2="1218.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="822.3" cy="1195" r="2" fill="#9a9a9a"/>
+<text x="603.0" y="1230.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 23.7 µs cold, 4.9 µs warm, 5 page faults</text>
+<text x="603.0" y="1243.0" font-size="10.5" fill="#5c5c5c">For each barcode, finds the shortest instruction list</text>
+<text x="603.0" y="1256.0" font-size="10.5" fill="#5c5c5c">that prints it, by checking which cells clash at each</text>
+<text x="603.0" y="1269.0" font-size="10.5" fill="#5c5c5c">distance.</text>
+<text x="603.0" y="1286.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="603.0" y="1299.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_split_pos (04/asm/day04_aarch64.S): 33,079 instructions per call; lines run: 64-190</title>day04_aarch64.S:64–190  d4_split_pos  39%</text>
+<text x="603.0" y="1312.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_p1k (04/asm/day04_aarch64.S): 17,899 instructions per call; lines run: 285-385</title>day04_aarch64.S:285–385  d4_p1k  21%</text>
+<text x="603.0" y="1325.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_slots (04/asm/day04_aarch64.S): 17,107 instructions per call; lines run: 247-269</title>day04_aarch64.S:247–269  d4_slots  20%</text>
+<text x="603.0" y="1338.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>macro PAIRA (04/asm/day04_aarch64.S): 10,584 instructions per call; lines run: 281-282</title>day04_aarch64.S:281–282  macro PAIRA  12%</text>
+<text x="603.0" y="1351.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_check day04_aarch64.S:202-239; _bench_p1 repo_best.Darwin_aarch64.s:42-127,307-352</title>+ 2 more functions, 7%</text>
+<line x1="1030.6" y1="1195" x2="1030.6" y2="1218.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1030.6" cy="1195" r="2" fill="#9a9a9a"/>
+<text x="919.2" y="1230.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 12.2 µs cold, 2.8 µs warm, 2 page faults</text>
+<text x="919.2" y="1243.0" font-size="10.5" fill="#5c5c5c">Treats the whole file as one 20,000-cell barcode and</text>
+<text x="919.2" y="1256.0" font-size="10.5" fill="#5c5c5c">finds the shortest list that prints it.</text>
+<text x="919.2" y="1273.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="919.2" y="1286.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_join (04/asm/day04_aarch64.S): 32,310 instructions per call; lines run: 393-499</title>day04_aarch64.S:393–499  d4_join  48%</text>
+<text x="919.2" y="1299.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_probe (04/asm/day04_aarch64.S): 23,971 instructions per call; lines run: 508-531</title>day04_aarch64.S:508–531  d4_probe  36%</text>
+<text x="919.2" y="1312.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d4_exact (04/asm/day04_aarch64.S): 10,581 instructions per call; lines run: 540-595</title>day04_aarch64.S:540–595  d4_exact  16%</text>
+<text x="919.2" y="1325.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p2 repo_best.Darwin_aarch64.s:372-393,415-458,535-540</title>+ 1 more function, under 1%</text>
+<line x1="40" y1="1373" x2="1200" y2="1373" stroke="#e4e4e4"/>
+<text x="40" y="1407" font-size="14" font-weight="bold" fill="#1f1f1f">Day 5<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 3.28 ms · pure code 1.9% of it</tspan></text>
+<text x="40" y="1429" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 2.65 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="1429" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 522.4 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="1435" width="937.06" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 2.65 ms median, 185 page faults</title></rect>
+<rect x="977.06" y="1435" width="38.26" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 108.2 µs median</title></rect>
+<rect x="1015.31" y="1435" width="184.69" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 522.4 µs median</title></rect>
+<text x="996.2" y="1457" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 108.2 µs</text>
+<path d="M977.06,1445 L40,1526 L1200,1526 L1015.31,1445 Z" fill="#000" fill-opacity="0.04"/>
+<text x="72.9" y="1471.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 27.3 µs</text>
+<text x="72.9" y="1484.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="72.9" y="1497.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="186.3" y1="1526" x2="186.3" y2="1502.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="186.3" cy="1526" r="2" fill="#9a9a9a"/>
+<text x="329.7" y="1471.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 11.5 µs, 2 page faults</text>
+<text x="329.7" y="1484.0" font-size="10.5" fill="#5c5c5c">Copies the 49-byte input from the file cache</text>
+<text x="329.7" y="1497.0" font-size="10.5" fill="#5c5c5c">into memory.</text>
+<line x1="394.2" y1="1526" x2="394.2" y2="1502.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="394.2" cy="1526" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="1484.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 5.9 µs</text>
+<text x="1075.8" y="1497.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1168.3" y1="1526" x2="1168.3" y2="1502.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1168.3" cy="1526" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="1526" width="292.56" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 27.3 µs median</title></rect>
+<text x="186.3" y="1542" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="332.56" y="1526" width="123.28" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 11.5 µs median, 2 page faults</title></rect>
+<text x="394.2" y="1542" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="455.85" y="1526" width="8.04" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 750 ns median</title></rect>
+<rect x="463.89" y="1526" width="79.06" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 7.4 µs median, 1 page faults</title></rect>
+<text x="503.4" y="1542" font-size="10.5" fill="#fff" text-anchor="middle">part 1</text>
+<rect x="542.95" y="1526" width="593.63" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 55.4 µs median, 5 page faults</title></rect>
+<text x="839.8" y="1542" font-size="10.5" fill="#fff" text-anchor="middle">part 2  ·  d5_pass 269–341, d5_presses 67–228, macro EMIT 53–63, d5_mark 233–261</text>
+<rect x="1136.58" y="1526" width="63.42" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 5.9 µs median</title></rect>
+<text x="1168.3" y="1542" font-size="10.5" fill="#fff" text-anchor="middle">write</text>
+<rect x="463.89" y="1553" width="8.88" height="5" fill="#6b2a0c"><title>part 1 warm: 828 ns</title></rect>
+<rect x="542.95" y="1553" width="241.02" height="5" fill="#6b2a0c"><title>part 2 warm: 22.5 µs</title></rect>
+<line x1="459.9" y1="1550" x2="324.4" y2="1589.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="459.9" cy="1550" r="2" fill="#9a9a9a"/>
+<text x="258.0" y="1593.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 750 ns</text>
+<text x="258.0" y="1606.0" font-size="10.5" fill="#5c5c5c">x86-64: check the CPU for AVX-512.</text>
+<text x="258.0" y="1619.0" font-size="10.5" fill="#5c5c5c">AArch64: nothing to set up.</text>
+<text x="258.0" y="1636.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="258.0" y="1649.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_init (bench/day05/frozen/repo_best.Darwin_aarch64.s): 1 instructions per call; lines run: 947</title>repo_best.Darwin_aarch64.s:947  bench_init  100%</text>
+<line x1="503.4" y1="1558" x2="572.0" y2="1589.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="503.4" cy="1558" r="2" fill="#9a9a9a"/>
+<text x="576.0" y="1593.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 7.4 µs cold, 828 ns warm, 1 page faults</text>
+<text x="576.0" y="1606.0" font-size="10.5" fill="#5c5c5c">Reads the nine buttons, presses every one up to three</text>
+<text x="576.0" y="1619.0" font-size="10.5" fill="#5c5c5c">times starting from 0, and adds up the different numbers</text>
+<text x="576.0" y="1632.0" font-size="10.5" fill="#5c5c5c">reached.</text>
+<text x="576.0" y="1649.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="576.0" y="1662.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p1 (bench/day05/frozen/repo_best.Darwin_aarch64.s): 7,159 instructions per call; lines run: 960-1020,1024-1048,1062-1190,1198-1206,1209-1238,1246-1303,1362-1440,1487-1512,1528-1533,1554-1564,1572-1612,1620-1623,1626-1650,1661-1663,1671-1677,1688-1707</title>repo_best.Darwin_aarch64.s:960–1707  bench_p1  94%</text>
+<text x="576.0" y="1675.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_parse (bench/day05/frozen/repo_best.Darwin_aarch64.s): 491 instructions per call; lines run: 322-419,422-427,430-442,445-463,466-484,488-506</title>repo_best.Darwin_aarch64.s:322–506  parse  6%</text>
+<line x1="839.8" y1="1558" x2="904.4" y2="1589.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="839.8" cy="1558" r="2" fill="#9a9a9a"/>
+<text x="908.4" y="1593.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 55.4 µs cold, 22.5 µs warm, 5 page faults</text>
+<text x="908.4" y="1606.0" font-size="10.5" fill="#5c5c5c">Reads the buttons again, then presses them on 8 or 32</text>
+<text x="908.4" y="1619.0" font-size="10.5" fill="#5c5c5c">numbers at once, level by level, marking every 4-digit</text>
+<text x="908.4" y="1632.0" font-size="10.5" fill="#5c5c5c">number it can reach.</text>
+<text x="908.4" y="1649.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="908.4" y="1662.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d5_pass (05/asm/day05_aarch64.S): 136,770 instructions per call; lines run: 269-341</title>day05_aarch64.S:269–341  d5_pass  31%</text>
+<text x="908.4" y="1675.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d5_presses (05/asm/day05_aarch64.S): 110,316 instructions per call; lines run: 67-142,151-228</title>day05_aarch64.S:67–228  d5_presses  25%</text>
+<text x="908.4" y="1688.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>macro EMIT (05/asm/day05_aarch64.S): 109,890 instructions per call; lines run: 53-63</title>day05_aarch64.S:53–63  macro EMIT  25%</text>
+<text x="908.4" y="1701.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d5_mark (05/asm/day05_aarch64.S): 75,259 instructions per call; lines run: 233-261</title>day05_aarch64.S:233–261  d5_mark  17%</text>
+<text x="908.4" y="1714.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d5_sum day05_aarch64.S:346-364; _bench_p2 repo_best.Darwin_aarch64.s:1726-1772,1830-1841,1847-1924,1930-1990,2023-2031,2045-2056,2063-2110,2118-2176,2183-2235; _parse repo_best.Darwin_aarch64.s:322-419,422-427,430-442,445-463,466-484,488-506</title>+ 3 more functions, 3%</text>
+<line x1="40" y1="1736" x2="1200" y2="1736" stroke="#e4e4e4"/>
+<text x="40" y="1770" font-size="14" font-weight="bold" fill="#1f1f1f">Day 6<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 2.67 ms · pure code 1.7% of it</tspan></text>
+<text x="40" y="1792" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 2.18 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="1792" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 402.0 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="1798" width="949.22" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 2.18 ms median, 184 page faults</title></rect>
+<rect x="989.22" y="1798" width="36.11" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 83.1 µs median</title></rect>
+<rect x="1025.34" y="1798" width="174.66" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 402.0 µs median</title></rect>
+<text x="1007.3" y="1820" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 83.1 µs</text>
+<path d="M989.22,1808 L40,1889 L1200,1889 L1025.34,1808 Z" fill="#000" fill-opacity="0.04"/>
+<text x="58.6" y="1834.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 18.9 µs</text>
+<text x="58.6" y="1847.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="58.6" y="1860.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="172.0" y1="1889" x2="172.0" y2="1865.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="172.0" cy="1889" r="2" fill="#9a9a9a"/>
+<text x="315.4" y="1834.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 13.1 µs, 4 page faults</text>
+<text x="315.4" y="1847.0" font-size="10.5" fill="#5c5c5c">Copies the 20.6 KB input from the file cache</text>
+<text x="315.4" y="1860.0" font-size="10.5" fill="#5c5c5c">into memory.</text>
+<line x1="395.6" y1="1889" x2="395.6" y2="1865.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="395.6" cy="1889" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="1847.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 4.5 µs</text>
+<text x="1075.8" y="1860.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1168.6" y1="1889" x2="1168.6" y2="1865.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1168.6" cy="1889" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="1889" width="263.98" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 18.9 µs median</title></rect>
+<text x="172.0" y="1905" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="303.98" y="1889" width="183.16" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 13.1 µs median, 4 page faults</title></rect>
+<text x="395.6" y="1905" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="487.14" y="1889" width="36.06" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 2.6 µs median, 1 page faults</title></rect>
+<text x="505.2" y="1905" font-size="10.5" fill="#fff" text-anchor="middle">init</text>
+<rect x="523.20" y="1889" width="393.63" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 28.2 µs median, 12 page faults</title></rect>
+<text x="720.0" y="1905" font-size="10.5" fill="#fff" text-anchor="middle">part 1  ·  parse_v3 2353–2478, token_ends 2538–2738, convert 2788–3127</text>
+<rect x="916.83" y="1889" width="220.37" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 15.8 µs median</title></rect>
+<text x="1027.0" y="1905" font-size="10.5" fill="#fff" text-anchor="middle">part 2  ·  parse_v3 2353–2478</text>
+<rect x="1137.20" y="1889" width="62.80" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 4.5 µs median</title></rect>
+<text x="1168.6" y="1905" font-size="10.5" fill="#fff" text-anchor="middle">write</text>
+<rect x="523.20" y="1916" width="146.97" height="5" fill="#6b2a0c"><title>part 1 warm: 10.5 µs</title></rect>
+<rect x="916.83" y="1916" width="153.66" height="5" fill="#6b2a0c"><title>part 2 warm: 11.0 µs</title></rect>
+<line x1="505.2" y1="1913" x2="246.4" y2="1952.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="505.2" cy="1913" r="2" fill="#9a9a9a"/>
+<text x="180.0" y="1956.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 2.6 µs</text>
+<text x="180.0" y="1969.0" font-size="10.5" fill="#5c5c5c">Builds the table that decodes digits</text>
+<text x="180.0" y="1982.0" font-size="10.5" fill="#5c5c5c">in the vector parser.</text>
+<text x="180.0" y="1999.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="180.0" y="2012.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_init (bench/day06/frozen/repo_best.Darwin_aarch64.s): 8,732 instructions per call; lines run: 1431-1532</title>repo_best.Darwin_aarch64.s:1431–1532  bench_init  100%</text>
+<line x1="720.0" y1="1921" x2="720.0" y2="1944.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="720.0" cy="1921" r="2" fill="#9a9a9a"/>
+<text x="534.0" y="1956.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 28.2 µs cold, 10.5 µs warm, 12 page faults</text>
+<text x="534.0" y="1969.0" font-size="10.5" fill="#5c5c5c">Reads the wiring list with vector instructions, walks</text>
+<text x="534.0" y="1982.0" font-size="10.5" fill="#5c5c5c">around the edge of the grid, then steps down the</text>
+<text x="534.0" y="1995.0" font-size="10.5" fill="#5c5c5c">diagonal to the middle light.</text>
+<text x="534.0" y="2012.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="534.0" y="2025.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_parse_v3 (bench/day06/frozen/repo_best.Darwin_aarch64.s): 116,544 instructions per call; lines run: 2353-2408,2416-2478</title>repo_best.Darwin_aarch64.s:2353–2478  parse_v3  60%</text>
+<text x="534.0" y="2038.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_token_ends (bench/day06/frozen/repo_best.Darwin_aarch64.s): 44,917 instructions per call; lines run: 2538-2738</title>repo_best.Darwin_aarch64.s:2538–2738  token_ends  23%</text>
+<text x="534.0" y="2051.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_convert (bench/day06/frozen/repo_best.Darwin_aarch64.s): 26,811 instructions per call; lines run: 2788-2799,2805-2886,2891-2895,3023-3127</title>repo_best.Darwin_aarch64.s:2788–3127  convert  14%</text>
+<text x="534.0" y="2064.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_boundary repo_best.Darwin_aarch64.s:3150-3208,3221-3358,3363-3394,3404-3482,3486-3528,3532-3600; _bench_p1 repo_best.Darwin_aarch64.s:1547-1633,1638-1718,1722-1786,1791-1795,1799-1805</title>+ 2 more functions, 4%</text>
+<line x1="1027.0" y1="1921" x2="1027.0" y2="1944.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1027.0" cy="1921" r="2" fill="#9a9a9a"/>
+<text x="882.0" y="1956.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 15.8 µs cold, 11.0 µs warm</text>
+<text x="882.0" y="1969.0" font-size="10.5" fill="#5c5c5c">Reads the wiring again, walks the edge, finds each</text>
+<text x="882.0" y="1982.0" font-size="10.5" fill="#5c5c5c">anchor&#x27;s cell, and turns and flips the grid onto the</text>
+<text x="882.0" y="1995.0" font-size="10.5" fill="#5c5c5c">three given points to place light 2026.</text>
+<text x="882.0" y="2012.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="882.0" y="2025.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_parse_v3 (bench/day06/frozen/repo_best.Darwin_aarch64.s): 116,544 instructions per call; lines run: 2353-2408,2416-2478</title>repo_best.Darwin_aarch64.s:2353–2478  parse_v3  55%</text>
+<text x="882.0" y="2038.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_token_ends (bench/day06/frozen/repo_best.Darwin_aarch64.s): 44,917 instructions per call; lines run: 2538-2738</title>repo_best.Darwin_aarch64.s:2538–2738  token_ends  21%</text>
+<text x="882.0" y="2051.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_convert (bench/day06/frozen/repo_best.Darwin_aarch64.s): 26,811 instructions per call; lines run: 2788-2799,2805-2886,2891-2895,3023-3127</title>repo_best.Darwin_aarch64.s:2788–3127  convert  13%</text>
+<text x="882.0" y="2064.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_boundary (bench/day06/frozen/repo_best.Darwin_aarch64.s): 12,087 instructions per call; lines run: 3150-3208,3221-3358,3363-3394,3404-3528,3532-3600</title>repo_best.Darwin_aarch64.s:3150–3600  boundary  6%</text>
+<text x="882.0" y="2077.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_cell repo_best.Darwin_aarch64.s:3631-3648,3664-3691,3704-3842,3847-3878,3883-3916; _bench_p2 repo_best.Darwin_aarch64.s:1822-1934,1941-1988,1996-2027,2063-2072,2080-2082</title>+ 2 more functions, 5%</text>
+<line x1="40" y1="2099" x2="1200" y2="2099" stroke="#e4e4e4"/>
+<text x="40" y="2133" font-size="14" font-weight="bold" fill="#1f1f1f">Day 7<tspan font-weight="normal" fill="#5c5c5c" font-size="11" dx="10">repo_best_frozen · whole run 2.41 ms · pure code 5.4% of it</tspan></text>
+<text x="40" y="2155" font-size="10.5" fill="#5c5c5c"><tspan font-weight="bold" fill="#1f1f1f">start 1.92 ms:</tspan> the system creates the process, maps the program and the C library, and runs the loader up to main</text>
+<text x="1200" y="2155" font-size="10.5" fill="#5c5c5c" text-anchor="end"><tspan font-weight="bold" fill="#1f1f1f">exit 340.5 µs:</tspan> tears the process down until its parent sees it end</text>
+<rect x="40.00" y="2161" width="920.23" height="10" fill="#3f6fa8" stroke="#fff" stroke-width="1"><title>start (exec, loader): 1.92 ms median, 185 page faults</title></rect>
+<rect x="960.23" y="2161" width="76.18" height="10" fill="#c9c9c9" stroke="#fff" stroke-width="1"><title>main: 158.6 µs median</title></rect>
+<rect x="1036.41" y="2161" width="163.59" height="10" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>exit: 340.5 µs median</title></rect>
+<text x="998.3" y="2183" font-size="9.5" fill="#5c5c5c" text-anchor="middle">main 158.6 µs</text>
+<path d="M960.23,2171 L40,2252 L1200,2252 L1036.41,2171 Z" fill="#000" fill-opacity="0.04"/>
+<text x="40.0" y="2197.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">open 15.6 µs</text>
+<text x="40.0" y="2210.0" font-size="10.5" fill="#5c5c5c">Looks the input file up by name and gets a</text>
+<text x="40.0" y="2223.0" font-size="10.5" fill="#5c5c5c">handle to it.</text>
+<line x1="97.1" y1="2252" x2="97.1" y2="2228.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="97.1" cy="2252" r="2" fill="#9a9a9a"/>
+<text x="296.8" y="2197.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">read 8.4 µs, 3 page faults</text>
+<text x="296.8" y="2210.0" font-size="10.5" fill="#5c5c5c">Copies the 22.5 KB input from the file cache</text>
+<text x="296.8" y="2223.0" font-size="10.5" fill="#5c5c5c">into memory.</text>
+<line x1="184.9" y1="2252" x2="292.8" y2="2193.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="184.9" cy="2252" r="2" fill="#9a9a9a"/>
+<text x="1075.8" y="2210.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">write 3.6 µs</text>
+<text x="1075.8" y="2223.0" font-size="10.5" fill="#5c5c5c">Prints the two answers.</text>
+<line x1="1186.9" y1="2252" x2="1186.9" y2="2228.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="1186.9" cy="2252" r="2" fill="#9a9a9a"/>
+<rect x="40.00" y="2252" width="114.29" height="24" fill="#79a3d1" stroke="#fff" stroke-width="1"><title>open: 15.6 µs median</title></rect>
+<text x="97.1" y="2268" font-size="10.5" fill="#fff" text-anchor="middle">open</text>
+<rect x="154.29" y="2252" width="61.26" height="24" fill="#4f86c6" stroke="#fff" stroke-width="1"><title>read: 8.4 µs median, 3 page faults</title></rect>
+<text x="184.9" y="2268" font-size="10.5" fill="#fff" text-anchor="middle">read</text>
+<rect x="215.56" y="2252" width="3.35" height="24" fill="#f2c27a" stroke="#fff" stroke-width="1"><title>init: 458 ns median</title></rect>
+<rect x="218.91" y="2252" width="258.76" height="24" fill="#e8893a" stroke="#fff" stroke-width="1"><title>part 1: 35.4 µs median, 16 page faults</title></rect>
+<text x="348.3" y="2268" font-size="10.5" fill="#fff" text-anchor="middle">part 1  ·  parse_v3 5025–5474</text>
+<rect x="477.67" y="2252" width="696.12" height="24" fill="#c4561f" stroke="#fff" stroke-width="1"><title>part 2: 95.2 µs median, 31 page faults</title></rect>
+<text x="825.7" y="2268" font-size="10.5" fill="#fff" text-anchor="middle">part 2  ·  bench_p2 1934–4764, parse_v3 5025–5474, d7_parse 89–220</text>
+<rect x="1173.79" y="2252" width="26.21" height="24" fill="#9dbbe0" stroke="#fff" stroke-width="1"><title>write: 3.6 µs median</title></rect>
+<rect x="218.91" y="2279" width="65.29" height="5" fill="#6b2a0c"><title>part 1 warm: 8.9 µs</title></rect>
+<rect x="477.67" y="2279" width="208.80" height="5" fill="#6b2a0c"><title>part 2 warm: 28.5 µs</title></rect>
+<line x1="217.2" y1="2276" x2="217.2" y2="2307.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="217.2" cy="2276" r="2" fill="#9a9a9a"/>
+<text x="168.6" y="2319.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">init 458 ns</text>
+<text x="168.6" y="2332.0" font-size="10.5" fill="#5c5c5c">Nothing to set up.</text>
+<line x1="348.3" y1="2284" x2="348.3" y2="2307.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="348.3" cy="2284" r="2" fill="#9a9a9a"/>
+<text x="295.8" y="2319.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 1: 35.4 µs cold, 8.9 µs warm, 16 page faults</text>
+<text x="295.8" y="2332.0" font-size="10.5" fill="#5c5c5c">Reads the lines in four passes (assembly), then places</text>
+<text x="295.8" y="2345.0" font-size="10.5" fill="#5c5c5c">each location once its inputs are known, until the</text>
+<text x="295.8" y="2358.0" font-size="10.5" fill="#5c5c5c">SHOVEL is placed.</text>
+<text x="295.8" y="2375.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="295.8" y="2388.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_parse_v3 (bench/day07/frozen/repo_best.Darwin_aarch64.s): 52,473 instructions per call; lines run: 5025-5058,5063-5139,5158-5268,5274-5474</title>repo_best.Darwin_aarch64.s:5025–5474  parse_v3  35%</text>
+<text x="295.8" y="2401.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d7_parse (07/asm/day07_aarch64.S): 38,715 instructions per call; lines run: 89-220</title>day07_aarch64.S:89–220  d7_parse  26%</text>
+<text x="295.8" y="2414.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p1 (bench/day07/frozen/repo_best.Darwin_aarch64.s): 30,583 instructions per call; lines run: 1509-1821,1831-1861,1866-1887</title>repo_best.Darwin_aarch64.s:1509–1887  bench_p1  20%</text>
+<text x="295.8" y="2427.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>macro DIGITS (07/asm/day07_aarch64.S): 17,138 instructions per call; lines run: 33-51</title>day07_aarch64.S:33–51  macro DIGITS  11%</text>
+<text x="295.8" y="2440.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>macro LASTNAME day07_aarch64.S:75-82; macro NUMSIGN day07_aarch64.S:65-71; macro NUMOPT day07_aarch64.S:55-61</title>+ 3 more functions, 7%</text>
+<line x1="825.7" y1="2284" x2="825.7" y2="2307.0" stroke="#9a9a9a" stroke-width="1"/><circle cx="825.7" cy="2284" r="2" fill="#9a9a9a"/>
+<text x="672.7" y="2319.0" font-size="10.5" font-weight="bold" fill="#1f1f1f">part 2: 95.2 µs cold, 28.5 µs warm, 31 page faults</text>
+<text x="672.7" y="2332.0" font-size="10.5" fill="#5c5c5c">Reads the lines again, merges the &#x27;dx,dy from&#x27; lines</text>
+<text x="672.7" y="2345.0" font-size="10.5" fill="#5c5c5c">into groups, and solves the &#x27;between&#x27; lines as equations</text>
+<text x="672.7" y="2358.0" font-size="10.5" fill="#5c5c5c">to pin down X.</text>
+<text x="672.7" y="2375.0" font-size="9.5" font-weight="bold" fill="#6b3b12">assembly run (file:first–last line, function, share)</text>
+<text x="672.7" y="2388.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_bench_p2 (bench/day07/frozen/repo_best.Darwin_aarch64.s): 373,257 instructions per call; lines run: 1934-1990,1995-1997,2002-2315,2321-2417,2424-2429,2446-2492,2501-2524,2570-2602,2616-2641,2650-2653,2680-2683,2689-2702,2707-2852,2859-2869,2895-3165,3235-3433,3454-3467,3524-3564,3568-3746,3751-3792,3814-3846,3852-3978,3982-4017,4021-4117,4130-4208,4212-4257,4264-4296,4304-4308,4348-4480,4485-4512,4522-4572,4576-4631,4636-4643,4648-4764</title>repo_best.Darwin_aarch64.s:1934–4764  bench_p2  74%</text>
+<text x="672.7" y="2401.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>_parse_v3 (bench/day07/frozen/repo_best.Darwin_aarch64.s): 52,473 instructions per call; lines run: 5025-5058,5063-5139,5158-5268,5274-5474</title>repo_best.Darwin_aarch64.s:5025–5474  parse_v3  10%</text>
+<text x="672.7" y="2414.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>d7_parse (07/asm/day07_aarch64.S): 38,715 instructions per call; lines run: 89-220</title>day07_aarch64.S:89–220  d7_parse  8%</text>
+<text x="672.7" y="2427.0" font-size="10" font-family="Menlo, Consolas, monospace" fill="#6b3b12"><title>macro DIGITS day07_aarch64.S:33-51; _comb3 repo_best.Darwin_aarch64.s:5536-5722,5727-5747; macro LASTNAME day07_aarch64.S:75-82; macro NUMSIGN day07_aarch64.S:65-71; macro NUMOPT day07_aarch64.S:55-61; _minv repo_best.Darwin_aarch64.s:5497-5529</title>+ 6 more functions, 8%</text>
+<line x1="40" y1="2462" x2="1200" y2="2462" stroke="#e4e4e4"/>
+<rect x="40" y="2472" width="12" height="12" fill="#3f6fa8"/><text x="56" y="2482" font-size="10.5" fill="#1f1f1f">start</text>
+<rect x="101.0" y="2472" width="12" height="12" fill="#79a3d1"/><text x="117.0" y="2482" font-size="10.5" fill="#1f1f1f">open</text>
+<rect x="156.6" y="2472" width="12" height="12" fill="#4f86c6"/><text x="172.6" y="2482" font-size="10.5" fill="#1f1f1f">read</text>
+<rect x="212.2" y="2472" width="12" height="12" fill="#9dbbe0"/><text x="228.2" y="2482" font-size="10.5" fill="#1f1f1f">write, exit</text>
+<rect x="305.6" y="2472" width="12" height="12" fill="#f2c27a"/><text x="321.6" y="2482" font-size="10.5" fill="#1f1f1f">init</text>
+<rect x="361.20000000000005" y="2472" width="12" height="12" fill="#e8893a"/><text x="377.20000000000005" y="2482" font-size="10.5" fill="#1f1f1f">part 1</text>
+<rect x="427.6" y="2472" width="12" height="12" fill="#c4561f"/><text x="443.6" y="2482" font-size="10.5" fill="#1f1f1f">part 2</text>
+<rect x="494.0" y="2476" width="20" height="5" fill="#6b2a0c"/><text x="518.0" y="2482" font-size="10.5" fill="#1f1f1f">the part warm (benchmark)</text>
+<text x="40" y="2502" font-size="10" fill="#5c5c5c">Medians of fresh-process runs. Blue: IO and the operating system; orange: pure code. The thin bar is the whole run; the wide bar zooms into main. Brown: the assembly lines a block ran (file:first-last line, function, share). Hover for details.</text>
+</svg>

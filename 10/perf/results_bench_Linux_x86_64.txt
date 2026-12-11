@@ -1,0 +1,42 @@
+== Day 10 benchmarks: Intel(R) Xeon(R) Processor @ 2.30GHz, 2 cores visible, Linux 6.18.44-fc-v1523 x86_64, Thu Dec 10 18:36:49 CST 2026
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+ref: 37021630464 677055600
+all versions agree on the input and the extra files
+
+== run 1
+all versions agree on the input
+ref  part 1       57.7 us   part 2    76683.8 us
+v1   part 1      115.5 us   part 2    21979.1 us
+v2   part 1      115.1 us   part 2    12874.5 us
+v3   part 1      113.2 us   part 2     9303.4 us
+v4   part 1      114.8 us   part 2    11653.6 us
+v5   part 1       25.2 us   part 2     2738.8 us
+v6   part 1       26.2 us   part 2     1963.2 us
+v7   part 1       25.8 us   part 2     1646.7 us
+v8   part 1       25.8 us   part 2     1294.0 us
+
+== run 2
+all versions agree on the input
+ref  part 1       57.9 us   part 2    93479.0 us
+v1   part 1      116.3 us   part 2    24462.9 us
+v2   part 1      116.7 us   part 2    13084.2 us
+v3   part 1      112.8 us   part 2     8785.2 us
+v4   part 1      109.8 us   part 2    10831.9 us
+v5   part 1       25.1 us   part 2     2692.4 us
+v6   part 1       26.4 us   part 2     2052.3 us
+v7   part 1       26.3 us   part 2     1796.7 us
+v8   part 1       25.7 us   part 2     1304.1 us
+
+== run 3
+all versions agree on the input
+ref  part 1       57.3 us   part 2    59605.2 us
+v1   part 1      115.8 us   part 2    21317.2 us
+v2   part 1      115.6 us   part 2    12856.5 us
+v3   part 1      115.7 us   part 2     9117.6 us
+v4   part 1      115.6 us   part 2    11139.4 us
+v5   part 1       25.4 us   part 2     2728.8 us
+v6   part 1       25.5 us   part 2     1965.0 us
+v7   part 1       25.5 us   part 2     1695.3 us
+v8   part 1       25.1 us   part 2     1339.3 us
+
+== done Thu Dec 10 18:37:56 CST 2026

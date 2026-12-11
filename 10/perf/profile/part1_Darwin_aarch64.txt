@@ -1,0 +1,17 @@
+bench/day10/solutions/../frozen/repo_best.Darwin_aarch64.s: 1618 blocks, 9264 instruction lines
+10/input.txt: part 1, 1000 calls, answers right
+annotated: .lake/tmp/bench/profile/day10-repo_best_frozen/repo_best.Darwin_aarch64.s.counts
+
+instructions executed per call: 230,323
+
+by function (instructions per call):
+         230,323  100.0%  _bench_p1  (repo_best.Darwin_aarch64.s)
+
+hottest lines (executions per call):
+       7,551.0  repo_best.Darwin_aarch64.s:341  add	x10, x10, #2
+       7,551.0  repo_best.Darwin_aarch64.s:342  subs	x27, x27, #1
+       7,551.0  repo_best.Darwin_aarch64.s:343  b.eq	LBB0_21
+       7,551.0  repo_best.Darwin_aarch64.s:346  ldrb	w11, [x9], #1
+       7,551.0  repo_best.Darwin_aarch64.s:347  cmp	w11, #64
+folded stacks: .lake/tmp/bench/profile/day10-repo_best_frozen/flame.folded (28 stacks, 230,323 instructions per call)
+flame graph: .lake/tmp/bench/profile/day10-repo_best_frozen/flame.svg (30 frames)

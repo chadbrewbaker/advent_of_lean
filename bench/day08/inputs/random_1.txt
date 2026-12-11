@@ -1,0 +1,3 @@
+Seed: lmegw
+Password start: 359
+Password length: 3

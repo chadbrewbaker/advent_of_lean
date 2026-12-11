@@ -47,6 +47,14 @@ theorem swar_valid (X : BitVec 64) : bad X = 0 ↔ validW X := by
   unfold bad validW isDigit byte A B H
   bv_decide
 
+/-- the format check without its `||| X` (found by `santa swar --prune`): a byte with bit 7 set already
+sets bit 7 of the sum or of the difference, so the third term never adds a flag. `day01_tricks.c` uses this. -/
+def bad2 (X : BitVec 64) : BitVec 64 := ((X + A) ||| (X - B)) &&& H
+
+theorem swar_valid_short (X : BitVec 64) : bad2 X = 0 ↔ validW X := by
+  unfold bad2 validW isDigit byte A B H
+  bv_decide
+
 /-- the SWAR parse of `day01_tricks.c` (`SWAR_IDS`) -/
 def swarZ (X : BitVec 64) : BitVec 64 := (((X - B) * 0x0A01) &&& 0x00FF00FF00FF00FF) * 0x640001
 def id0 (X : BitVec 64) : BitVec 64 := (swarZ X >>> 16) &&& 1023

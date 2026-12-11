@@ -1,0 +1,71 @@
+== Day 9 benchmarks: , 4 cores visible, Linux 6.8.0-149-generic aarch64, Thu Dec 10 00:27:50 UTC 2026
+cc: cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+ref: part 1 7917554176, part 2 8650695882
+v1: part 1 7917554176, part 2 8650695882 ok
+v2: part 1 7917554176, part 2 8650695882 ok
+v3: part 1 7917554176, part 2 8650695882 ok
+v4: part 1 7917554176, part 2 8650695882 ok
+v5: part 1 7917554176, part 2 8650695882 ok
+v6: part 1 7917554176, part 2 8650695882 ok
+v7: part 1 7917554176, part 2 8650695882 ok
+random: 5990 boards, 0 wrong
+per call, best of 7 batches (counters: macOS only):
+
+== run 1
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref        2660297.0 ns            0 ctr cycles            0 instructions
+  part 2 ref        7112013.5 ns            0 ctr cycles            0 instructions
+  part 1 v1          306585.3 ns            0 ctr cycles            0 instructions
+  part 1 v2          264946.4 ns            0 ctr cycles            0 instructions
+  part 1 v3          177730.1 ns            0 ctr cycles            0 instructions
+  part 1 v4           57454.0 ns            0 ctr cycles            0 instructions
+  part 1 v5           44619.3 ns            0 ctr cycles            0 instructions
+  part 1 v6           44639.2 ns            0 ctr cycles            0 instructions
+  part 1 v7           36117.8 ns            0 ctr cycles            0 instructions
+  part 2 v1          577620.8 ns            0 ctr cycles            0 instructions
+  part 2 v2          417504.7 ns            0 ctr cycles            0 instructions
+  part 2 v3          313744.0 ns            0 ctr cycles            0 instructions
+  part 2 v4          171007.9 ns            0 ctr cycles            0 instructions
+  part 2 v5          147543.2 ns            0 ctr cycles            0 instructions
+  part 2 v6           94429.4 ns            0 ctr cycles            0 instructions
+  part 2 v7           81623.3 ns            0 ctr cycles            0 instructions
+
+== run 2
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref        2660189.5 ns            0 ctr cycles            0 instructions
+  part 2 ref        7031750.0 ns            0 ctr cycles            0 instructions
+  part 1 v1          299304.9 ns            0 ctr cycles            0 instructions
+  part 1 v2          261908.5 ns            0 ctr cycles            0 instructions
+  part 1 v3          182950.7 ns            0 ctr cycles            0 instructions
+  part 1 v4           57944.0 ns            0 ctr cycles            0 instructions
+  part 1 v5           44904.6 ns            0 ctr cycles            0 instructions
+  part 1 v6           45377.4 ns            0 ctr cycles            0 instructions
+  part 1 v7           37713.5 ns            0 ctr cycles            0 instructions
+  part 2 v1          568811.5 ns            0 ctr cycles            0 instructions
+  part 2 v2          418727.4 ns            0 ctr cycles            0 instructions
+  part 2 v3          317261.2 ns            0 ctr cycles            0 instructions
+  part 2 v4          175277.6 ns            0 ctr cycles            0 instructions
+  part 2 v5          147269.9 ns            0 ctr cycles            0 instructions
+  part 2 v6           95357.8 ns            0 ctr cycles            0 instructions
+  part 2 v7           86901.4 ns            0 ctr cycles            0 instructions
+
+== run 3
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref        2695700.3 ns            0 ctr cycles            0 instructions
+  part 2 ref        7144362.9 ns            0 ctr cycles            0 instructions
+  part 1 v1          300900.4 ns            0 ctr cycles            0 instructions
+  part 1 v2          263337.8 ns            0 ctr cycles            0 instructions
+  part 1 v3          178534.3 ns            0 ctr cycles            0 instructions
+  part 1 v4           57546.1 ns            0 ctr cycles            0 instructions
+  part 1 v5           44686.1 ns            0 ctr cycles            0 instructions
+  part 1 v6           44650.6 ns            0 ctr cycles            0 instructions
+  part 1 v7           36113.8 ns            0 ctr cycles            0 instructions
+  part 2 v1          565851.0 ns            0 ctr cycles            0 instructions
+  part 2 v2          416355.3 ns            0 ctr cycles            0 instructions
+  part 2 v3          317941.0 ns            0 ctr cycles            0 instructions
+  part 2 v4          172924.7 ns            0 ctr cycles            0 instructions
+  part 2 v5          147436.7 ns            0 ctr cycles            0 instructions
+  part 2 v6           94204.4 ns            0 ctr cycles            0 instructions
+  part 2 v7           82182.5 ns            0 ctr cycles            0 instructions
+
+== done Thu Dec 10 00:28:22 UTC 2026

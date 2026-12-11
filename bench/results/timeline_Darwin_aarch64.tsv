@@ -1,0 +1,71 @@
+day	solution	step	kind	median_ns	p10_ns	p90_ns	page_faults
+01	repo_best_frozen	start (exec, loader)	io	2338375	2010459	4643125	185
+01	repo_best_frozen	open	io	18583	16958	54666	0
+01	repo_best_frozen	read	io	7459	6667	27833	2
+01	repo_best_frozen	init	pure	2250	1875	5917	1
+01	repo_best_frozen	part 1	pure	4667	3625	10375	2
+01	repo_best_frozen	part 2	pure	1208	1125	2584	0
+01	repo_best_frozen	write	io	2791	2167	11292	0
+01	repo_best_frozen	exit	io	402625	357417	969000	0
+01	repo_best_frozen	warm part 1	pure	433	433	433	0
+01	repo_best_frozen	warm part 2	pure	433	433	433	0
+02	repo_best_frozen	start (exec, loader)	io	2424209	2078667	5053208	184
+02	repo_best_frozen	open	io	19708	17208	57209	0
+02	repo_best_frozen	read	io	7125	5792	27708	2
+02	repo_best_frozen	init	pure	542	459	1333	0
+02	repo_best_frozen	part 1	pure	667	542	1583	0
+02	repo_best_frozen	part 2	pure	542	500	1042	0
+02	repo_best_frozen	write	io	2750	2208	11875	0
+02	repo_best_frozen	exit	io	423417	370500	892292	0
+02	repo_best_frozen	warm part 1	pure	22	22	22	0
+02	repo_best_frozen	warm part 2	pure	22	22	22	0
+03	repo_best_frozen	start (exec, loader)	io	2235959	1906708	4909833	184
+03	repo_best_frozen	open	io	17125	16000	51667	0
+03	repo_best_frozen	read	io	11875	10291	39375	4
+03	repo_best_frozen	init	pure	542	500	1458	0
+03	repo_best_frozen	part 1	pure	149541	138083	367000	42
+03	repo_best_frozen	part 2	pure	89792	84834	221708	0
+03	repo_best_frozen	write	io	3333	2292	16917	0
+03	repo_best_frozen	exit	io	374625	346666	935292	0
+03	repo_best_frozen	warm part 1	pure	63680	63680	63680	0
+03	repo_best_frozen	warm part 2	pure	61828	61828	61828	0
+04	repo_best_frozen	start (exec, loader)	io	3424958	1842667	4446792	184
+04	repo_best_frozen	open	io	32500	14625	43125	0
+04	repo_best_frozen	read	io	21958	8041	30625	3
+04	repo_best_frozen	init	pure	1042	375	1458	0
+04	repo_best_frozen	part 1	pure	23708	10000	32208	5
+04	repo_best_frozen	part 2	pure	12167	4875	16792	2
+04	repo_best_frozen	write	io	8500	2625	12917	0
+04	repo_best_frozen	exit	io	683583	337542	919042	0
+04	repo_best_frozen	warm part 1	pure	4861	4861	4861	0
+04	repo_best_frozen	warm part 2	pure	2804	2804	2804	0
+05	repo_best_frozen	start (exec, loader)	io	2650417	2081000	4433833	185
+05	repo_best_frozen	open	io	27291	18458	58459	0
+05	repo_best_frozen	read	io	11500	6417	28209	2
+05	repo_best_frozen	init	pure	750	500	1375	0
+05	repo_best_frozen	part 1	pure	7375	4958	11792	1
+05	repo_best_frozen	part 2	pure	55375	40459	90125	5
+05	repo_best_frozen	write	io	5916	3667	13000	0
+05	repo_best_frozen	exit	io	522375	387542	883500	0
+05	repo_best_frozen	warm part 1	pure	828	828	828	0
+05	repo_best_frozen	warm part 2	pure	22483	22483	22483	0
+06	repo_best_frozen	start (exec, loader)	io	2184917	1780834	4719916	184
+06	repo_best_frozen	open	io	18917	14334	49958	0
+06	repo_best_frozen	read	io	13125	9083	32875	4
+06	repo_best_frozen	init	pure	2584	2125	5833	1
+06	repo_best_frozen	part 1	pure	28208	22292	61791	12
+06	repo_best_frozen	part 2	pure	15792	13959	40708	0
+06	repo_best_frozen	write	io	4500	2875	11083	0
+06	repo_best_frozen	exit	io	402041	318000	928666	0
+06	repo_best_frozen	warm part 1	pure	10532	10532	10532	0
+06	repo_best_frozen	warm part 2	pure	11011	11011	11011	0
+07	repo_best_frozen	start (exec, loader)	io	1915625	1644917	4679041	185
+07	repo_best_frozen	open	io	15625	12959	46625	0
+07	repo_best_frozen	read	io	8375	7250	29084	3
+07	repo_best_frozen	init	pure	458	375	1375	0
+07	repo_best_frozen	part 1	pure	35375	30917	78625	16
+07	repo_best_frozen	part 2	pure	95166	82208	201875	31
+07	repo_best_frozen	write	io	3583	2542	11625	0
+07	repo_best_frozen	exit	io	340542	304958	863250	0
+07	repo_best_frozen	warm part 1	pure	8926	8926	8926	0
+07	repo_best_frozen	warm part 2	pure	28545	28545	28545	0

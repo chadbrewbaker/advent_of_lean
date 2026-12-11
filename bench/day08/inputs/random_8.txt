@@ -1,0 +1,3 @@
+Seed: elqjqvczqwrhlhajkhib
+Password start: 3469
+Password length: 9

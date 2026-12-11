@@ -451,8 +451,10 @@ static uint16_t POSB[MAXN / 2 + 128];
 static long split_pos(const uint8_t *s, size_t n)
 {
     if (n == 0 || n > 60000) return -1;
-    uint8_t iota[64];
-    for (int i = 0; i < 64; i++) iota[i] = (uint8_t)i;
+    static const uint8_t iota[64] = { 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15,
+                                     16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+                                     32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+                                     48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63 };
     const __m512i IO = _mm512_loadu_si512(iota), NLV = _mm512_set1_epi8('\n');
     long cnt = 0;
     uint64_t over = 0;
@@ -915,9 +917,9 @@ static double measure_ghz(void)
 /* reading the text alone (the line pass), for the breakdown */
 static long long lines_sum(const uint8_t *s, size_t n)
 {
-    long long t = 0;
-    FOR_LINES(s, n, { t += (long long)(word ^ (uint64_t)len); });
-    return t;
+    unsigned long long t = 0;                                      /* wraps: a checksum, not a sum */
+    FOR_LINES(s, n, { t += word ^ (uint64_t)len; });
+    return (long long)t;
 }
 static unsigned long long lines_only(const uint8_t *s, size_t n) { return (unsigned long long)lines_sum(s, n); }
 
@@ -944,6 +946,7 @@ static unsigned long long v2_probe_only(const uint8_t *s, size_t n)
 }
 #endif
 
+#ifndef BENCH_NO_MAIN   /* bench/ includes this file for its solvers */
 int main(int argc, char **argv)
 {
     const char *path = argc > 1 ? argv[1] : "04/input.txt";
@@ -1065,3 +1068,4 @@ int main(int argc, char **argv)
     printf("%-30s %12.0f %12.0f\n", "  reading the lines alone", t, t * ghz);
     return 0;
 }
+#endif

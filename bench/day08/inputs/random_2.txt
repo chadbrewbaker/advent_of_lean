@@ -1,0 +1,3 @@
+Seed: hzqg
+Password start: 3283
+Password length: 1

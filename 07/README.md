@@ -1,3 +1,68 @@
+<!-- advent-riddle:start -->
+## The riddle: Door 7 · The Lava Flows
+
+*From* The Advent Train, *the picture-book companion to* Roof to Proof. Text and illustrations © 2026 Chad Brewbaker, personal use only. Answers and analysis are further down and in [`index.html`](index.html).
+
+![Day 7, part 1: the train has stopped at the foot of a smoking volcano with black lava running down its sides. Little name flags stick out of the ash: BARREL, ROCK and GULL, and the top of a buried barrel shows by the first flag. One elf has taken off his hat and points at a sheet of instructions taped inside it, saying it tells where the shovel is. Another elf shrugs with empty hands: nobody brought the shovel.](images/day07-story1.svg)
+
+The train hisses to rest by a mountain of smoke, \
+where the lava runs black and the grown-ups all choke: \
+a **volcano**! And under its ash, so they say, \
+lies a barrel of **maybe**, tucked safely away.
+
+"Now dig it right up!" But the Elves look around. \
+There's a cough. There's a shuffle. No **shovel** is found. \
+("It was Kevin's job." "Wasn't!" "Was!" "Was not!") \
+But a spare one is hidden somewhere near this spot.
+
+And the place where it's hidden? One Elf lifts his hat, \
+and there, taped inside it, a **list**! Fancy that. \
+Every line names a place with a name in big letters, \
+and says where it is (more or less: some are better).
+
+**"BARREL is at 2,3"** is the plainest of all: \
+the barrel is there, at that spot, and that's all. \
+**"ROCK is +4,-2 from BARREL"** means: start \
+where BARREL is, add 4, and take 2 from the second part.
+
+And **"TREE is between BARREL and ROCK"** puts TREE \
+exactly halfway between them, as neat as can be. \
+(There are lines about places that nobody needs. \
+A list in a hat is a list full of weeds.)
+
+> #### The riddle
+>
+> Five lines in a jumble are taped in the hat: \
+> **SHOVEL is +1,+5 from TREE** · **GULL is +3,+3 from FERN** · \
+> **ROCK is +4,-2 from BARREL** · **TREE is between BARREL and ROCK** · \
+> **BARREL is at 2,3**. Not every line helps (who is FERN?). \
+> So where is the SHOVEL? Go find it, at that!
+
+---
+
+### The second door: X marks the spot
+
+![Day 7, part 2: a hut on the left and a dark cave on the right, the volcano small and smoking far behind. Between them two long trenches cross in the ash like a giant X, with a question mark. Two elves hold a map with an X on it and say the barrel is under the X, but no line says where the X is. On the right an elf holds up the shovel, found on a pile of rocks.](images/day07-story2.svg)
+
+They find the spare shovel, tucked under some stones \
+(metamorphic and lovely: the Elves keep a few as their own). \
+"Now the barrel!" "It's under..." A pause. A long stare. \
+"It's under the **X**." "Which X?" "The big X. Over... there?"
+
+The X is a place on the list, it is true, \
+but it only turns up as the place *from* or *to*: \
+no line ever says where the X itself sits. \
+So read the lines backwards, and make all of them fit.
+
+> #### The riddle
+>
+> Three more lines are scrawled on the brim of the hat: \
+> **HUT is +3,-4 from SHOVEL** · **CAVE is +2,+6 from X** · \
+> **HUT is between X and CAVE**. Every line must stay true, and with that: \
+> where's the X? Dig right there, and the barrel comes next!
+
+---
+<!-- advent-riddle:end -->
 # Day 7: Lava Flows
 
 AI-assisted (Claude), human review required.

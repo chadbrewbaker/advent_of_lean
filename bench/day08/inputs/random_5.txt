@@ -1,0 +1,3 @@
+Seed: bkhwcpuqgsze
+Password start: 4971
+Password length: 3

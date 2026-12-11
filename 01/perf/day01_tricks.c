@@ -497,13 +497,13 @@ static ans_t solve_v22(const uint8_t *p, size_t n) {
      V  = X' * 0x0A01                     byte k += 10 * byte k-1: bytes 0 and 2 = a, 10b+c (4, 6 alike)
      Z  = (V & 0x00FF00FF00FF00FF) * 0x640001
      id0 = Z[16..25], id1 = Z[48..57]     = 100a + 10b + c, 100d + 10e + f
-   Validation (swar_valid): (X + 0x7546464675464646) | X' | X has no byte with bit 7 set iff every
+   Validation (swar_valid_short): (X + 0x7546464675464646) | X' has no byte with bit 7 set iff every
    byte is a digit / newline in place. */
 static inline uint64_t ld64(const uint8_t *p) { uint64_t x; memcpy(&x, p, 8); return x; }
 #define SWAR_IDS(X, ia, ib) do { uint64_t Xp_ = (X) - 0x0A3030300A303030ull; \
     uint64_t Z_ = ((Xp_ * 0x0A01ull) & 0x00FF00FF00FF00FFull) * 0x640001ull; \
     ia = (uint32_t)(Z_ >> 16) & 1023; ib = (uint32_t)(Z_ >> 48) & 1023; } while (0)
-#define SWAR_BAD(X) (((X) + 0x7546464675464646ull) | ((X) - 0x0A3030300A303030ull) | (X))
+#define SWAR_BAD(X) (((X) + 0x7546464675464646ull) | ((X) - 0x0A3030300A303030ull))   /* | X is not needed: swar_valid_short */
 
 /* v23: hybrid, each 32-byte block split between the units: records 0-3 by udot (vector), records
    4-7 by SWAR (scalar multiplies); the vector checks the format of all 32 bytes. One 16-bit table,

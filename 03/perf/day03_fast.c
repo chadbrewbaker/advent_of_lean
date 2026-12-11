@@ -706,6 +706,7 @@ static void tables_only(const uint8_t *p, size_t n, unsigned long long *a1, unsi
     *a2 = TN[w / 2][h / 2][0];
 }
 
+#ifndef BENCH_NO_MAIN   /* bench/ includes this file for its solvers */
 int main(int argc, char **argv)
 {
     const char *path = argc > 1 ? argv[1] : "03/input.txt";
@@ -768,3 +769,4 @@ int main(int argc, char **argv)
     }
     return 0;
 }
+#endif

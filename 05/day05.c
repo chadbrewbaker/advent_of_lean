@@ -16,7 +16,7 @@
 #include <stdint.h>
 
 enum { APP, MUL, DIV, REP, OCT, BKSP };
-typedef struct { int kind; uint64_t a; char s[24], t[24]; } button;
+typedef struct { int kind; uint64_t a; char s[64], t[64]; } button;     /* a token is at most 63 characters */
 
 static int parse(const char *text, button *b, int max)
 {
@@ -42,7 +42,7 @@ static int parse(const char *text, button *b, int max)
 
 static uint64_t press(uint64_t v, const button *b)
 {
-    char d[64], r[128];
+    char d[96], r[22 * 63 + 1];     /* d: 20 digits and a 63-character token; r: 22 octal digits, each replaced by up to 63 */
     switch (b->kind) {
     case APP:
         if (v == 0) return strtoull(b->s, 0, 10);

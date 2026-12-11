@@ -242,7 +242,15 @@ compare). `WIRE` in `perf/day06_fast.c` picks the version (0, 1, 2; 3 the mask t
 the default). `XWIRE` (0 as first measured, 1 the `imul`, 2 also no select on the listed path) and `S5` (1 as first measured, 2 the cut's) pick the Xeon
 wire step and 64-byte pass.
 
+**The serialized unroll-8 build (M2).** clang unrolling every loop 8 times (`-mllvm -unroll-count=8`) makes
+v3 1.3% (part 1) and 3.4% (part 2) faster than plain `-O3` (9 interleaved pairs, sign test p = 0.04 and 0.004).
+The flag is clang-only, and unrolling only the walk loops or only the parse loops did not reproduce it, so the
+whole compiled file is kept as assembly: `asm/day06_fast_u8_Darwin_arm64.s`, built with `cc -o day06` and
+checked by its own tests (every token, all 21,970 windows, 1,000 random manuals). Its header holds the source
+hash; `run_bench.command` refuses to use it when `day06_fast.c` has changed.
+
 **What did not help:**
+* Unrolling 8 on the walk loops alone (+0.8%, +1.3%), or 2 and 4 on the whole file (+2% to +5%).
 * Store addresses taken from loaded data. A count read to find a neighbour slot, or a select between two
   targets, makes the core hold back later loads.
 * Forced selects (`csel`, `cmov`) for "is this token listed". gcc's branch keeps the select out of the

@@ -257,6 +257,7 @@ __attribute__((noinline)) static void store_probe(void) {
 }
 static ans_t probe_solver(const uint8_t *p, size_t n) { (void)p; (void)n; store_probe(); return (ans_t){0, 0}; }
 
+#ifndef BENCH_NO_MAIN   /* bench/ includes this file for its solvers */
 int main(int argc, char **argv) {
     const char *path = argc > 1 ? argv[1] : "01/input.txt";
     FILE *fp = fopen(path, "rb"); if (!fp) { perror(path); return 1; }
@@ -290,3 +291,4 @@ int main(int argc, char **argv) {
     }
     return 0;
 }
+#endif

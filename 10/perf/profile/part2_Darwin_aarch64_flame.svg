@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="155" viewBox="0 0 1200 155" font-family="Verdana, sans-serif" font-size="11">
+<style>.f:hover rect{stroke:#000;stroke-width:0.5} text{pointer-events:none}</style>
+<rect width="1200" height="155" fill="#fafafa"/>
+<text x="600.0" y="22" font-size="16" text-anchor="middle">Day 10, part 2: repo_best_frozen (Darwin_aarch64)</text>
+<text x="10" y="143" font-size="11" fill="#555">width: instructions per call (total 10,775,237). Click a frame to zoom, the bottom bar to reset.</text>
+<g id="frames">
+<g class="f" data-x="10.000" data-w="1180.000" data-d="0" onclick="zoom(this)"><title>all
+10,775,237 instructions per call (100.00%)</title><rect x="10.000" y="98" width="1180.000" height="16" rx="2" fill="rgb(251,105,41)"/><text x="13.000" y="110" data-t="all">all</text></g>
+<g class="f" data-x="10.000" data-w="1179.988" data-d="1" onclick="zoom(this)"><title>bench_p2
+10,775,128 instructions per call (100.00%)</title><rect x="10.000" y="81" width="1179.988" height="16" rx="2" fill="rgb(239,80,40)"/><text x="13.000" y="93" data-t="bench_p2">bench_p2</text></g>
+<g class="f" data-x="10.000" data-w="1179.985" data-d="2" onclick="zoom(this)"><title>p2_v8
+10,775,100 instructions per call (100.00%)</title><rect x="10.000" y="64" width="1179.985" height="16" rx="2" fill="rgb(240,152,67)"/><text x="13.000" y="76" data-t="p2_v8">p2_v8</text></g>
+<g class="f" data-x="10.000" data-w="0.799" data-d="3" onclick="zoom(this)"><title>hash_reset
+7,297 instructions per call (0.07%)</title><rect x="10.000" y="47" width="0.799" height="16" rx="2" fill="rgb(231,108,78)"/><text x="13.000" y="59" data-t="hash_reset"></text></g>
+<g class="f" data-x="10.000" data-w="0.799" data-d="4" onclick="zoom(this)"><title>self (other lines)
+7,297 instructions per call (0.07%)</title><rect x="10.000" y="30" width="0.799" height="16" rx="2" fill="rgb(241,141,48)"/><text x="13.000" y="42" data-t="self (other lines)"></text></g>
+<g class="f" data-x="10.799" data-w="39.448" data-d="3" onclick="zoom(this)"><title>hget
+360,220 instructions per call (3.34%)</title><rect x="10.799" y="47" width="39.448" height="16" rx="2" fill="rgb(237,75,47)"/><text x="13.799" y="59" data-t="hget">hget</text></g>
+<g class="f" data-x="10.799" data-w="39.448" data-d="4" onclick="zoom(this)"><title>self (other lines)
+360,220 instructions per call (3.34%)</title><rect x="10.799" y="30" width="39.448" height="16" rx="2" fill="rgb(241,141,48)"/><text x="13.799" y="42" data-t="self (other lines)">sel..</text></g>
+<g class="f" data-x="50.247" data-w="31.509" data-d="3" onclick="zoom(this)"><title>s2_need_a
+287,722 instructions per call (2.67%)</title><rect x="50.247" y="47" width="31.509" height="16" rx="2" fill="rgb(247,127,51)"/><text x="53.247" y="59" data-t="s2_need_a">s..</text></g>
+<g class="f" data-x="50.247" data-w="31.509" data-d="4" onclick="zoom(this)"><title>self (other lines)
+287,722 instructions per call (2.67%)</title><rect x="50.247" y="30" width="31.509" height="16" rx="2" fill="rgb(241,141,48)"/><text x="53.247" y="42" data-t="self (other lines)">s..</text></g>
+<g class="f" data-x="81.755" data-w="27.079" data-d="3" onclick="zoom(this)"><title>s2_need_b
+247,277 instructions per call (2.29%)</title><rect x="81.755" y="47" width="27.079" height="16" rx="2" fill="rgb(229,113,49)"/><text x="84.755" y="59" data-t="s2_need_b">s..</text></g>
+<g class="f" data-x="81.755" data-w="27.079" data-d="4" onclick="zoom(this)"><title>self (other lines)
+247,277 instructions per call (2.29%)</title><rect x="81.755" y="30" width="27.079" height="16" rx="2" fill="rgb(241,141,48)"/><text x="84.755" y="42" data-t="self (other lines)">s..</text></g>
+<g class="f" data-x="108.835" data-w="1081.150" data-d="3" onclick="zoom(this)"><title>self (other lines)
+9,872,584 instructions per call (91.62%)</title><rect x="108.835" y="47" width="1081.150" height="16" rx="2" fill="rgb(241,141,48)"/><text x="111.835" y="59" data-t="self (other lines)">self (other lines)</text></g>
+<g class="f" data-x="1189.985" data-w="0.003" data-d="2" onclick="zoom(this)"><title>self (other lines)
+28 instructions per call (0.00%)</title><rect x="1189.985" y="64" width="0.003" height="16" rx="2" fill="rgb(241,141,48)"/><text x="1192.985" y="76" data-t="self (other lines)"></text></g>
+<g class="f" data-x="1189.988" data-w="0.012" data-d="1" onclick="zoom(this)"><title>hget
+109 instructions per call (0.00%)</title><rect x="1189.988" y="81" width="0.012" height="16" rx="2" fill="rgb(237,75,47)"/><text x="1192.988" y="93" data-t="hget"></text></g>
+<g class="f" data-x="1189.988" data-w="0.012" data-d="2" onclick="zoom(this)"><title>self (other lines)
+109 instructions per call (0.00%)</title><rect x="1189.988" y="64" width="0.012" height="16" rx="2" fill="rgb(241,141,48)"/><text x="1192.988" y="76" data-t="self (other lines)"></text></g>
+</g>
+<script><![CDATA[
+var W = 1200, PAD = 10;
+function fit(g, x, w) {
+  var t = g.querySelector('text'), s = t.getAttribute('data-t');
+  var n = Math.floor((w - 6) / 6.5);
+  t.textContent = n < 3 ? '' : (s.length > n ? s.slice(0, n - 2) + '..' : s);
+  t.setAttribute('x', x + 3);
+}
+function draw(x0, w0, d0) {
+  var gs = document.querySelectorAll('#frames g');
+  for (var i = 0; i < gs.length; i++) {
+    var g = gs[i], x = +g.dataset.x, w = +g.dataset.w, d = +g.dataset.d, r = g.querySelector('rect');
+    var inside = x >= x0 - 1e-6 && x + w <= x0 + w0 + 1e-6;
+    if (d >= d0 && !inside) { g.style.display = 'none'; continue; }
+    g.style.display = '';
+    var k = (W - 2 * PAD) / w0, nx = d < d0 ? PAD : PAD + (x - x0) * k, nw = d < d0 ? W - 2 * PAD : w * k;
+    r.setAttribute('x', nx); r.setAttribute('width', Math.max(nw, 0));
+    r.style.opacity = d < d0 ? 0.5 : 1;
+    fit(g, nx, nw);
+  }
+}
+function zoom(g) { draw(+g.dataset.x, +g.dataset.w, +g.dataset.d); }
+draw(PAD, W - 2 * PAD, 0);
+]]></script>
+</svg>

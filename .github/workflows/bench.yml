@@ -1,0 +1,22 @@
+# AI-assisted (Claude), human review required.
+# Checks every bench solution's answers (bench/run.sh --check) on x86-64 Linux, AArch64 Linux and Apple
+# silicon when bench/, a day's perf/ or asm/ changes. Timing is not done here: shared runners are too noisy
+# to rank by; contributors post their own machine's numbers (bench/README.md).
+name: bench
+on:
+  pull_request:
+    paths: ['bench/**', '*/perf/**', '*/asm/**', '*/day*.c', '.github/workflows/bench.yml']
+  push:
+    branches: [main]
+    paths: ['bench/**', '*/perf/**', '*/asm/**', '*/day*.c', '.github/workflows/bench.yml']
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: answers of every solution
+        run: bash bench/run.sh --check

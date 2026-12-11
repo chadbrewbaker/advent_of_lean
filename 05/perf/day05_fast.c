@@ -453,10 +453,12 @@ static int compile_asm(const button *b, int nb, d5_op *op)
             if (A == 1) { o->kind = 5; break; }
             if ((A & (A - 1)) == 0) { o->kind = 3; o->s = (uint16_t)__builtin_ctzll(A); break; }
             {
-                /* one multiply-high, if exact for every v <= 9999: c = ceil(2^K / A), 9999 (c A - 2^K) < 2^K
-                   (05/asm/check/simd_search.py checks this criterion against every v); else Granlund-Montgomery */
-                uint64_t c1 = ((1ULL << MHK) + A - 1) / A;
-                if (c1 < (1ULL << 15) && 9999 * (c1 * A - (1ULL << MHK)) < (1ULL << MHK)) { o->kind = 2; o->c = (uint16_t)c1; o->s = 0; break; }
+                /* one multiply-high, exactly when it is right for every v <= 9999: c = ceil(2^K / A), and at the
+                   largest v <= 9999 with v mod A = A - 1, q = A floor(10000 / A) - 1, c A q < 2^K (q + 1)
+                   (Theorem 15.5's exact interval; the old sufficient test 9999 (c A - 2^K) < 2^K missed A = 5462
+                   with K = 15 and A = 5042, 5462 with K = 16; checked against every v for every A <= 9999) */
+                uint64_t c1 = ((1ULL << MHK) + A - 1) / A, q = A * ((9999 + 1) / A) - 1;
+                if (c1 < (1ULL << 15) && c1 * A * q < (1ULL << MHK) * (q + 1)) { o->kind = 2; o->c = (uint16_t)c1; o->s = 0; break; }
                 int l = 64 - __builtin_clzll(A - 1);
                 o->kind = 2;
                 o->c = (uint16_t)(((1ULL << (14 + l)) + A - 1) / A);
@@ -626,6 +628,7 @@ static double measure_ghz(void)
     return best;
 }
 
+#ifndef BENCH_NO_MAIN   /* bench/ includes this file for its solvers */
 int main(int argc, char **argv)
 {
     const char *path = argc > 1 ? argv[1] : "05/input.txt";
@@ -708,3 +711,4 @@ int main(int argc, char **argv)
     }
     return 0;
 }
+#endif

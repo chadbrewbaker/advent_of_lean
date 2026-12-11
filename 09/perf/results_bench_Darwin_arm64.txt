@@ -1,0 +1,71 @@
+== Day 9 benchmarks: Apple M2 Ultra, Darwin 25.5.0 arm64, Wed Dec  9 18:27:03 CST 2026
+cc: Apple clang version 21.0.0 (clang-2100.1.1.101)
+ref: part 1 7917554176, part 2 8650695882
+v1: part 1 7917554176, part 2 8650695882 ok
+v2: part 1 7917554176, part 2 8650695882 ok
+v3: part 1 7917554176, part 2 8650695882 ok
+v4: part 1 7917554176, part 2 8650695882 ok
+v5: part 1 7917554176, part 2 8650695882 ok
+v6: part 1 7917554176, part 2 8650695882 ok
+v7: part 1 7917554176, part 2 8650695882 ok
+random: 5990 boards, 0 wrong
+per call, best of 7 batches (counters: macOS only):
+
+== run 1
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref        2008580.6 ns      7015327 ctr cycles     27352441 instructions
+  part 2 ref        5815129.0 ns     20309446 ctr cycles     83447699 instructions
+  part 1 v1          339650.0 ns      1185999 ctr cycles      2158635 instructions
+  part 1 v2          236746.7 ns       826763 ctr cycles      1423554 instructions
+  part 1 v3          179806.7 ns       627513 ctr cycles      1776492 instructions
+  part 1 v4           51736.7 ns       180708 ctr cycles      1197912 instructions
+  part 1 v5           41986.7 ns       146690 ctr cycles       754707 instructions
+  part 1 v6           41980.0 ns       146662 ctr cycles       754707 instructions
+  part 1 v7           33570.0 ns       117224 ctr cycles       616132 instructions
+  part 2 v1          598616.7 ns      2091002 ctr cycles      3833925 instructions
+  part 2 v2          422346.7 ns      1466075 ctr cycles      2808120 instructions
+  part 2 v3          301990.0 ns      1041515 ctr cycles      2786295 instructions
+  part 2 v4          156203.3 ns       543964 ctr cycles      2189523 instructions
+  part 2 v5          160883.3 ns       561925 ctr cycles      1838786 instructions
+  part 2 v6           98390.0 ns       343641 ctr cycles      1445545 instructions
+  part 2 v7           87590.0 ns       305915 ctr cycles      1273236 instructions
+
+== run 2
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref        2008096.8 ns      7010743 ctr cycles     27352439 instructions
+  part 2 ref        5809741.9 ns     20290141 ctr cycles     83447752 instructions
+  part 1 v1          341963.3 ns      1194276 ctr cycles      2158628 instructions
+  part 1 v2          232983.3 ns       813752 ctr cycles      1423561 instructions
+  part 1 v3          182996.7 ns       638250 ctr cycles      1776486 instructions
+  part 1 v4           51696.7 ns       180592 ctr cycles      1197912 instructions
+  part 1 v5           41946.7 ns       146480 ctr cycles       754707 instructions
+  part 1 v6           42020.0 ns       146647 ctr cycles       754707 instructions
+  part 1 v7           33623.3 ns       117412 ctr cycles       616132 instructions
+  part 2 v1          600906.7 ns      2099002 ctr cycles      3833877 instructions
+  part 2 v2          425383.3 ns      1478633 ctr cycles      2808151 instructions
+  part 2 v3          299656.7 ns      1046541 ctr cycles      2786350 instructions
+  part 2 v4          155336.7 ns       542479 ctr cycles      2189504 instructions
+  part 2 v5          160926.7 ns       562084 ctr cycles      1838786 instructions
+  part 2 v6           98660.0 ns       344608 ctr cycles      1445545 instructions
+  part 2 v7           87943.3 ns       307147 ctr cycles      1273224 instructions
+
+== run 3
+per call, best of 7 batches (counters: macOS only):
+  part 1 ref        2008161.3 ns      7014488 ctr cycles     27352609 instructions
+  part 2 ref        5813967.7 ns     20305055 ctr cycles     83447377 instructions
+  part 1 v1          340020.0 ns      1187568 ctr cycles      2158610 instructions
+  part 1 v2          233886.7 ns       816900 ctr cycles      1423543 instructions
+  part 1 v3          174700.0 ns       610122 ctr cycles      1776485 instructions
+  part 1 v4           51710.0 ns       180589 ctr cycles      1197919 instructions
+  part 1 v5           41963.3 ns       146646 ctr cycles       754707 instructions
+  part 1 v6           41990.0 ns       146664 ctr cycles       754707 instructions
+  part 1 v7           33546.7 ns       117181 ctr cycles       616132 instructions
+  part 2 v1          591750.0 ns      2067103 ctr cycles      3833908 instructions
+  part 2 v2          422156.7 ns      1474618 ctr cycles      2808096 instructions
+  part 2 v3          300906.7 ns      1050904 ctr cycles      2786328 instructions
+  part 2 v4          166603.3 ns       572979 ctr cycles      2189517 instructions
+  part 2 v5          161383.3 ns       563651 ctr cycles      1838769 instructions
+  part 2 v6           98203.3 ns       342998 ctr cycles      1445545 instructions
+  part 2 v7           87350.0 ns       304832 ctr cycles      1273225 instructions
+
+== done Wed Dec  9 18:27:34 CST 2026

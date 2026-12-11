@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
-#define SWAR_BAD(X) (((X) + 0x7546464675464646ull) | ((X) - 0x0A3030300A303030ull) | (X))
+#define SWAR_BAD(X) (((X) + 0x7546464675464646ull) | ((X) - 0x0A3030300A303030ull))   /* swar_valid_short: no | X */
 static void ids(uint64_t X, uint32_t *a, uint32_t *b) {
     uint64_t Z = (((X - 0x0A3030300A303030ull) * 0x0A01ull) & 0x00FF00FF00FF00FFull) * 0x640001ull;
     *a = (uint32_t)(Z >> 16) & 1023; *b = (uint32_t)(Z >> 48) & 1023;

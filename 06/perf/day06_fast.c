@@ -107,6 +107,7 @@ static void parse_v1(const char *s, size_t len)
 static unsigned char BUF[1 << 16] __attribute__((aligned(64)));
 static size_t buf_len;
 
+/* Needs len <= sizeof BUF - PAD - 193 (65,279 bytes): PAD bytes before, a newline added, 192 after. */
 static void load_text(const char *s, size_t len)
 {
     memset(BUF, '\n', PAD);
@@ -141,7 +142,7 @@ static void init_tab(void)
 {
     for (int m = 0; m < 256; m++) {
         uint64_t t = 0; int k = 0;
-        for (int i = 0; i < 8; i++) if (m >> i & 1) { t |= (uint64_t)i << (16 * k); k++; }
+        for (int i = 0; i < 8; i++) if (m >> i & 1) { if (k < 4) t |= (uint64_t)i << (16 * k); k++; }   /* m from text has <= 4 */
         TAB[m] = t;
     }
 }
@@ -823,7 +824,7 @@ static int test_tokens(void)
             if (v >= (l == 1 ? 10 : l == 2 ? 100 : l == 3 ? 1000 : 10000)) continue;
             for (int a = 0; a < 3; a++) {
                 memset(t, '7', sizeof t);
-                t[3 - l] = (unsigned char)seps[a];
+                if (l < 4) t[3 - l] = (unsigned char)seps[a];
                 for (int k = 0, x = v; k < l; k++, x /= 10) t[3 - k + 4 - 4] = (unsigned char)('0' + x % 10);
                 if (token_value(t + 3) != (unsigned)v || window_value(ld32(t)) != (unsigned)v) {
                     fprintf(stderr, "token %d (%d digits)\n", v, l); return 0;
@@ -924,6 +925,7 @@ static double measure_ghz(void)
     return best;
 }
 
+#ifndef BENCH_NO_MAIN   /* bench/ includes this file for its solvers */
 int main(int argc, char **argv)
 {
     FILE *f = fopen(argc > 1 ? argv[1] : "06/input.txt", "rb");
@@ -931,6 +933,7 @@ int main(int argc, char **argv)
     static char text[1 << 16];
     size_t len = fread(text, 1, sizeof text - 32, f);
     fclose(f);
+    if (len > sizeof BUF - PAD - 193) { fprintf(stderr, "input: the fast versions take at most %zu bytes\n", sizeof BUF - PAD - 193); return 1; }
     text[len] = 0;
 
     init_tab();
@@ -989,3 +992,4 @@ int main(int argc, char **argv)
     }
     return 0;
 }
+#endif

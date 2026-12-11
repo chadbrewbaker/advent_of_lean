@@ -1,0 +1,23 @@
+day	solution	author	part	ns	cycles	fresh_cycles	instructions	ghz	label
+10	ref	advent_of_lean	1	27511	105555	167996	0	3.84	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	ref	advent_of_lean	2	121590211	466524010	464239700	0	3.84	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	1	16339	61534	128764	0	3.77	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	2	1331091	5013009	7799223	0	3.77	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	1	16323	62888	128566	0	3.85	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	2	1403940	5408975	8065141	0	3.85	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	1	16228	62153	128159	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	2	1218747	4667891	7980132	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	1	15843	63039	128543	0	3.98	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	2	1210232	4815589	7928416	0	3.98	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	1	23321	88902	149356	0	3.81	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	2	1521927	5801722	10098942	0	3.81	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	1	16604	63596	124403	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	2	1121069	4293828	8428866	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	1	16602	63603	124450	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	2	1129209	4326066	8215129	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	1	16805	63412	125901	0	3.77	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	2	1098043	4143298	7878548	0	3.77	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	1	16706	63604	156052	0	3.81	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best_frozen	advent_of_lean	2	1135679	4323766	8521920	0	3.81	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	1	16744	64127	123110	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3
+10	repo_best	advent_of_lean	2	1118672	4284325	8596577	0	3.83	2026-12-10 none cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3

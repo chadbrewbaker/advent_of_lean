@@ -1,0 +1,3 @@
+Seed: pompsgmcp
+Password start: 1919
+Password length: 1

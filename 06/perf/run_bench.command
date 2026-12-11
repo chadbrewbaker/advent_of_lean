@@ -22,4 +22,16 @@ cc $flags -std=c11 -c -o .lake/tmp/day06_fast.o 06/perf/day06_fast.c && objdump 
 cc $flags -std=c11 -o .lake/tmp/day06_fast 06/perf/day06_fast.c || exit 1
 .lake/tmp/day06_fast 06/input.txt 1000 | head -4 || exit 1
 for i in 1 2 3; do echo; echo "== run $i"; .lake/tmp/day06_fast 06/input.txt 0 | tail -9 || exit 1; done
+# On the M2: the serialized best build (clang -O3 -mllvm -unroll-count=8, kept as assembly in 06/asm so it needs
+# no clang-only flag; 1.3% / 3.4% faster than -O3 on v3, SANTA job 4008). Rebuilt from its own tests first.
+ser=06/asm/day06_fast_u8_$tag.s
+if [ -f "$ser" ]; then
+  if [ "$(shasum -a 256 06/perf/day06_fast.c | cut -c1-16)" != "$(sed -n 's/.*source sha256 \([0-9a-f]*\).*/\1/p' "$ser" | head -1)" ]; then
+    echo; echo "== $ser is out of date (day06_fast.c changed): regenerate it, see its header"
+  else
+    cc -o .lake/tmp/day06_ser "$ser" || exit 1
+    echo; echo "== serialized unroll-8 build ($ser)"; .lake/tmp/day06_ser 06/input.txt 1000 | head -4 || exit 1
+    for i in 1 2 3; do echo; echo "== serialized run $i"; .lake/tmp/day06_ser 06/input.txt 0 | tail -9 || exit 1; done
+  fi
+fi
 echo; echo "== done $(date)"

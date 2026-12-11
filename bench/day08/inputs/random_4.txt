@@ -1,0 +1,3 @@
+Seed: iqnpmxdvidcmt
+Password start: 3091
+Password length: 4

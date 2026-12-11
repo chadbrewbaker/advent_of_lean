@@ -140,9 +140,9 @@ SYM(d5_presses):
 .Lp_oct:
         movl    $7, %r11d
         vpbroadcastw %r11d, %zmm13
-        movl    $36, %r11d
+        movl    $20, %r11d
         vpbroadcastw %r11d, %zmm14
-        movl    $488, %r11d
+        movl    $200, %r11d
         vpbroadcastw %r11d, %zmm15
         movl    $4088, %r11d                  # changed exactly when 8 <= v < 4096
         vpbroadcastw %r11d, %zmm16
@@ -151,16 +151,15 @@ SYM(d5_presses):
         movl    $14, %r11d
         vpbroadcastw %r11d, %zmm21
 1:      LOADV
-        vpsrlw  $2, %zmm0, %zmm17
-        vpandq  %zmm21, %zmm17, %zmm17        # 2 d1 = (v >> 2) & 14 (costkit egraph: one add fewer)
-        vpsrlw  $6, %zmm0, %zmm18
-        vpandq  %zmm13, %zmm18, %zmm18        # d2
-        vpsrlw  $9, %zmm0, %zmm19             # d3: v >> 9 is at most 7 where the press applies (v < 4096; costkit stoke)
-        vpmullw %zmm14, %zmm18, %zmm18
-        vpmullw %zmm15, %zmm19, %zmm19
+        vpsrlw  $3, %zmm0, %zmm17             # u1 = v >> 3   (no masks: for v < 4096,
+        vpsrlw  $6, %zmm0, %zmm18             # u2 = v >> 6    v + 2 u1 + 20 u2 + 200 u3 = v + 2 d1 + 36 d2 + 488 d3;
+        vpsrlw  $9, %zmm0, %zmm19             # u3 = v >> 9    santa swar day5-oct-short)
+        vpmullw %zmm14, %zmm18, %zmm18        # 20 u2
+        vpmullw %zmm15, %zmm19, %zmm19        # 200 u3
         vpaddw  %zmm17, %zmm0, %zmm1
+        vpaddw  %zmm17, %zmm1, %zmm1          # v + 2 u1
+        vpaddw  %zmm19, %zmm18, %zmm18
         vpaddw  %zmm18, %zmm1, %zmm1
-        vpaddw  %zmm19, %zmm1, %zmm1
         vpsubw  %zmm12, %zmm0, %zmm20
         vpcmpuw $1, %zmm16, %zmm20, %k1       # v - 8 < 4088, unsigned
         EMITK

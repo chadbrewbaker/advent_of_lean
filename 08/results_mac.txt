@@ -1,0 +1,32 @@
+== Day 8 on Apple M2 Ultra, 26.5, Tue Dec  8 10:55:21 CST 2026
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+
+== 1. lake build Day08 (specs, examples, the input's answers)
+Build completed successfully (17 jobs).
+   1 s
+
+== 2. axioms of the main theorems (expected: at most propext, Classical.choice, Quot.sound)
+'Day08.answer_unique' depends on axioms: [propext, Quot.sound]
+'Day08.ex_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.ex_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.part1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.walk_sound' depends on axioms: [propext, Quot.sound]
+'Day08.answer_of_check' depends on axioms: [propext, Quot.sound]
+'Day08.ex_answer2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.part2_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day08.Roofline.p1_issue_floor_measured' depends on axioms: [propext, Quot.sound]
+'Day08.Roofline.p2_issue_floor_measured' depends on axioms: [propext, Quot.sound]
+   sorry/admit/native_decide in sources: 0
+
+== 3. the input in 08/Day08/Input.lean is 08/input.txt
+   same
+
+== 4. C solution
+   part 1: dqgcpfcbfqgcbvdq
+   part 2: pfvdqgbcpfvdqqfb
+   part 1   C: dqgcpfcbfqgcbvdq   Lean (part1): dqgcpfcbfqgcbvdq   agree
+   part 2   C: pfvdqgbcpfvdqqfb   Lean (part2): pfvdqgbcpfvdqqfb   agree
+
+== done Tue Dec  8 10:55:23 CST 2026

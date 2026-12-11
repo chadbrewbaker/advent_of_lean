@@ -11,7 +11,7 @@
             folds them away (939 names -> 612 groups). The `at` lines fix 124 groups. The `between` lines
             are then equations 2 n - a - b = c between groups. A worklist places a group when an equation has
             one unknown left; when it is stuck, a group gets a free parameter, and groups are kept as affine
-            forms in the parameters (at most 11 terms here). Equations with nothing unknown left become
+            forms in the parameters (at most 11 terms here; past 24 the solvers fall back to 07/day07.c). Equations with nothing unknown left become
             constraints on the parameters (43 here, over 157 parameters), reduced by sparse elimination. X is
             forced when its form reduces to a constant. Arithmetic is mod p = 2^61 - 1, exact in that field;
             whole coordinates are read back from the residues (|v| < 2^40).
@@ -475,7 +475,8 @@ static inline uint64_t minv_small(int64_t c)
 }
 static inline int64_t msigned(uint64_t v) { return v > P61 / 2 ? -(int64_t)(P61 - v) : (int64_t)v; }
 
-#define MT 12                         /* terms of an affine form (at most 8 on the input; more falls back) */
+#define MT 24                         /* terms of an affine form (11 on the input, up to 16 on reorderings of it;
+                                         more: the solvers fall back to 07/day07.c) */
 typedef struct { int nt; int32_t par[MT]; uint64_t co[MT]; uint64_t cx, cy; } aff;
 
 static int up[NN];
@@ -856,17 +857,18 @@ static unsigned long long part2_lean(void)
     return PACK(vx, vy);
 }
 
+static unsigned long long p2_ref(void);       /* the fallback when the forms grow past MT terms */
 static unsigned long long parse_only(void) { parse_v1(); return (unsigned long long)nrec; }
-static unsigned long long p2_v2(void) { parse_v2(); return part2_lean(); }
+static unsigned long long p2_v2(void) { parse_v2(); unsigned long long r = part2_lean(); return r == 1 ? p2_ref() : r; }
 static unsigned long long p1_v2(void) { parse_v2(); return part1_lean(); }
 static unsigned long long parse2_only(void) { parse_v2(); return (unsigned long long)nrec; }
 #ifdef D7ASM
 static unsigned long long parse3_only(void) { parse_v3(); return (unsigned long long)nrec; }
 static unsigned long long p1_v3(void) { parse_v3(); return part1_lean(); }
-static unsigned long long p2_v3(void) { parse_v3(); return part2_lean(); }
+static unsigned long long p2_v3(void) { parse_v3(); unsigned long long r = part2_lean(); return r == 1 ? p2_ref() : r; }
 #endif
 static unsigned long long p1_v1(void) { parse_v1(); return part1_solve(); }
-static unsigned long long p2_v1(void) { parse_v1(); return part2_solve(0); }
+static unsigned long long p2_v1(void) { parse_v1(); unsigned long long r = part2_solve(0); return r == 1 ? p2_ref() : r; }
 
 /* ---------------------------------------------------------------- the reference, as solvers */
 

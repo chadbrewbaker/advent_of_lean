@@ -1,0 +1,63 @@
+day	solution	step	file	function	instructions_per_call	share	first	last	ranges
+01	repo_best_frozen	init	bench/day01/frozen/repo_best.Darwin_aarch64.s	_bench_init	1.0	1.0000	8831	8831	8831
+01	repo_best_frozen	part 1	bench/day01/frozen/repo_best.Darwin_aarch64.s	_solve_v55	11024.6	0.9989	9670	11701	9670-9723,9749-9773,9780-10174,10178-10194,10200-10275,10332-10372,10445-10906,11441-11701
+01	repo_best_frozen	part 1	bench/day01/frozen/repo_best.Darwin_aarch64.s	_bench_p1	12.0	0.0011	8844	8862	8844-8862
+01	repo_best_frozen	part 2	bench/day01/frozen/repo_best.Darwin_aarch64.s	_solve_v55	11024.6	0.9989	9670	11701	9670-9723,9749-9773,9780-10174,10178-10194,10200-10275,10332-10372,10445-10906,11441-11701
+01	repo_best_frozen	part 2	bench/day01/frozen/repo_best.Darwin_aarch64.s	_bench_p2	12.0	0.0011	8876	8894	8876-8894
+02	repo_best_frozen	part 1	bench/day02/frozen/repo_best.Darwin_aarch64.s	_solve_v3	445.0	0.9271	144	426	144-145,180-209,220-276,391-426
+02	repo_best_frozen	part 1	bench/day02/frozen/repo_best.Darwin_aarch64.s	_bench_p1	35.0	0.0729	24	63	24-63
+02	repo_best_frozen	part 2	bench/day02/frozen/repo_best.Darwin_aarch64.s	_solve_v3	445.0	0.9271	144	426	144-145,180-209,220-276,391-426
+02	repo_best_frozen	part 2	bench/day02/frozen/repo_best.Darwin_aarch64.s	_bench_p2	35.0	0.0729	77	116	77-116
+03	repo_best_frozen	part 1	bench/day03/frozen/repo_best.Darwin_aarch64.s	_solve_sweep4_neon	950244.0	1.0000	89	1791	89-170,175-219,222-246,330-506,510-1426,1432-1456,1786-1791
+03	repo_best_frozen	part 1	bench/day03/frozen/repo_best.Darwin_aarch64.s	_bench_p1	16.0	0.0000	23	45	23-45
+03	repo_best_frozen	part 2	bench/day03/frozen/repo_best.Darwin_aarch64.s	_solve_sweep4_neon	950244.0	1.0000	89	1791	89-170,175-219,222-246,330-506,510-1426,1432-1456,1786-1791
+03	repo_best_frozen	part 2	bench/day03/frozen/repo_best.Darwin_aarch64.s	_bench_p2	16.0	0.0000	59	81	59-81
+04	repo_best_frozen	init	bench/day04/frozen/repo_best.Darwin_aarch64.s	_bench_init	1.0	1.0000	18	18	18
+04	repo_best_frozen	part 1	04/asm/day04_aarch64.S	d4_split_pos	33079.0	0.3900	64	190	64-190
+04	repo_best_frozen	part 1	04/asm/day04_aarch64.S	d4_p1k	17899.0	0.2110	285	385	285-385
+04	repo_best_frozen	part 1	04/asm/day04_aarch64.S	d4_slots	17107.0	0.2017	247	269	247-269
+04	repo_best_frozen	part 1	04/asm/day04_aarch64.S	macro PAIRA	10584.0	0.1248	281	282	281-282
+04	repo_best_frozen	part 1	04/asm/day04_aarch64.S	d4_check	6061.0	0.0715	202	239	202-239
+04	repo_best_frozen	part 1	bench/day04/frozen/repo_best.Darwin_aarch64.s	_bench_p1	96.0	0.0011	42	352	42-127,307-352
+04	repo_best_frozen	part 2	04/asm/day04_aarch64.S	d4_join	32310.0	0.4825	393	499	393-499
+04	repo_best_frozen	part 2	04/asm/day04_aarch64.S	d4_probe	23971.0	0.3580	508	531	508-531
+04	repo_best_frozen	part 2	04/asm/day04_aarch64.S	d4_exact	10581.0	0.1580	540	595	540-595
+04	repo_best_frozen	part 2	bench/day04/frozen/repo_best.Darwin_aarch64.s	_bench_p2	95.0	0.0014	372	540	372-393,415-458,535-540
+05	repo_best_frozen	init	bench/day05/frozen/repo_best.Darwin_aarch64.s	_bench_init	1.0	1.0000	947	947	947
+05	repo_best_frozen	part 1	bench/day05/frozen/repo_best.Darwin_aarch64.s	_bench_p1	7159.0	0.9358	960	1707	960-1020,1024-1048,1062-1190,1198-1206,1209-1238,1246-1303,1362-1440,1487-1512,1528-1533,1554-1564,1572-1612,1620-1623,1626-1650,1661-1663,1671-1677,1688-1707
+05	repo_best_frozen	part 1	bench/day05/frozen/repo_best.Darwin_aarch64.s	_parse	491.0	0.0642	322	506	322-419,422-427,430-442,445-463,466-484,488-506
+05	repo_best_frozen	part 2	05/asm/day05_aarch64.S	d5_pass	136770.0	0.3081	269	341	269-341
+05	repo_best_frozen	part 2	05/asm/day05_aarch64.S	d5_presses	110316.0	0.2485	67	228	67-142,151-228
+05	repo_best_frozen	part 2	05/asm/day05_aarch64.S	macro EMIT	109890.0	0.2475	53	63	53-63
+05	repo_best_frozen	part 2	05/asm/day05_aarch64.S	d5_mark	75259.0	0.1695	233	261	233-261
+05	repo_best_frozen	part 2	05/asm/day05_aarch64.S	d5_sum	10059.0	0.0227	346	364	346-364
+05	repo_best_frozen	part 2	bench/day05/frozen/repo_best.Darwin_aarch64.s	_bench_p2	1191.0	0.0027	1726	2235	1726-1772,1830-1841,1847-1924,1930-1990,2023-2031,2045-2056,2063-2110,2118-2176,2183-2235
+05	repo_best_frozen	part 2	bench/day05/frozen/repo_best.Darwin_aarch64.s	_parse	491.0	0.0011	322	506	322-419,422-427,430-442,445-463,466-484,488-506
+06	repo_best_frozen	init	bench/day06/frozen/repo_best.Darwin_aarch64.s	_bench_init	8732.0	1.0000	1431	1532	1431-1532
+06	repo_best_frozen	part 1	bench/day06/frozen/repo_best.Darwin_aarch64.s	_parse_v3	116544.0	0.5952	2353	2478	2353-2408,2416-2478
+06	repo_best_frozen	part 1	bench/day06/frozen/repo_best.Darwin_aarch64.s	_token_ends	44917.0	0.2294	2538	2738	2538-2738
+06	repo_best_frozen	part 1	bench/day06/frozen/repo_best.Darwin_aarch64.s	_convert	26811.0	0.1369	2788	3127	2788-2799,2805-2886,2891-2895,3023-3127
+06	repo_best_frozen	part 1	bench/day06/frozen/repo_best.Darwin_aarch64.s	_boundary	3947.0	0.0202	3150	3600	3150-3208,3221-3358,3363-3394,3404-3482,3486-3528,3532-3600
+06	repo_best_frozen	part 1	bench/day06/frozen/repo_best.Darwin_aarch64.s	_bench_p1	3584.0	0.0183	1547	1805	1547-1633,1638-1718,1722-1786,1791-1795,1799-1805
+06	repo_best_frozen	part 2	bench/day06/frozen/repo_best.Darwin_aarch64.s	_parse_v3	116544.0	0.5516	2353	2478	2353-2408,2416-2478
+06	repo_best_frozen	part 2	bench/day06/frozen/repo_best.Darwin_aarch64.s	_token_ends	44917.0	0.2126	2538	2738	2538-2738
+06	repo_best_frozen	part 2	bench/day06/frozen/repo_best.Darwin_aarch64.s	_convert	26811.0	0.1269	2788	3127	2788-2799,2805-2886,2891-2895,3023-3127
+06	repo_best_frozen	part 2	bench/day06/frozen/repo_best.Darwin_aarch64.s	_boundary	12087.0	0.0572	3150	3600	3150-3208,3221-3358,3363-3394,3404-3528,3532-3600
+06	repo_best_frozen	part 2	bench/day06/frozen/repo_best.Darwin_aarch64.s	_cell	10755.0	0.0509	3631	3916	3631-3648,3664-3691,3704-3842,3847-3878,3883-3916
+06	repo_best_frozen	part 2	bench/day06/frozen/repo_best.Darwin_aarch64.s	_bench_p2	175.0	0.0008	1822	2082	1822-1934,1941-1988,1996-2027,2063-2072,2080-2082
+07	repo_best_frozen	part 1	bench/day07/frozen/repo_best.Darwin_aarch64.s	_parse_v3	52473.0	0.3500	5025	5474	5025-5058,5063-5139,5158-5268,5274-5474
+07	repo_best_frozen	part 1	07/asm/day07_aarch64.S	d7_parse	38715.0	0.2582	89	220	89-220
+07	repo_best_frozen	part 1	bench/day07/frozen/repo_best.Darwin_aarch64.s	_bench_p1	30583.0	0.2040	1509	1887	1509-1821,1831-1861,1866-1887
+07	repo_best_frozen	part 1	07/asm/day07_aarch64.S	macro DIGITS	17138.0	0.1143	33	51	33-51
+07	repo_best_frozen	part 1	07/asm/day07_aarch64.S	macro LASTNAME	5608.0	0.0374	75	82	75-82
+07	repo_best_frozen	part 1	07/asm/day07_aarch64.S	macro NUMSIGN	3924.0	0.0262	65	71	65-71
+07	repo_best_frozen	part 1	07/asm/day07_aarch64.S	macro NUMOPT	1488.0	0.0099	55	61	55-61
+07	repo_best_frozen	part 2	bench/day07/frozen/repo_best.Darwin_aarch64.s	_bench_p2	373257.0	0.7399	1934	4764	1934-1990,1995-1997,2002-2315,2321-2417,2424-2429,2446-2492,2501-2524,2570-2602,2616-2641,2650-2653,2680-2683,2689-2702,2707-2852,2859-2869,2895-3165,3235-3433,3454-3467,3524-3564,3568-3746,3751-3792,3814-3846,3852-3978,3982-4017,4021-4117,4130-4208,4212-4257,4264-4296,4304-4308,4348-4480,4485-4512,4522-4572,4576-4631,4636-4643,4648-4764
+07	repo_best_frozen	part 2	bench/day07/frozen/repo_best.Darwin_aarch64.s	_parse_v3	52473.0	0.1040	5025	5474	5025-5058,5063-5139,5158-5268,5274-5474
+07	repo_best_frozen	part 2	07/asm/day07_aarch64.S	d7_parse	38715.0	0.0767	89	220	89-220
+07	repo_best_frozen	part 2	07/asm/day07_aarch64.S	macro DIGITS	17138.0	0.0340	33	51	33-51
+07	repo_best_frozen	part 2	bench/day07/frozen/repo_best.Darwin_aarch64.s	_comb3	10400.0	0.0206	5536	5747	5536-5722,5727-5747
+07	repo_best_frozen	part 2	07/asm/day07_aarch64.S	macro LASTNAME	5608.0	0.0111	75	82	75-82
+07	repo_best_frozen	part 2	07/asm/day07_aarch64.S	macro NUMSIGN	3924.0	0.0078	65	71	65-71
+07	repo_best_frozen	part 2	07/asm/day07_aarch64.S	macro NUMOPT	1488.0	0.0029	55	61	55-61
+07	repo_best_frozen	part 2	bench/day07/frozen/repo_best.Darwin_aarch64.s	_minv	1471.0	0.0029	5497	5529	5497-5529

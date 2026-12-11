@@ -1,0 +1,3 @@
+Seed: bpwgesoxso
+Password start: 2341
+Password length: 12

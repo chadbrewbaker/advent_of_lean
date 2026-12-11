@@ -1,0 +1,38 @@
+== Day 9 on Apple M2 Ultra, 26.5, Wed Dec  9 18:34:18 CST 2026
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+
+== 1. lake build Day09 (specs, certificate checkers, examples, the input's answers)
+Build completed successfully (49 jobs).
+   0 s
+
+== 2. axioms of the main theorems (expected: at most propext, Classical.choice, Quot.sound)
+'Day09.answer_unique' depends on axioms: [propext, Quot.sound]
+'Day09.shape_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.closed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ranked_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.answer_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex1_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex2_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex3_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex1_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.part1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.derived2_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.answer2_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex1_answer2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex3_answer2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.ex1_board2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Day09.part2_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+   sorry/admit/native_decide in sources: 0
+
+== 3. the input in 09/Day09/Data.lean is 09/input.txt
+   same
+
+== 4. C solution
+   part 1: 7917554176
+   part 2: 8650695882
+   part 1   C: 7917554176   Lean (part1): 7917554176   agree
+   part 2   C: 8650695882   Lean (part2): 8650695882   agree
+
+== done Wed Dec  9 18:34:19 CST 2026
