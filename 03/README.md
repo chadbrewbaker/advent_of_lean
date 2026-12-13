@@ -491,6 +491,46 @@ The remaining gap is outside the inner loop's instructions:
   `SWEEP_MASKS`, `SWEEP_BUILD`, and a `DAY03_NEON_SHIM` include). They expand to the old code unless the checker
   defines them.
 
+### v5 to v8: each part on its own, and the bench (`perf/day03_fast.c`, `bench/day03/`)
+
+The bench times part 1 and part 2 separately, and v4 computed both answers every time. Each step below was
+kept by `santa tune` on the M2 (25 interleaved runs against the step before, with a same-code control; the
+control was within 0.6% every time).
+
+| | part 1 | part 2 | kept |
+|---|---|---|---|
+| v5 | at each tree, the straight squares' sizes are the 1-bits of its column below it, its row to the right and its diagonal down-right, ANDed: three 192-bit masks (bytes, loaded 8 at a time at byte k / 8 and shifted by k mod 8, 56 sizes per load), no shifted copies at all | v4's sweep alone, building eight shifted copies of three line families (rows, reversed columns, anti-diagonals) instead of five | part 1 **0.137x** v4, part 2 **0.878x** (25/25 each, job 4092) |
+| v6 | rows read with the width known: every row starts at r (W + 1), only its last byte is checked; 64 characters per masked compare on AVX-512BW, 16 per compare on NEON (bit weights and two across-vector adds) | the same reader | 0.794x, 0.970x v5 (25/25, job 4092) |
+| v7 | the last NEON block of a row overlaps the one before instead of a scalar tail (13 characters a row on the input) | the same | 0.855x, 0.981x v6 (25/25 and 19/25, job 4094) |
+| v8 | v7 | v7 with 48-byte line slots on AArch64 (16-byte aligned) | part 2 **0.925x** v7 (25/25, job 4094); 64-byte slots, which never split a load across cache lines, 1.083x (rejected); on the Xeon 48 is slower (87.9 against 80.7 us), so x86 keeps 40 |
+
+Any map the fast reader does not take (a carriage return, a blank line, a short row, another character) goes
+to `load_masks`, which decides as before; tested on those cases and an empty map, and every version against
+`solve_ref` on the input and 400 random maps on both architectures (the tests now cover v5 to v7).
+
+**Measured, frozen (`bench/run.sh`, job 4096; Xeon in the cloud; VM gcc 11):**
+
+| | M2 cycles | M2 instructions | M2 VM ns | Xeon ns |
+|---|---:|---:|---:|---:|
+| part 1 ref (`day03.c`) | 41,837,070 | 140,745,808 | | 19,812,539 |
+| part 1 v4 (frozen, both parts) | 209,442 | 965,046 | | 92,665 |
+| part 1 v8 (frozen) | **19,030** | 130,637 | **7,511** | **10,053** |
+| part 2 ref | 41,851,183 | 140,712,152 | | 19,046,241 |
+| part 2 v4 (frozen) | 210,909 | 965,318 | | 96,179 |
+| part 2 v8 (frozen) | **169,217** | 852,333 | **50,144** | **80,146** |
+
+From v4 to v8 on the M2: part 1 11.0x, part 2 1.25x; from `day03.c`: 2,200x and 247x. Issue floors (8
+instructions a cycle): part 1 16,330 cycles (measured 1.17x), part 2 106,542 (1.59x). The sweep's loop is
+613,311 of part 2's 852,333 instructions, 34 per trip of four units (12 loads, 16 vector operations: at the
+load and vector floors), and the copies take about 700 KB, more than the first-level cache.
+
+**Bench:** `bench/day03/answers.tsv` now lists the input and 8 random maps from `make_inputs.py` (141 x 141,
+192 x 192, 60 x 190, 190 x 40, dense 128 x 128, sparse 129 x 130, 17 x 23, 100 x 160), so the bench times
+fresh inputs and checks both 128-bit boundaries. Frozen on all three platforms
+(`bench/day03/frozen/repo_best.{Darwin_aarch64,Linux_aarch64,Linux_x86_64}.s`), each passing `--check`;
+`freeze.sh --status`: every frozen file matches its sources. ASan + UBSan: clean on the input and the 400-map tests on
+both architectures, and on the 8 bench maps on x86. Exact per-line counts of the frozen M2 assembly are in `perf/profile/`.
+
 ## The C code (`day03.c`)
 
 The C code reads the map and rejects any character other than `#` and `.`, and any rows of different

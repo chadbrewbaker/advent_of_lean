@@ -83,3 +83,9 @@ day	solution	author	part	ns	cycles	fresh_cycles	instructions	ghz	label
 11	repo_best_frozen	advent_of_lean	2	26960	93592	26067	0	3.47	2026-12-11 5628038 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
 11	repo_best_frozen	advent_of_lean	1	1620	5456	4418	0	3.37	2026-12-11 5628038 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
 11	repo_best_frozen	advent_of_lean	2	30011	101064	23460	0	3.37	2026-12-11 5628038 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
+3	repo_best_frozen	advent_of_lean	1	7511	25381	26162	0	3.38	2026-12-12 04ac0a6 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
+3	repo_best_frozen	advent_of_lean	2	50144	169448	204524	0	3.38	2026-12-12 04ac0a6 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
+12	repo_best_frozen	advent_of_lean	1	1171216	3929663	31470682	0	3.36	2026-12-13 04ac0a6 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
+12	repo_best_frozen	advent_of_lean	2	1	3	3	0	3.36	2026-12-13 04ac0a6 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
+12	repo_best_frozen	advent_of_lean	1	1158216	3818266	31217382	0	3.30	2026-12-13 04ac0a6 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4
+12	repo_best_frozen	advent_of_lean	2	1	3	3	0	3.30	2026-12-13 04ac0a6 cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4

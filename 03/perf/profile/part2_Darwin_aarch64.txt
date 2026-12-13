@@ -1,0 +1,25 @@
+bench/day03/solutions/../frozen/repo_best.Darwin_aarch64.s: 265 blocks, 1805 instruction lines
+03/input.txt: part 2, 1000 calls, answers right
+annotated: .lake/tmp/bench/profile/day03-repo_best_frozen/repo_best.Darwin_aarch64.s.counts
+
+instructions executed per call: 850,818
+
+by function (instructions per call):
+         812,701   95.5%  _bench_p2  (repo_best.Darwin_aarch64.s)
+          38,117    4.5%  _load_masks7  (repo_best.Darwin_aarch64.s)
+
+hottest lines (executions per call):
+      16,652.0  repo_best.Darwin_aarch64.s:1085  ldur	q3, [x10, #-96]
+      16,652.0  repo_best.Darwin_aarch64.s:1086  ldr	q4, [x26], #192
+      16,652.0  repo_best.Darwin_aarch64.s:1087  and.16b	v3, v4, v3
+      16,652.0  repo_best.Darwin_aarch64.s:1088  ldur	q4, [x30, #-192]
+      16,652.0  repo_best.Darwin_aarch64.s:1089  and.16b	v3, v3, v4
+      16,652.0  repo_best.Darwin_aarch64.s:1090  cnt.16b	v3, v3
+      16,652.0  repo_best.Darwin_aarch64.s:1091  ldur	q4, [x10, #-48]
+      16,652.0  repo_best.Darwin_aarch64.s:1092  ldur	q5, [x22, #-48]
+      16,652.0  repo_best.Darwin_aarch64.s:1093  and.16b	v4, v5, v4
+      16,652.0  repo_best.Darwin_aarch64.s:1094  ldur	q5, [x30, #-96]
+      16,652.0  repo_best.Darwin_aarch64.s:1095  and.16b	v4, v4, v5
+      16,652.0  repo_best.Darwin_aarch64.s:1096  cnt.16b	v4, v4
+folded stacks: .lake/tmp/bench/profile/day03-repo_best_frozen/flame.folded (36 stacks, 850,818 instructions per call)
+flame graph: .lake/tmp/bench/profile/day03-repo_best_frozen/flame.svg (39 frames)

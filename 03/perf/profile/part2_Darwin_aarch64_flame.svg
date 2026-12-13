@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="138" viewBox="0 0 1200 138" font-family="Verdana, sans-serif" font-size="11">
+<style>.f:hover rect{stroke:#000;stroke-width:0.5} text{pointer-events:none}</style>
+<rect width="1200" height="138" fill="#fafafa"/>
+<text x="600.0" y="22" font-size="16" text-anchor="middle">Day 03, part 2: repo_best_frozen (Darwin_aarch64)</text>
+<text x="10" y="126" font-size="11" fill="#555">width: instructions per call (total 850,818). Click a frame to zoom, the bottom bar to reset.</text>
+<g id="frames">
+<g class="f" data-x="10.000" data-w="1180.000" data-d="0" onclick="zoom(this)"><title>all
+850,818 instructions per call (100.00%)</title><rect x="10.000" y="81" width="1180.000" height="16" rx="2" fill="rgb(251,105,41)"/><text x="13.000" y="93" data-t="all">all</text></g>
+<g class="f" data-x="10.000" data-w="1180.000" data-d="1" onclick="zoom(this)"><title>bench_p2
+850,818 instructions per call (100.00%)</title><rect x="10.000" y="64" width="1180.000" height="16" rx="2" fill="rgb(239,80,40)"/><text x="13.000" y="76" data-t="bench_p2">bench_p2</text></g>
+<g class="f" data-x="10.000" data-w="52.864" data-d="2" onclick="zoom(this)"><title>load_masks7
+38,117 instructions per call (4.48%)</title><rect x="10.000" y="47" width="52.864" height="16" rx="2" fill="rgb(248,62,45)"/><text x="13.000" y="59" data-t="load_masks7">load_..</text></g>
+<g class="f" data-x="10.000" data-w="52.864" data-d="3" onclick="zoom(this)"><title>self (other lines)
+38,117 instructions per call (4.48%)</title><rect x="10.000" y="30" width="52.864" height="16" rx="2" fill="rgb(241,141,48)"/><text x="13.000" y="42" data-t="self (other lines)">self ..</text></g>
+<g class="f" data-x="62.864" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1085 ldur	q3, [x10, #-96]
+16,652 instructions per call (1.96%)</title><rect x="62.864" y="47" width="23.095" height="16" rx="2" fill="rgb(241,151,83)"/><text x="65.864" y="59" data-t="repo_best.Darwin_aarch64.s:1085 ldur	q3, [x10, #-96]"></text></g>
+<g class="f" data-x="85.959" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1086 ldr	q4, [x26], #192
+16,652 instructions per call (1.96%)</title><rect x="85.959" y="47" width="23.095" height="16" rx="2" fill="rgb(226,156,86)"/><text x="88.959" y="59" data-t="repo_best.Darwin_aarch64.s:1086 ldr	q4, [x26], #192"></text></g>
+<g class="f" data-x="109.054" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1087 and.16b	v3, v4, v3
+16,652 instructions per call (1.96%)</title><rect x="109.054" y="47" width="23.095" height="16" rx="2" fill="rgb(201,178,60)"/><text x="112.054" y="59" data-t="repo_best.Darwin_aarch64.s:1087 and.16b	v3, v4, v3"></text></g>
+<g class="f" data-x="132.148" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1088 ldur	q4, [x30, #-192]
+16,652 instructions per call (1.96%)</title><rect x="132.148" y="47" width="23.095" height="16" rx="2" fill="rgb(213,170,52)"/><text x="135.148" y="59" data-t="repo_best.Darwin_aarch64.s:1088 ldur	q4, [x30, #-192]"></text></g>
+<g class="f" data-x="155.243" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1089 and.16b	v3, v3, v4
+16,652 instructions per call (1.96%)</title><rect x="155.243" y="47" width="23.095" height="16" rx="2" fill="rgb(219,137,76)"/><text x="158.243" y="59" data-t="repo_best.Darwin_aarch64.s:1089 and.16b	v3, v3, v4"></text></g>
+<g class="f" data-x="178.338" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1090 cnt.16b	v3, v3
+16,652 instructions per call (1.96%)</title><rect x="178.338" y="47" width="23.095" height="16" rx="2" fill="rgb(202,170,89)"/><text x="181.338" y="59" data-t="repo_best.Darwin_aarch64.s:1090 cnt.16b	v3, v3"></text></g>
+<g class="f" data-x="201.433" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1091 ldur	q4, [x10, #-48]
+16,652 instructions per call (1.96%)</title><rect x="201.433" y="47" width="23.095" height="16" rx="2" fill="rgb(201,191,54)"/><text x="204.433" y="59" data-t="repo_best.Darwin_aarch64.s:1091 ldur	q4, [x10, #-48]"></text></g>
+<g class="f" data-x="224.527" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1092 ldur	q5, [x22, #-48]
+16,652 instructions per call (1.96%)</title><rect x="224.527" y="47" width="23.095" height="16" rx="2" fill="rgb(246,152,89)"/><text x="227.527" y="59" data-t="repo_best.Darwin_aarch64.s:1092 ldur	q5, [x22, #-48]"></text></g>
+<g class="f" data-x="247.622" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1093 and.16b	v4, v5, v4
+16,652 instructions per call (1.96%)</title><rect x="247.622" y="47" width="23.095" height="16" rx="2" fill="rgb(206,168,54)"/><text x="250.622" y="59" data-t="repo_best.Darwin_aarch64.s:1093 and.16b	v4, v5, v4"></text></g>
+<g class="f" data-x="270.717" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1094 ldur	q5, [x30, #-96]
+16,652 instructions per call (1.96%)</title><rect x="270.717" y="47" width="23.095" height="16" rx="2" fill="rgb(217,137,40)"/><text x="273.717" y="59" data-t="repo_best.Darwin_aarch64.s:1094 ldur	q5, [x30, #-96]"></text></g>
+<g class="f" data-x="293.811" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1095 and.16b	v4, v4, v5
+16,652 instructions per call (1.96%)</title><rect x="293.811" y="47" width="23.095" height="16" rx="2" fill="rgb(252,141,52)"/><text x="296.811" y="59" data-t="repo_best.Darwin_aarch64.s:1095 and.16b	v4, v4, v5"></text></g>
+<g class="f" data-x="316.906" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1096 cnt.16b	v4, v4
+16,652 instructions per call (1.96%)</title><rect x="316.906" y="47" width="23.095" height="16" rx="2" fill="rgb(219,152,62)"/><text x="319.906" y="59" data-t="repo_best.Darwin_aarch64.s:1096 cnt.16b	v4, v4"></text></g>
+<g class="f" data-x="340.001" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1097 add.16b	v3, v4, v3
+16,652 instructions per call (1.96%)</title><rect x="340.001" y="47" width="23.095" height="16" rx="2" fill="rgb(232,195,64)"/><text x="343.001" y="59" data-t="repo_best.Darwin_aarch64.s:1097 add.16b	v3, v4, v3"></text></g>
+<g class="f" data-x="363.095" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1098 uadalp.8h	v1, v3
+16,652 instructions per call (1.96%)</title><rect x="363.095" y="47" width="23.095" height="16" rx="2" fill="rgb(220,190,83)"/><text x="366.095" y="59" data-t="repo_best.Darwin_aarch64.s:1098 uadalp.8h	v1, v3"></text></g>
+<g class="f" data-x="386.190" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1099 ldr	q3, [x10]
+16,652 instructions per call (1.96%)</title><rect x="386.190" y="47" width="23.095" height="16" rx="2" fill="rgb(239,138,49)"/><text x="389.190" y="59" data-t="repo_best.Darwin_aarch64.s:1099 ldr	q3, [x10]"></text></g>
+<g class="f" data-x="409.285" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1100 ldr	q4, [x22]
+16,652 instructions per call (1.96%)</title><rect x="409.285" y="47" width="23.095" height="16" rx="2" fill="rgb(252,151,60)"/><text x="412.285" y="59" data-t="repo_best.Darwin_aarch64.s:1100 ldr	q4, [x22]"></text></g>
+<g class="f" data-x="432.379" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1101 and.16b	v3, v4, v3
+16,652 instructions per call (1.96%)</title><rect x="432.379" y="47" width="23.095" height="16" rx="2" fill="rgb(223,156,67)"/><text x="435.379" y="59" data-t="repo_best.Darwin_aarch64.s:1101 and.16b	v3, v4, v3"></text></g>
+<g class="f" data-x="455.474" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1102 ldr	q4, [x30]
+16,652 instructions per call (1.96%)</title><rect x="455.474" y="47" width="23.095" height="16" rx="2" fill="rgb(211,153,42)"/><text x="458.474" y="59" data-t="repo_best.Darwin_aarch64.s:1102 ldr	q4, [x30]"></text></g>
+<g class="f" data-x="478.569" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1103 and.16b	v3, v3, v4
+16,652 instructions per call (1.96%)</title><rect x="478.569" y="47" width="23.095" height="16" rx="2" fill="rgb(222,154,56)"/><text x="481.569" y="59" data-t="repo_best.Darwin_aarch64.s:1103 and.16b	v3, v3, v4"></text></g>
+<g class="f" data-x="501.663" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1104 cnt.16b	v3, v3
+16,652 instructions per call (1.96%)</title><rect x="501.663" y="47" width="23.095" height="16" rx="2" fill="rgb(228,125,88)"/><text x="504.663" y="59" data-t="repo_best.Darwin_aarch64.s:1104 cnt.16b	v3, v3"></text></g>
+<g class="f" data-x="524.758" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1105 ldr	q4, [x10, #48]
+16,652 instructions per call (1.96%)</title><rect x="524.758" y="47" width="23.095" height="16" rx="2" fill="rgb(224,123,47)"/><text x="527.758" y="59" data-t="repo_best.Darwin_aarch64.s:1105 ldr	q4, [x10, #48]"></text></g>
+<g class="f" data-x="547.853" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1106 ldr	q5, [x22, #48]
+16,652 instructions per call (1.96%)</title><rect x="547.853" y="47" width="23.095" height="16" rx="2" fill="rgb(208,188,45)"/><text x="550.853" y="59" data-t="repo_best.Darwin_aarch64.s:1106 ldr	q5, [x22, #48]"></text></g>
+<g class="f" data-x="570.947" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1107 and.16b	v4, v5, v4
+16,652 instructions per call (1.96%)</title><rect x="570.947" y="47" width="23.095" height="16" rx="2" fill="rgb(253,194,47)"/><text x="573.947" y="59" data-t="repo_best.Darwin_aarch64.s:1107 and.16b	v4, v5, v4"></text></g>
+<g class="f" data-x="594.042" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1108 ldr	q5, [x30, #96]
+16,652 instructions per call (1.96%)</title><rect x="594.042" y="47" width="23.095" height="16" rx="2" fill="rgb(233,178,53)"/><text x="597.042" y="59" data-t="repo_best.Darwin_aarch64.s:1108 ldr	q5, [x30, #96]"></text></g>
+<g class="f" data-x="617.137" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1109 and.16b	v4, v4, v5
+16,652 instructions per call (1.96%)</title><rect x="617.137" y="47" width="23.095" height="16" rx="2" fill="rgb(217,123,48)"/><text x="620.137" y="59" data-t="repo_best.Darwin_aarch64.s:1109 and.16b	v4, v4, v5"></text></g>
+<g class="f" data-x="640.231" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1110 cnt.16b	v4, v4
+16,652 instructions per call (1.96%)</title><rect x="640.231" y="47" width="23.095" height="16" rx="2" fill="rgb(220,176,88)"/><text x="643.231" y="59" data-t="repo_best.Darwin_aarch64.s:1110 cnt.16b	v4, v4"></text></g>
+<g class="f" data-x="663.326" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1111 add.16b	v3, v4, v3
+16,652 instructions per call (1.96%)</title><rect x="663.326" y="47" width="23.095" height="16" rx="2" fill="rgb(231,152,52)"/><text x="666.326" y="59" data-t="repo_best.Darwin_aarch64.s:1111 add.16b	v3, v4, v3"></text></g>
+<g class="f" data-x="686.421" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1112 add	x19, x19, #4
+16,652 instructions per call (1.96%)</title><rect x="686.421" y="47" width="23.095" height="16" rx="2" fill="rgb(230,161,49)"/><text x="689.421" y="59" data-t="repo_best.Darwin_aarch64.s:1112 add	x19, x19, #4"></text></g>
+<g class="f" data-x="709.515" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1113 uadalp.8h	v2, v3
+16,652 instructions per call (1.96%)</title><rect x="709.515" y="47" width="23.095" height="16" rx="2" fill="rgb(252,197,78)"/><text x="712.515" y="59" data-t="repo_best.Darwin_aarch64.s:1113 uadalp.8h	v2, v3"></text></g>
+<g class="f" data-x="732.610" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1114 add	x10, x10, #192
+16,652 instructions per call (1.96%)</title><rect x="732.610" y="47" width="23.095" height="16" rx="2" fill="rgb(224,190,74)"/><text x="735.610" y="59" data-t="repo_best.Darwin_aarch64.s:1114 add	x10, x10, #192"></text></g>
+<g class="f" data-x="755.705" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1115 add	x30, x30, #384
+16,652 instructions per call (1.96%)</title><rect x="755.705" y="47" width="23.095" height="16" rx="2" fill="rgb(201,122,43)"/><text x="758.705" y="59" data-t="repo_best.Darwin_aarch64.s:1115 add	x30, x30, #384"></text></g>
+<g class="f" data-x="778.799" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1116 add	x22, x22, #192
+16,652 instructions per call (1.96%)</title><rect x="778.799" y="47" width="23.095" height="16" rx="2" fill="rgb(221,132,67)"/><text x="781.799" y="59" data-t="repo_best.Darwin_aarch64.s:1116 add	x22, x22, #192"></text></g>
+<g class="f" data-x="801.894" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1117 cmp	x19, x0
+16,652 instructions per call (1.96%)</title><rect x="801.894" y="47" width="23.095" height="16" rx="2" fill="rgb(247,122,83)"/><text x="804.894" y="59" data-t="repo_best.Darwin_aarch64.s:1117 cmp	x19, x0"></text></g>
+<g class="f" data-x="824.989" data-w="23.095" data-d="2" onclick="zoom(this)"><title>repo_best.Darwin_aarch64.s:1118 b.ls	LBB1_34
+16,652 instructions per call (1.96%)</title><rect x="824.989" y="47" width="23.095" height="16" rx="2" fill="rgb(233,130,76)"/><text x="827.989" y="59" data-t="repo_best.Darwin_aarch64.s:1118 b.ls	LBB1_34"></text></g>
+<g class="f" data-x="848.083" data-w="341.917" data-d="2" onclick="zoom(this)"><title>self (other lines)
+246,533 instructions per call (28.98%)</title><rect x="848.083" y="47" width="341.917" height="16" rx="2" fill="rgb(241,141,48)"/><text x="851.083" y="59" data-t="self (other lines)">self (other lines)</text></g>
+</g>
+<script><![CDATA[
+var W = 1200, PAD = 10;
+function fit(g, x, w) {
+  var t = g.querySelector('text'), s = t.getAttribute('data-t');
+  var n = Math.floor((w - 6) / 6.5);
+  t.textContent = n < 3 ? '' : (s.length > n ? s.slice(0, n - 2) + '..' : s);
+  t.setAttribute('x', x + 3);
+}
+function draw(x0, w0, d0) {
+  var gs = document.querySelectorAll('#frames g');
+  for (var i = 0; i < gs.length; i++) {
+    var g = gs[i], x = +g.dataset.x, w = +g.dataset.w, d = +g.dataset.d, r = g.querySelector('rect');
+    var inside = x >= x0 - 1e-6 && x + w <= x0 + w0 + 1e-6;
+    if (d >= d0 && !inside) { g.style.display = 'none'; continue; }
+    g.style.display = '';
+    var k = (W - 2 * PAD) / w0, nx = d < d0 ? PAD : PAD + (x - x0) * k, nw = d < d0 ? W - 2 * PAD : w * k;
+    r.setAttribute('x', nx); r.setAttribute('width', Math.max(nw, 0));
+    r.style.opacity = d < d0 ? 0.5 : 1;
+    fit(g, nx, nw);
+  }
+}
+function zoom(g) { draw(+g.dataset.x, +g.dataset.w, +g.dataset.d); }
+draw(PAD, W - 2 * PAD, 0);
+]]></script>
+</svg>

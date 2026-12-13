@@ -4,25 +4,354 @@
  * flags: -O3 -march=armv8.4-a -D_GNU_SOURCE -std=c11 -w  
  * cpu: Apple aarch64 (VM?)
  * requires:asimddp
- * date: 2026-12-07T16:59Z
- * source: 1870639deb77282543729565bccf885c4b373dd948dd4f2e7511bb5a4b9936f1 03/perf/day03_fast.c
+ * date: 2026-12-12T01:33Z
+ * source: 623e6b1f9a1d51184e3859851952bb9dde1cf4841f581fd0167b56cad7206c14 03/perf/day03_fast.c
  * source: 21f66277b66857e5f9f398bf3b9c5f88cf6cba83eae20a7b8aa8daf94817bb02 bench/bench.h
- * source: 289da7e679b8f469154c8c060099a4c623b2c49ec115cb09e81e7611a6e165c0 bench/day03/solutions/repo_best.c
+ * source: afc8f8d7f5900e43a7006b2103ebd5f000d8a9e08db2fa25991adde6220a28a4 bench/day03/solutions/repo_best.c
  */
 	.arch armv8.4-a+crc
 	.file	"repo_best.c"
 	.text
 	.align	2
 	.p2align 4,,11
+	.type	load_masks, %function
+load_masks:
+.LFB4401:
+	.cfi_startproc
+	sub	sp, sp, #144
+	.cfi_def_cfa_offset 144
+	adrp	x3, :got:__stack_chk_guard
+	stp	x29, x30, [sp, 48]
+	.cfi_offset 29, -96
+	.cfi_offset 30, -88
+	add	x29, sp, 48
+	ldr	x3, [x3, #:got_lo12:__stack_chk_guard]
+	str	x2, [sp, 8]
+	stp	x19, x20, [sp, 64]
+	stp	x23, x24, [sp, 96]
+	.cfi_offset 19, -80
+	.cfi_offset 20, -72
+	.cfi_offset 23, -48
+	.cfi_offset 24, -40
+	mov	x23, x0
+	stp	x27, x28, [sp, 128]
+	ldr	x0, [x3]
+	str	x0, [sp, 40]
+	mov	x0, 0
+	.cfi_offset 27, -16
+	.cfi_offset 28, -8
+	cbz	x1, .L14
+	stp	x25, x26, [sp, 112]
+	.cfi_offset 26, -24
+	.cfi_offset 25, -32
+	mov	x25, 11822
+	movk	x25, 0x2e2e, lsl 16
+	adrp	x19, RW
+	movk	x25, 0x2e2e, lsl 32
+	mov	x27, x1
+	add	x24, sp, 16
+	add	x0, x19, :lo12:RW
+	mov	w28, -1
+	mov	x19, 0
+	mov	w20, 0
+	movk	x25, 0x2e2e, lsl 48
+	str	x0, [sp]
+	stp	x21, x22, [sp, 80]
+	.cfi_offset 22, -56
+	.cfi_offset 21, -64
+	mov	w21, 35
+.L12:
+	add	x26, x23, x19
+	sub	x22, x27, x19
+	mov	x0, x26
+	mov	x2, x22
+	mov	w1, 10
+	bl	memchr
+	cbz	x0, .L15
+	sub	x9, x0, x23
+	subs	x22, x9, x19
+	bne	.L3
+.L4:
+	add	x19, x9, 1
+	cmp	x27, x19
+	bhi	.L12
+	ldp	x21, x22, [sp, 80]
+	.cfi_restore 22
+	.cfi_restore 21
+	cmp	w28, 0
+	ldp	x25, x26, [sp, 112]
+	.cfi_restore 26
+	.cfi_restore 25
+	csel	w28, w28, wzr, ge
+.L2:
+	ldr	x0, [sp, 8]
+	str	w28, [x0]
+	b	.L1
+	.p2align 2,,3
+.L15:
+	.cfi_offset 21, -64
+	.cfi_offset 22, -56
+	.cfi_offset 25, -32
+	.cfi_offset 26, -24
+	mov	x9, x27
+.L3:
+	add	x0, x23, x9
+	ldrb	w0, [x0, -1]
+	cmp	w0, 13
+	beq	.L30
+.L5:
+	cmp	w20, 191
+	mov	x0, 192
+	ccmp	x22, x0, 2, le
+	bhi	.L6
+	cmn	w28, #1
+	beq	.L7
+	cmp	x22, w28, sxtw
+	bne	.L6
+.L7:
+	stp	xzr, xzr, [sp, 16]
+	str	xzr, [sp, 32]
+	cmp	x22, 7
+	bls	.L16
+	sub	x10, x26, #8
+	mov	x6, 0
+	mov	x0, 8
+	b	.L9
+	.p2align 2,,3
+.L32:
+	add	x3, x3, x3, lsl 7
+	lsr	x1, x6, 6
+	add	x4, x0, 8
+	add	x3, x3, x3, lsl 14
+	ldr	x5, [x24, x1, lsl 3]
+	add	x3, x3, x3, lsl 28
+	ubfx	x3, x3, 49, 8
+	lsl	x3, x3, x6
+	orr	x3, x3, x5
+	str	x3, [x24, x1, lsl 3]
+	add	x6, x6, 8
+	cmp	x4, x22
+	bhi	.L31
+	mov	x0, x4
+.L9:
+	ldr	x4, [x10, x0]
+	and	x3, x4, 72340172838076673
+	eor	x4, x4, x25
+	add	x5, x3, x3, lsl 1
+	add	x5, x3, x5, lsl 2
+	cmp	x5, x4
+	beq	.L32
+.L6:
+	ldp	x21, x22, [sp, 80]
+	.cfi_restore 22
+	.cfi_restore 21
+	mov	w20, -1
+	ldp	x25, x26, [sp, 112]
+	.cfi_restore 26
+	.cfi_restore 25
+.L1:
+	adrp	x0, :got:__stack_chk_guard
+	ldr	x0, [x0, #:got_lo12:__stack_chk_guard]
+	ldr	x2, [sp, 40]
+	ldr	x1, [x0]
+	subs	x2, x2, x1
+	mov	x1, 0
+	bne	.L33
+	mov	w0, w20
+	ldp	x29, x30, [sp, 48]
+	ldp	x19, x20, [sp, 64]
+	ldp	x23, x24, [sp, 96]
+	ldp	x27, x28, [sp, 128]
+	add	sp, sp, 144
+	.cfi_restore 29
+	.cfi_restore 30
+	.cfi_restore 27
+	.cfi_restore 28
+	.cfi_restore 23
+	.cfi_restore 24
+	.cfi_restore 19
+	.cfi_restore 20
+	.cfi_def_cfa_offset 0
+	ret
+	.p2align 2,,3
+.L31:
+	.cfi_def_cfa_offset 144
+	.cfi_offset 19, -80
+	.cfi_offset 20, -72
+	.cfi_offset 21, -64
+	.cfi_offset 22, -56
+	.cfi_offset 23, -48
+	.cfi_offset 24, -40
+	.cfi_offset 25, -32
+	.cfi_offset 26, -24
+	.cfi_offset 27, -16
+	.cfi_offset 28, -8
+	.cfi_offset 29, -96
+	.cfi_offset 30, -88
+	cmp	x0, x22
+	bcs	.L10
+.L8:
+	ldrb	w1, [x26, x0]
+	cmp	w1, 46
+	ccmp	w1, w21, 4, ne
+	bne	.L6
+	lsr	x4, x0, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x3, x0, 1
+	ldr	x5, [x24, x4, lsl 3]
+	lsl	x1, x1, x0
+	orr	x1, x1, x5
+	str	x1, [x24, x4, lsl 3]
+	cmp	x22, x3
+	bls	.L10
+	ldrb	w1, [x26, x3]
+	cmp	w1, 46
+	ccmp	w1, w21, 4, ne
+	bne	.L6
+	lsr	x5, x3, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x4, x0, 2
+	ldr	x6, [x24, x5, lsl 3]
+	lsl	x1, x1, x3
+	orr	x1, x1, x6
+	str	x1, [x24, x5, lsl 3]
+	cmp	x22, x4
+	bls	.L10
+	ldrb	w1, [x26, x4]
+	cmp	w1, 46
+	ccmp	w1, w21, 4, ne
+	bne	.L6
+	lsr	x5, x4, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x3, x0, 3
+	ldr	x6, [x24, x5, lsl 3]
+	lsl	x1, x1, x4
+	orr	x1, x1, x6
+	str	x1, [x24, x5, lsl 3]
+	cmp	x3, x22
+	bcs	.L10
+	ldrb	w1, [x26, x3]
+	cmp	w1, 46
+	ccmp	w1, w21, 4, ne
+	bne	.L6
+	lsr	x5, x3, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x4, x0, 4
+	ldr	x6, [x24, x5, lsl 3]
+	lsl	x1, x1, x3
+	orr	x1, x1, x6
+	str	x1, [x24, x5, lsl 3]
+	cmp	x22, x4
+	bls	.L10
+	ldrb	w1, [x26, x4]
+	mov	w2, 46
+	cmp	w1, 35
+	ccmp	w1, w2, 4, ne
+	bne	.L6
+	lsr	x5, x4, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x3, x0, 5
+	ldr	x6, [x24, x5, lsl 3]
+	lsl	x1, x1, x4
+	orr	x1, x1, x6
+	str	x1, [x24, x5, lsl 3]
+	cmp	x22, x3
+	bls	.L10
+	ldrb	w1, [x26, x3]
+	cmp	w1, 35
+	ccmp	w1, w2, 4, ne
+	bne	.L6
+	lsr	x5, x3, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x4, x0, 6
+	ldr	x6, [x24, x5, lsl 3]
+	lsl	x1, x1, x3
+	orr	x1, x1, x6
+	str	x1, [x24, x5, lsl 3]
+	cmp	x22, x4
+	bls	.L10
+	ldrb	w1, [x26, x4]
+	cmp	w1, 35
+	ccmp	w1, w2, 4, ne
+	bne	.L6
+	lsr	x3, x4, 6
+	cmp	w1, 35
+	cset	x1, eq
+	add	x0, x0, 7
+	ldr	x5, [x24, x3, lsl 3]
+	lsl	x1, x1, x4
+	orr	x1, x1, x5
+	str	x1, [x24, x3, lsl 3]
+	cmp	x22, x0
+	bls	.L10
+	ldrb	w1, [x26, x0]
+	cmp	w1, 35
+	ccmp	w1, w2, 4, ne
+	bne	.L6
+	lsr	x3, x0, 6
+	cmp	w1, 35
+	cset	x1, eq
+	ldr	x4, [x24, x3, lsl 3]
+	lsl	x0, x1, x0
+	orr	x0, x0, x4
+	str	x0, [x24, x3, lsl 3]
+.L10:
+	sbfiz	x0, x20, 1, 32
+	mov	w28, w22
+	add	x0, x0, w20, sxtw
+	add	w20, w20, 1
+	ldr	x3, [sp]
+	lsl	x0, x0, 3
+	ldr	q0, [sp, 16]
+	add	x1, x0, x3
+	ldr	x2, [sp, 32]
+	str	q0, [x3, x0]
+	str	x2, [x1, 16]
+	b	.L4
+	.p2align 2,,3
+.L30:
+	subs	x22, x22, #1
+	beq	.L4
+	b	.L5
+.L16:
+	mov	x0, 0
+	b	.L8
+.L14:
+	.cfi_restore 21
+	.cfi_restore 22
+	.cfi_restore 25
+	.cfi_restore 26
+	mov	w28, 0
+	mov	w20, 0
+	b	.L2
+.L33:
+	stp	x21, x22, [sp, 80]
+	.cfi_offset 22, -56
+	.cfi_offset 21, -64
+	stp	x25, x26, [sp, 112]
+	.cfi_offset 26, -24
+	.cfi_offset 25, -32
+	bl	__stack_chk_fail
+	.cfi_endproc
+.LFE4401:
+	.size	load_masks, .-load_masks
+	.align	2
+	.p2align 4,,11
 	.type	put_line, %function
 put_line:
 .LFB4408:
 	.cfi_startproc
-	mov	w3, 40
-	mov	x4, 31360
+	mov	w3, 48
+	mov	x4, 37632
 	ldr	q0, [x2, 8]
 	smull	x1, w1, w3
-	mov	x3, 15680
+	mov	x3, 18816
 	add	x11, x1, x4
 	add	x10, x1, x3
 	ldp	x4, x3, [x2, 8]
@@ -59,16 +388,16 @@ put_line:
 	ins	v1.d[1], x7
 	ins	v0.d[1], x8
 	str	x9, [x13, 16]
-	mov	x9, 62720
+	add	x9, x1, 73728
 	extr	x2, x16, x4, 1
 	orr	v5.16b, v2.16b, v5.16b
-	add	x9, x1, x9
+	add	x9, x9, 1536
 	ins	v1.d[1], x15
 	fmov	d2, x4
 	shl	v0.2d, v0.2d, 63
 	extr	x6, x17, x2, 1
 	ins	v2.d[1], x5
-	mov	x5, 47040
+	mov	x5, 56448
 	ushr	v7.2d, v5.2d, 1
 	add	x10, x1, x5
 	shl	v3.2d, v1.2d, 63
@@ -81,23 +410,23 @@ put_line:
 	ins	v1.d[1], x3
 	fmov	d5, x6
 	add	x13, x0, x9
-	add	x8, x1, 77824
+	add	x8, x1, 90112
 	shl	v2.2d, v2.2d, 63
-	add	x8, x8, 576
+	add	x8, x8, 3968
 	ushr	v7.2d, v0.2d, 1
 	str	q0, [x0, x10]
 	ins	v1.d[1], x17
 	str	x15, [x14, 16]
 	ins	v5.d[1], x7
 	add	x12, x0, x8
-	add	x4, x1, 90112
+	add	x4, x1, 110592
 	orr	v0.16b, v3.16b, v7.16b
-	add	x4, x4, 3968
+	add	x4, x4, 2304
 	shl	v1.2d, v1.2d, 63
 	add	x11, x0, x4
 	ins	v5.d[1], v6.d[0]
-	add	x1, x1, 106496
-	add	x1, x1, 3264
+	add	x1, x1, 131072
+	add	x1, x1, 640
 	fmov	x2, d4
 	ushr	v3.2d, v0.2d, 1
 	str	q0, [x0, x9]
@@ -122,465 +451,962 @@ put_line:
 	.size	put_line, .-put_line
 	.align	2
 	.p2align 4,,11
-	.type	solve_sweep4_neon, %function
-solve_sweep4_neon:
-.LFB4415:
+	.type	load_masks7, %function
+load_masks7:
+.LFB4419:
 	.cfi_startproc
-	sub	sp, sp, #336
-	.cfi_def_cfa_offset 336
-	adrp	x4, :got:__stack_chk_guard
-	stp	x29, x30, [sp, 240]
+	stp	x29, x30, [sp, -48]!
+	.cfi_def_cfa_offset 48
+	.cfi_offset 29, -48
+	.cfi_offset 30, -40
+	cmp	x1, 193
+	mov	x29, sp
+	stp	x19, x20, [sp, 16]
+	.cfi_offset 19, -32
+	.cfi_offset 20, -24
+	mov	x19, x1
+	mov	x20, x0
+	str	x21, [sp, 32]
+	.cfi_offset 21, -16
+	mov	x21, x2
+	mov	x2, 193
+	csel	x2, x1, x2, ls
+	mov	w1, 10
+	bl	memchr
+	cbz	x0, .L105
+	sub	x15, x0, x20
+	sub	x0, x15, #1
+	cmp	x0, 191
+	bhi	.L105
+	ldrb	w0, [x20, x0]
+	cmp	w0, 13
+	beq	.L105
+	add	x16, x15, 1
+	udiv	x0, x19, x16
+	msub	x1, x0, x16, x19
+	cmp	x1, x15
+	beq	.L106
+	cbnz	x1, .L105
+	cmp	x0, 192
+	bhi	.L105
+	mov	w11, w15
+	cmp	x19, x16
+	bcc	.L51
+.L50:
+	cmp	x1, 0
+	adrp	x5, RW
+	movi	v7.4s, 0
+	cset	w17, eq
+	movi	v6.16b, 0x23
+	add	x5, x5, :lo12:RW
+	movi	v5.16b, 0x2e
+	mov	x12, x20
+	sub	w14, w11, #16
+	mov	x1, 0
+	mov	w2, 1
+	adrp	x18, .LANCHOR0
+	mov	w13, 64
+	.p2align 3,,7
+.L49:
+	add	x1, x1, 1
+	cmp	w17, 0
+	ccmp	x1, x0, 0, eq
+	bcs	.L41
+	ldrb	w3, [x12, x15]
+	cmp	w3, 10
+	cset	w3, eq
+	and	w2, w2, w3
+.L41:
+	cmp	x15, 15
+	ble	.L107
+	ldr	q4, [x18, #:lo12:.LANCHOR0]
+	mov	w6, 0
+	movi	v3.4s, 0
+	str	q7, [x5]
+	str	xzr, [x5, 16]
+	b	.L48
+	.p2align 2,,3
+.L109:
+	mov	w4, w6
+	add	w6, w6, 16
+.L46:
+	ldr	q0, [x12, w4, sxtw]
+	asr	w3, w4, 6
+	and	w7, w4, 63
+	sxtw	x10, w3
+	sub	w9, w13, w7
+	cmeq	v2.16b, v0.16b, v6.16b
+	sbfiz	x3, x3, 3, 32
+	cmeq	v1.16b, v0.16b, v5.16b
+	add	x3, x3, 8
+	ldr	x8, [x5, x10, lsl 3]
+	and	v0.16b, v4.16b, v2.16b
+	orr	v1.16b, v1.16b, v2.16b
+	dup	d2, v0.d[1]
+	orn	v3.16b, v3.16b, v1.16b
+	addv	b0, v0.8b
+	addv	b1, v2.8b
+	umov	w30, v0.b[0]
+	umov	w4, v1.b[0]
+	orr	x4, x30, x4, lsl 8
+	lsr	x9, x4, x9
+	lsl	x4, x4, x7
+	orr	x4, x8, x4
+	str	x4, [x5, x10, lsl 3]
+	cmp	w7, 48
+	ble	.L47
+	ldr	x4, [x5, x3]
+	orr	x4, x4, x9
+	str	x4, [x5, x3]
+.L47:
+	cmp	w6, w11
+	bge	.L108
+.L48:
+	add	w3, w6, 15
+	mov	w4, w14
+	cmp	w3, w11
+	blt	.L109
+	mov	w6, w11
+	b	.L46
+.L106:
+	add	x0, x0, 1
+	mov	w11, w1
+	cmp	x0, 192
+	bls	.L50
+.L105:
+	mov	x2, x21
+	mov	x1, x19
+	mov	x0, x20
+	ldp	x19, x20, [sp, 16]
+	ldr	x21, [sp, 32]
+	ldp	x29, x30, [sp], 48
+	.cfi_remember_state
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_restore 21
+	.cfi_restore 19
+	.cfi_restore 20
+	.cfi_def_cfa_offset 0
+	b	load_masks
+	.p2align 2,,3
+.L107:
+	.cfi_restore_state
+	str	xzr, [x5, 16]
+	str	q7, [x5]
+	ldrb	w4, [x12]
+	cmp	w4, 35
+	cset	w3, eq
+	cmp	w4, 46
+	cset	w6, eq
+	and	x4, x3, 255
+	str	x4, [x5]
+	orr	w3, w3, w6
+	cmp	w11, 1
+	bne	.L110
+.L44:
+	and	w2, w2, w3
+	add	x12, x12, x16
+	add	x5, x5, 24
+	cmp	x1, x0
+	bne	.L49
+	cbz	w2, .L105
+.L40:
+	ldp	x19, x20, [sp, 16]
+	str	w11, [x21]
+	ldr	x21, [sp, 32]
+	ldp	x29, x30, [sp], 48
+	.cfi_remember_state
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_restore 21
+	.cfi_restore 19
+	.cfi_restore 20
+	.cfi_def_cfa_offset 0
+	ret
+	.p2align 2,,3
+.L108:
+	.cfi_restore_state
+	umaxv	b3, v3.16b
+	umov	w3, v3.b[0]
+	cmp	w3, 0
+	cset	w3, eq
+	b	.L44
+.L51:
+	mov	x0, 0
+	b	.L40
+.L110:
+	ldrb	w7, [x12, 1]
+	cmp	w7, 35
+	cset	w6, eq
+	cmp	w7, 46
+	ccmp	w6, 0, 0, ne
+	ubfiz	x6, x6, 1, 1
+	cset	w7, ne
+	orr	x6, x6, x4
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 2
+	beq	.L44
+	ldrb	w7, [x12, 2]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 2, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 3
+	beq	.L44
+	ldrb	w7, [x12, 3]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 3, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 4
+	beq	.L44
+	ldrb	w7, [x12, 4]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 4, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 5
+	beq	.L44
+	ldrb	w7, [x12, 5]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 5, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 6
+	beq	.L44
+	ldrb	w7, [x12, 6]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 6, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 7
+	beq	.L44
+	ldrb	w7, [x12, 7]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 7, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 8
+	beq	.L44
+	ldrb	w7, [x12, 8]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 8, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 9
+	beq	.L44
+	ldrb	w7, [x12, 9]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 9, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 10
+	beq	.L44
+	ldrb	w7, [x12, 10]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 10, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 11
+	beq	.L44
+	ldrb	w7, [x12, 11]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 11, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 12
+	beq	.L44
+	ldrb	w7, [x12, 12]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 12, 1
+	cset	w7, ne
+	orr	x6, x4, x6
+	str	x6, [x5]
+	and	w3, w3, w7
+	cmp	w11, 13
+	beq	.L44
+	ldrb	w7, [x12, 13]
+	cmp	w7, 35
+	cset	w4, eq
+	cmp	w7, 46
+	ccmp	w4, 0, 0, ne
+	ubfiz	x4, x4, 13, 1
+	cset	w7, ne
+	orr	x4, x4, x6
+	str	x4, [x5]
+	and	w3, w3, w7
+	cmp	w11, 14
+	beq	.L44
+	ldrb	w7, [x12, 14]
+	cmp	w7, 35
+	cset	w6, eq
+	cmp	w7, 46
+	ccmp	w6, 0, 0, ne
+	ccmp	w3, 0, 4, ne
+	ubfiz	x6, x6, 14, 1
+	orr	x4, x6, x4
+	cset	w3, ne
+	str	x4, [x5]
+	b	.L44
+	.cfi_endproc
+.LFE4419:
+	.size	load_masks7, .-load_masks7
+	.align	2
+	.p2align 4,,11
+	.type	solve_ref, %function
+solve_ref:
+.LFB4400:
+	.cfi_startproc
+	stp	x29, x30, [sp, -64]!
+	.cfi_def_cfa_offset 64
+	.cfi_offset 29, -64
+	.cfi_offset 30, -56
+	mov	x13, x2
+	mov	x14, x3
+	mov	x29, sp
+	stp	x19, x20, [sp, 16]
+	mov	x15, 0
+	.cfi_offset 19, -48
+	.cfi_offset 20, -40
+	mov	x20, x1
+	cbz	x1, .L113
+	adrp	x8, row.1
+	mov	x4, x0
+	add	x8, x8, :lo12:row.1
+	mov	w12, -1
+	mov	w7, 0
+	mov	x5, 0
+	mov	w6, 46
+.L112:
+	mov	x0, x5
+	.p2align 3,,7
+.L123:
+	ldrb	w1, [x4, x0]
+	cmp	w1, 10
+	beq	.L114
+	add	x0, x0, 1
+	cmp	x20, x0
+	bhi	.L123
+.L114:
+	cmp	x0, x5
+	bls	.L116
+	sub	x3, x0, #1
+	ldrb	w1, [x4, x3]
+	cmp	w1, 13
+	beq	.L169
+	mov	x3, x0
+.L117:
+	cmp	w7, 4095
+	bgt	.L118
+	tbnz	w12, #31, .L170
+	sub	w1, w3, w5
+	cmp	w1, w12
+	bne	.L118
+.L120:
+	mov	x1, x5
+	b	.L121
+	.p2align 2,,3
+.L172:
+	cmp	x3, x1
+	bls	.L171
+.L121:
+	ldrb	w2, [x4, x1]
+	add	x1, x1, 1
+	cmp	w2, 35
+	ccmp	w2, w6, 4, ne
+	beq	.L172
+.L118:
+	mov	x0, -1
+	str	x0, [x14]
+	str	x0, [x13]
+	ldp	x19, x20, [sp, 16]
+	ldp	x29, x30, [sp], 64
+	.cfi_remember_state
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_restore 19
+	.cfi_restore 20
+	.cfi_def_cfa_offset 0
+	ret
+.L171:
+	.cfi_restore_state
+	add	x5, x4, x5
+	str	x5, [x8, w7, sxtw 3]
+	add	w7, w7, 1
+.L116:
+	add	x5, x0, 1
+	cmp	x20, x5
+	bhi	.L112
+	cmp	w12, 0
+	stp	x21, x22, [sp, 32]
+	.cfi_offset 22, -24
+	.cfi_offset 21, -32
+	csel	w2, w12, wzr, ge
+	stp	x23, x24, [sp, 48]
+	.cfi_offset 24, -8
+	.cfi_offset 23, -16
+	cmp	w12, 1
+	ble	.L153
+	cmp	w7, 1
+	ble	.L153
+	cmp	w7, w2
+	adrp	x30, row.1
+	csel	w21, w7, w2, le
+	add	x18, x30, :lo12:row.1
+	sub	w19, w2, #2
+	mov	x11, 1
+	mov	x15, 0
+.L132:
+	mov	w16, w11
+	mov	w17, w11
+	add	x20, x18, x11, lsl 3
+	uxtw	x5, w19
+	mov	x6, 0
+	.p2align 3,,7
+.L134:
+	cmp	w2, w17
+	ble	.L131
+	cmp	w7, w6
+	mov	x1, x11
+	cset	w4, gt
+	add	x10, x18, x6, lsl 3
+	mov	x0, 0
+	b	.L128
+	.p2align 2,,3
+.L127:
+	add	x1, x1, 1
+	cmp	x0, x5
+	beq	.L131
+.L154:
+	mov	x0, x3
+.L128:
+	cmp	w4, 0
+	add	x3, x0, 1
+	ccmp	w0, w2, 0, ne
+	bge	.L127
+	ldr	x8, [x10]
+	ldrb	w9, [x8, x0]
+	cmp	w9, 35
+	bne	.L127
+	ldrb	w8, [x8, x1]
+	cmp	w8, 35
+	bne	.L127
+	ldr	x8, [x20, x6, lsl 3]
+	ldrb	w9, [x8, x0]
+	cmp	w9, 35
+	bne	.L127
+	ldrb	w8, [x8, x1]
+	add	x1, x1, 1
+	cmp	w8, 35
+	cinc	x15, x15, eq
+	cmp	x0, x5
+	bne	.L154
+	.p2align 3,,7
+.L131:
+	add	x6, x6, 1
+	add	w0, w16, w6
+	cmp	w7, w0
+	bgt	.L134
+	add	x11, x11, 1
+	add	w16, w16, 1
+	sub	w19, w19, #1
+	cmp	w21, w11
+	bgt	.L132
+	cmp	w2, w16
+	ble	.L135
+.L124:
+	cbz	w7, .L155
+	adrp	x30, row.1
+.L135:
+	cmp	w7, w2
+	add	x30, x30, :lo12:row.1
+	csel	w17, w7, w2, le
+	mov	w21, 0
+	mov	x20, 0
+	mov	w22, 1
+.L136:
+	cmp	w12, 0
+	ble	.L173
+	mov	w18, w21
+	mov	x16, 0
+	add	w21, w21, 1
+	ldr	x19, [x30]
+	b	.L147
+	.p2align 2,,3
+.L137:
+	add	x16, x16, 1
+	add	w18, w18, 1
+	cmp	w2, w16
+	ble	.L149
+.L147:
+	ldrb	w0, [x19, x16]
+	cmp	w0, 35
+	bne	.L137
+	cmp	w7, 1
+	ble	.L137
+	cmp	w17, 1
+	ble	.L137
+	cmp	w7, w17
+	mov	w10, w21
+	csel	w23, w7, w17, le
+	add	w11, w16, 1
+	sub	w1, w22, w16
+	mov	x3, 1
+	.p2align 3,,7
+.L143:
+	mov	w0, w3
+	cmp	w10, w7
+	bge	.L140
+	cmp	w11, w2
+	bge	.L140
+	add	w8, w18, w0
+	mov	w4, w11
+	mov	x0, x16
+	mov	x5, x30
+	sxtw	x24, w11
+	.p2align 3,,7
+.L142:
+	cmp	w2, w0
+	ble	.L141
+	ldr	x9, [x30, x3, lsl 3]
+	ldrb	w9, [x9, x0]
+	cmp	w9, 35
+	beq	.L174
+.L141:
+	add	x0, x0, 1
+	sub	x5, x5, #8
+	add	w6, w1, w0
+	add	w4, w4, 1
+	cmp	w6, w17
+	blt	.L142
+.L140:
+	add	x3, x3, 1
+	add	w10, w10, 1
+	add	w11, w11, 1
+	add	w1, w1, 1
+	cmp	w23, w3
+	bgt	.L143
+	add	x16, x16, 1
+	add	w18, w18, 1
+	cmp	w2, w16
+	bgt	.L147
+.L149:
+	add	x30, x30, 8
+	cmp	w21, w7
+	bne	.L136
+	ldp	x21, x22, [sp, 32]
+	.cfi_restore 22
+	.cfi_restore 21
+	ldp	x23, x24, [sp, 48]
+	.cfi_restore 24
+	.cfi_restore 23
+.L113:
+	str	x15, [x13]
+	str	x20, [x14]
+	ldp	x19, x20, [sp, 16]
+	ldp	x29, x30, [sp], 64
+	.cfi_remember_state
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_restore 19
+	.cfi_restore 20
+	.cfi_def_cfa_offset 0
+	ret
+.L170:
+	.cfi_restore_state
+	sub	w12, w3, w5
+	b	.L120
+.L169:
+	cmp	x3, x5
+	bhi	.L117
+	b	.L116
+	.p2align 2,,3
+.L174:
+	.cfi_offset 21, -32
+	.cfi_offset 22, -24
+	.cfi_offset 23, -16
+	.cfi_offset 24, -8
+	sub	w9, w8, w0
+	cmp	w7, w9
+	bls	.L141
+	cmp	w4, w2
+	bge	.L141
+	ldr	x9, [x5, x3, lsl 3]
+	ldrb	w9, [x9, w4, sxtw]
+	cmp	w9, 35
+	bne	.L141
+	sub	w6, w18, w0
+	cmp	w7, w6
+	bls	.L141
+	ldr	x6, [x5]
+	ldrb	w6, [x6, x24]
+	cmp	w6, 35
+	cinc	x20, x20, eq
+	b	.L141
+.L173:
+	add	w21, w21, 1
+	b	.L149
+.L153:
+	mov	x15, 0
+	b	.L124
+.L155:
+	mov	x20, 0
+	ldp	x21, x22, [sp, 32]
+	.cfi_restore 22
+	.cfi_restore 21
+	ldp	x23, x24, [sp, 48]
+	.cfi_restore 24
+	.cfi_restore 23
+	b	.L113
+	.cfi_endproc
+.LFE4400:
+	.size	solve_ref, .-solve_ref
+	.align	2
+	.p2align 4,,11
+	.type	bench_p2, %function
+bench_p2:
+.LFB4443:
+	.cfi_startproc
+	sub	sp, sp, #176
+	.cfi_def_cfa_offset 176
+	adrp	x2, :got:__stack_chk_guard
+	stp	x29, x30, [sp, 80]
 	.cfi_offset 29, -96
 	.cfi_offset 30, -88
-	add	x29, sp, 240
-	ldr	x4, [x4, #:got_lo12:__stack_chk_guard]
-	stp	x19, x20, [sp, 256]
-	stp	x21, x22, [sp, 272]
+	add	x29, sp, 80
+	ldr	x2, [x2, #:got_lo12:__stack_chk_guard]
+	str	x8, [sp, 40]
+	stp	x19, x20, [sp, 96]
 	.cfi_offset 19, -80
 	.cfi_offset 20, -72
+	mov	x20, x0
+	stp	x21, x22, [sp, 112]
 	.cfi_offset 21, -64
 	.cfi_offset 22, -56
-	mov	x21, x0
-	stp	x23, x24, [sp, 288]
-	stp	x25, x26, [sp, 304]
-	stp	x27, x28, [sp, 320]
-	.cfi_offset 23, -48
-	.cfi_offset 24, -40
-	.cfi_offset 25, -32
-	.cfi_offset 26, -24
-	.cfi_offset 27, -16
+	mov	x21, x1
+	ldr	x3, [x2]
+	str	x3, [sp, 72]
+	mov	x3, 0
+	add	x2, sp, 52
+	bl	load_masks7
+	tbnz	w0, #31, .L239
+	ldr	w21, [sp, 52]
+	mov	w4, 24
+	stp	x27, x28, [sp, 160]
 	.cfi_offset 28, -8
-	ldr	x0, [x4]
-	str	x0, [sp, 232]
-	mov	x0, 0
-	stp	x2, x3, [sp, 184]
-	cbz	x1, .L4
-	mov	x26, 11822
-	adrp	x25, RW
-	movk	x26, 0x2e2e, lsl 16
-	mov	x22, x1
-	movk	x26, 0x2e2e, lsl 32
-	add	x19, sp, 208
-	add	x25, x25, :lo12:RW
-	mov	w3, -1
-	mov	w27, 0
-	mov	x5, 0
-	mov	w24, 35
-	mov	w28, 46
-	movk	x26, 0x2e2e, lsl 48
-.L14:
-	add	x23, x21, x5
-	sub	x20, x22, x5
-	mov	x0, x23
-	mov	x2, x20
-	mov	w1, 10
-	str	x5, [sp, 8]
-	str	w3, [sp, 16]
-	bl	memchr
-	movi	v0.4s, 0
-	ldr	w3, [sp, 16]
-	mov	x4, 192
-	ldr	x5, [sp, 8]
-	cbz	x0, .L90
-	sub	x2, x0, x21
-	subs	x20, x2, x5
-	bne	.L5
-.L6:
-	add	x5, x2, 1
-	cmp	x22, x5
-	bhi	.L14
-	cmp	w3, 0
-	mov	w26, 24
-	csel	w21, w3, wzr, ge
-	adrp	x0, CR
-	add	w19, w21, 4
-	add	w4, w21, w27
-	add	x23, x0, :lo12:CR
+	.cfi_offset 27, -16
+	adrp	x22, CR
+	add	w28, w21, 4
+	stp	x25, x26, [sp, 144]
+	.cfi_offset 26, -24
+	.cfi_offset 25, -32
+	add	x25, x22, :lo12:CR
+	mov	w19, w0
+	smull	x28, w28, w4
 	mov	x3, 4800
 	mov	w1, 0
-	adrp	x22, CK
-	smull	x19, w19, w26
-	add	x24, x22, :lo12:CK
-	str	w4, [sp, 8]
-	adrp	x20, AJ
-	mov	x2, x19
-	str	x0, [sp, 32]
-	mov	x0, x23
-	bl	__memset_chk
-	mov	x2, x19
-	mov	x3, 9408
-	mov	w1, 0
-	mov	x0, x24
-	bl	__memset_chk
-	add	x25, x20, :lo12:AJ
-	ldr	w4, [sp, 8]
-	mov	x3, 9408
-	mov	w1, 0
 	mov	x0, x25
-	add	w28, w4, 7
-	add	w2, w4, 6
-	str	w2, [sp, 8]
-	adrp	x19, MD
-	str	w4, [sp, 16]
-	smull	x28, w28, w26
-	add	x26, x19, :lo12:MD
 	mov	x2, x28
+	stp	x23, x24, [sp, 128]
+	.cfi_offset 24, -40
+	.cfi_offset 23, -48
 	bl	__memset_chk
-	ldr	w4, [sp, 16]
-	sub	x2, x28, #96
-	mov	x0, x26
+	adrp	x23, CK
+	add	x26, x23, :lo12:CK
+	mov	x2, x28
 	mov	x3, 9408
-	add	w4, w4, 2
 	mov	w1, 0
-	str	w4, [sp, 24]
+	add	w24, w19, w21
+	mov	x0, x26
 	bl	__memset_chk
-	add	w0, w21, 3
-	str	w0, [sp, 16]
-	add	w18, w27, 3
-	cbz	w27, .L16
-	adrp	x16, RW
-	sub	w17, w27, #1
-	add	x15, x16, :lo12:RW
-	mov	w28, 0
-	mov	x12, 1
-.L60:
-	sub	w6, w17, w28
-	asr	w4, w28, 6
-	lsl	x5, x12, x28
-	mov	x9, 0
-	asr	w8, w6, 6
-	sxtw	x4, w4
-	lsl	x6, x12, x6
+	add	w2, w24, 7
+	mov	w4, 24
+	adrp	x20, AJ
+	add	x27, x20, :lo12:AJ
+	mov	x0, x27
+	mov	x3, 9408
+	smull	x2, w2, w4
+	mov	w1, 0
+	bl	__memset_chk
+	adrp	x7, RW
+	cbz	w19, .L186
+	sub	w14, w19, #1
+	add	x11, x7, :lo12:RW
+	mov	w5, 0
+	mov	x10, 1
+.L185:
+	sub	w6, w14, w5
+	asr	w8, w5, 6
+	lsl	x13, x10, x5
+	mov	x3, 0
+	asr	w12, w6, 6
 	sxtw	x8, w8
-.L56:
-	ldr	x2, [x15, x9, lsl 3]
-	lsl	w7, w9, 6
-	cbz	x2, .L59
+	lsl	x6, x10, x6
+	sxtw	x12, w12
+.L181:
+	ldr	x2, [x11, x3, lsl 3]
+	lsl	w9, w3, 6
+	cbz	x2, .L184
 	.p2align 3,,7
-.L58:
+.L183:
 	rbit	x1, x2
-	sub	x30, x2, #1
+	sub	x18, x2, #1
 	clz	x1, x1
-	ands	x2, x2, x30
-	add	w1, w7, w1
-	sub	w0, w1, w28
-	add	w3, w28, w1
-	add	w0, w0, w27
-	sbfiz	x10, x1, 1, 32
+	ands	x2, x2, x18
+	add	w1, w9, w1
+	sub	w0, w1, w5
+	add	w4, w1, w5
+	add	w0, w0, w19
+	sbfiz	x15, x1, 1, 32
 	sub	w0, w0, #1
-	add	x1, x10, w1, sxtw
-	sbfiz	x11, x3, 1, 32
-	sbfiz	x10, x0, 1, 32
-	add	x3, x11, w3, sxtw
-	add	x10, x10, w0, sxtw
-	asr	w11, w0, 7
-	add	x10, x10, x4
+	add	x1, x15, w1, sxtw
+	sbfiz	x16, x4, 1, 32
+	asr	w15, w0, 7
+	add	x4, x16, w4, sxtw
+	add	x16, x1, x12
+	add	x1, x1, x8
+	add	x4, x4, w15, sxtw
 	ubfx	x0, x0, 1, 6
-	add	x3, x3, w11, sxtw
-	add	x11, x1, x8
-	add	x1, x1, x4
-	lsl	x0, x12, x0
-	ldr	x13, [x26, x10, lsl 3]
-	ldr	x14, [x25, x3, lsl 3]
-	orr	x13, x13, x5
-	str	x13, [x26, x10, lsl 3]
-	orr	x13, x0, x14
-	str	x13, [x25, x3, lsl 3]
-	ldr	x10, [x23, x11, lsl 3]
-	ldr	x0, [x24, x1, lsl 3]
-	orr	x10, x10, x6
-	str	x10, [x23, x11, lsl 3]
-	orr	x0, x0, x5
-	str	x0, [x24, x1, lsl 3]
-	bne	.L58
-.L59:
-	add	x9, x9, 1
-	cmp	x9, 3
-	bne	.L56
-	add	w28, w28, 1
-	add	x15, x15, 24
-	cmp	w27, w28
-	bne	.L60
-	add	w0, w28, 4
-	adrp	x1, LR
-	cmp	w0, w28
-	add	x24, x16, :lo12:RW
-	csel	w23, w0, w28, le
-	add	x0, x1, :lo12:LR
-	mov	w7, 0
-	str	x1, [sp, 144]
-.L62:
-	mov	x2, x24
-	mov	w1, w7
-	add	w7, w7, 1
+	ldr	x17, [x25, x16, lsl 3]
+	lsl	x0, x10, x0
+	ldr	x28, [x27, x4, lsl 3]
+	orr	x17, x17, x6
+	ldr	x15, [x26, x1, lsl 3]
+	orr	x0, x0, x28
+	str	x17, [x25, x16, lsl 3]
+	orr	x15, x15, x13
+	str	x0, [x27, x4, lsl 3]
+	str	x15, [x26, x1, lsl 3]
+	bne	.L183
+.L184:
+	add	x3, x3, 1
+	cmp	x3, 3
+	bne	.L181
+	add	w5, w5, 1
+	add	x11, x11, 24
+	cmp	w19, w5
+	bne	.L185
+.L186:
+	adrp	x26, .LANCHOR0
+	add	x26, x26, :lo12:.LANCHOR0
+	adrp	x25, LR
+	add	x26, x26, 16
+	add	w27, w19, 3
+	add	x0, x25, :lo12:LR
+	add	x28, x7, :lo12:RW
+	mov	w18, 0
+.L179:
+	mov	x2, x28
+	cmp	w19, w18
+	bgt	.L237
+	mov	x2, x26
+.L237:
+	mov	w1, w18
+	add	w18, w18, 1
 	bl	put_line
-	add	x24, x24, 24
-	cmp	w7, w23
-	blt	.L62
-	cmp	w7, w18
-	bgt	.L65
-.L66:
-	ldr	x0, [sp, 144]
-	adrp	x23, .LANCHOR0
-	add	x23, x23, :lo12:.LANCHOR0
-	add	x0, x0, :lo12:LR
-.L64:
-	mov	w1, w7
-	mov	x2, x23
-	add	w7, w7, 1
-	bl	put_line
-	cmp	w18, w7
-	bge	.L64
-.L65:
-	ldr	x0, [sp, 32]
-	adrp	x7, LK
-	add	x18, x7, :lo12:LK
-	add	x23, x22, :lo12:CK
-	add	x25, x0, :lo12:CR
+	add	x28, x28, 24
+	cmp	w27, w18
+	bge	.L179
 	adrp	x0, LC
-	add	x24, x0, :lo12:LC
-	mov	w22, 0
-	str	x23, [sp, 200]
-.L67:
-	mov	x0, x24
-	mov	x2, x25
-	mov	w1, w22
+	add	x22, x22, :lo12:CR
+	adds	w21, w21, 3
+	add	x0, x0, :lo12:LC
+	mov	w18, 0
+	bmi	.L194
+.L193:
+	mov	x2, x22
+	mov	w1, w18
+	add	w18, w18, 1
 	bl	put_line
-	mov	x0, x18
-	mov	x2, x23
-	mov	w1, w22
-	bl	put_line
-	ldr	w0, [sp, 16]
-	add	w22, w22, 1
-	add	x25, x25, 24
-	add	x23, x23, 24
-	cmp	w0, w22
-	bge	.L67
+	add	x22, x22, 24
+	cmp	w18, w21
+	ble	.L193
+.L194:
 	adrp	x0, LA
 	add	x20, x20, :lo12:AJ
+	adds	w24, w24, 6
 	add	x0, x0, :lo12:LA
 	mov	w18, 0
-.L68:
-	mov	w1, w18
+	bmi	.L192
+.L197:
 	mov	x2, x20
-	bl	put_line
-	add	w18, w18, 1
-	ldr	w1, [sp, 8]
-	add	x20, x20, 24
-	cmp	w1, w18
-	bge	.L68
-	add	x19, x19, :lo12:MD
-	adrp	x0, LM
-	mov	w18, 0
-	add	x0, x0, :lo12:LM
-	str	x0, [sp, 88]
-.L69:
 	mov	w1, w18
-	mov	x2, x19
-	bl	put_line
 	add	w18, w18, 1
-	ldr	w1, [sp, 24]
-	add	x19, x19, 24
-	cmp	w18, w1
-	ble	.L69
-	movi	v18.4s, 0
-	cbz	w21, .L97
-	add	x0, x7, :lo12:LK
-	str	x0, [sp, 120]
-	mov	x0, 1
-	mov	x1, x0
-	adrp	x0, LK+8
-	add	x0, x0, :lo12:LK+8
-	sub	w23, w21, #1
-	str	x0, [sp, 96]
-	adrp	x0, LR+8
-	add	x0, x0, :lo12:LR+8
-	mov	w24, w1
-	mov	w30, w23
-	str	x1, [sp, 176]
-	adrp	x1, LM+8
-	add	x1, x1, :lo12:LM+8
-	stp	x1, x0, [sp, 104]
-	adrp	x0, RW
-	mov	x25, 0
-	add	x27, x0, :lo12:RW
-	mov	w26, 392
-	sub	w0, w28, #1
-	str	w0, [sp, 8]
-	str	xzr, [sp, 16]
-	str	xzr, [sp, 40]
-	str	w28, [sp, 132]
-.L88:
-	ldr	x6, [sp, 40]
-	str	xzr, [sp, 136]
-	ldr	x7, [sp, 176]
-	and	w4, w6, 7
-	asr	w0, w6, 6
-	asr	w2, w6, 3
-	add	w0, w0, 387
-	add	x1, x6, x6, lsl 1
-	asr	w3, w7, 3
-	and	w5, w7, 7
-	sxtw	x0, w0
-	str	x0, [sp, 152]
-	sxtw	x0, w3
-	str	x0, [sp, 80]
-	sxtw	x0, w2
-	str	x0, [sp, 64]
-	mov	x0, x1
-	umull	x5, w5, w26
-	ldr	x1, [sp, 200]
-	umull	x4, w4, w26
-	mov	w12, w6
-	add	w28, w6, 128
-	mov	w23, w6
-	str	x4, [sp, 56]
-	add	x0, x1, x0, lsl 3
-	str	x5, [sp, 72]
-	str	x0, [sp, 160]
-	add	x0, x6, 1
-	str	x0, [sp, 48]
-	str	w7, [sp, 172]
-.L87:
-	ldr	x0, [sp, 136]
-	ldr	x1, [sp, 160]
-	ldr	x9, [x1, x0, lsl 3]
-	cbz	x9, .L71
-	lsl	w22, w0, 6
-	ldr	w0, [sp, 172]
-	sub	w15, w21, w0
-	ldr	x0, [sp, 144]
-	add	x20, x0, :lo12:LR
-	adrp	x0, LC
-	add	x0, x0, :lo12:LC
-	str	x0, [sp, 24]
-	adrp	x0, LA
-	add	x0, x0, :lo12:LA
+	bl	put_line
+	add	x20, x20, 24
+	cmp	w18, w24
+	ble	.L197
+.L192:
+	ldr	w26, [sp, 52]
+	mov	x20, 0
+	movi	v6.4s, 0
+	cmp	w26, 0
+	ble	.L196
+	add	x0, x23, :lo12:CK
+	str	x0, [sp, 16]
+	add	x0, x25, :lo12:LR
 	str	x0, [sp, 32]
-	add	w0, w12, 2
-	str	w0, [sp, 168]
+	movi	v6.4s, 0
+	adrp	x0, LC
+	add	x10, x7, :lo12:RW
+	add	x27, x0, :lo12:LC
+	sub	w21, w26, #1
+	adrp	x0, LA
+	mov	x23, 1
+	add	x28, x0, :lo12:LA
+	mov	w16, 0
+	sub	w0, w19, #1
+	mov	x20, 0
+	mov	w17, 392
+	str	w0, [sp, 28]
+.L213:
+	and	w0, w16, 7
+	asr	w24, w16, 3
+	add	w1, w16, 2
+	mov	x25, 0
+	sxtw	x24, w24
+	str	w1, [sp]
+	umull	x30, w0, w17
+	add	w1, w16, 128
+	str	w1, [sp, 24]
+.L212:
+	ldr	x0, [sp, 16]
+	ldr	x22, [x0, x25, lsl 3]
+	cbz	x22, .L198
+	lsl	w0, w25, 6
+	str	x25, [sp, 8]
+	ldr	x25, [sp, 32]
+	str	w0, [sp, 4]
 	.p2align 3,,7
-.L86:
-	rbit	x0, x9
-	ldr	w1, [sp, 8]
-	clz	x0, x0
-	add	w0, w22, w0
-	sub	w8, w1, w0
-	cmp	w8, w15
-	csel	w4, w8, w15, le
-	cmp	w4, 0
-	ble	.L72
-	add	w3, w0, 1
-	sxtw	x10, w0
-	ldr	x6, [sp, 72]
-	and	w2, w3, 7
-	ldr	w1, [sp, 132]
-	sub	w5, w23, w0
-	add	x7, x10, x6
-	ldr	x6, [sp, 40]
-	umull	x2, w2, w26
-	add	w5, w5, w1
-	add	x7, x7, x7, lsl 2
-	add	x11, x2, x6
-	asr	w1, w3, 3
-	ldr	x6, [sp, 80]
-	sub	w5, w5, #1
-	ldp	x13, x14, [sp, 96]
-	add	x11, x11, x11, lsl 2
-	sxtw	x1, w1
-	add	x7, x6, x7, lsl 3
-	ldr	x6, [sp, 120]
-	add	x11, x1, x11, lsl 3
-	add	x2, x2, w5, sxtw
-	add	x2, x2, x2, lsl 2
-	ldr	x6, [x6, x11]
-	add	x2, x1, x2, lsl 3
-	ldr	x11, [x13, x11]
-	mov	w1, w3
-	ldr	x13, [sp, 88]
-	ldr	x13, [x13, x2]
-	ldr	x2, [x14, x2]
-	and	x6, x6, x13
-	ldr	x13, [x20, x7]
-	and	x2, x11, x2
-	ldr	x11, [sp, 112]
-	and	x6, x6, x13
-	fmov	d0, x6
-	ldr	x7, [x11, x7]
-	cnt	v1.8b, v0.8b
-	and	x2, x2, x7
-	fmov	d0, x2
-	cnt	v0.8b, v0.8b
-	addv	b1, v1.8b
-	addv	b0, v0.8b
-	add	d0, d1, d0
-	fmov	x2, d0
-	add	x25, x25, x2
-	cmp	w4, 128
-	bgt	.L144
-.L73:
-	add	w2, w0, w23
-	ubfx	x7, x5, 1, 3
-	add	w2, w2, 2
-	and	w6, w8, 7
-	asr	w8, w8, 3
-	asr	w5, w5, 4
-	sxtw	x2, w2
-	sxtw	x8, w8
+.L211:
+	ldr	w0, [sp, 4]
+	rbit	x3, x22
+	clz	x3, x3
+	add	w3, w0, w3
+	ldr	w0, [sp, 28]
+	sub	w1, w0, w3
+	cmp	w1, w21
+	csel	w8, w1, w21, le
+	cmp	w8, 0
+	ble	.L199
+	sub	w0, w16, w3
+	add	w4, w3, w16
+	add	w0, w0, w19
+	add	w4, w4, 2
+	sub	w0, w0, #1
+	and	w2, w1, 7
+	sxtw	x4, w4
+	asr	w5, w1, 3
+	ubfx	x1, x0, 1, 3
+	add	w7, w3, 1
+	umaddl	x2, w2, w17, x23
+	asr	w0, w0, 4
 	sxtw	x5, w5
-	umaddl	x2, w7, w26, x2
-	ldp	x11, x7, [sp, 56]
-	add	x2, x2, x2, lsl 2
-	add	x2, x5, x2, lsl 3
-	add	x3, x11, w3, sxtw
-	ldr	x11, [sp, 48]
-	add	x3, x3, x3, lsl 2
-	add	x3, x7, x3, lsl 3
-	umaddl	x6, w6, w26, x11
-	add	x13, x3, x20
-	ldr	x3, [sp, 24]
-	add	x6, x6, x6, lsl 2
-	add	x6, x8, x6, lsl 3
-	add	x11, x6, x3
-	ldr	x3, [sp, 32]
-	add	x7, x2, x3
-	cmp	w4, 3
-	ble	.L98
-	sub	w8, w4, #4
-	mov	w14, 160
+	umaddl	x1, w1, w17, x4
+	add	x4, x30, w7, sxtw
+	add	x2, x2, x2, lsl 1
+	sxtw	x0, w0
+	add	x4, x4, x4, lsl 1
+	add	x1, x1, x1, lsl 1
+	add	x2, x5, x2, lsl 4
+	add	x4, x24, x4, lsl 4
+	add	x2, x2, x27
+	add	x1, x0, x1, lsl 4
+	add	x4, x4, x25
+	add	x1, x1, x28
+	cmp	w8, 3
+	ble	.L215
+	sub	w0, w8, #4
+	mov	w11, 192
 	movi	v5.4s, 0
-	mov	x2, x13
-	lsr	w8, w8, 2
-	mov	x5, x11
-	mov	x3, x7
+	mov	x5, x4
+	lsr	w0, w0, 2
+	mov	x9, x2
+	mov	x6, x1
 	mov	v4.16b, v5.16b
-	umaddl	x14, w8, w14, x13
-	.p2align 3,,7
-.L76:
-	ldr	q17, [x5]
-	cmp	x14, x2
-	ldr	q1, [x2]
-	add	x5, x5, 160
-	ldr	q16, [x5, -120]
-	add	x2, x2, 160
-	ldr	q3, [x2, -120]
-	ldr	q7, [x2, -80]
-	ldr	q0, [x5, -80]
-	ldr	q6, [x5, -40]
-	ldr	q2, [x2, -40]
-	and	v1.16b, v1.16b, v17.16b
-	and	v3.16b, v3.16b, v16.16b
-	and	v0.16b, v0.16b, v7.16b
-	and	v2.16b, v2.16b, v6.16b
-	ldr	q17, [x3]
-	add	x3, x3, 320
-	ldr	q16, [x3, -240]
-	ldr	q7, [x3, -160]
-	ldr	q6, [x3, -80]
-	and	v1.16b, v1.16b, v17.16b
-	and	v3.16b, v3.16b, v16.16b
-	and	v0.16b, v0.16b, v7.16b
-	and	v2.16b, v2.16b, v6.16b
+	umaddl	x11, w0, w11, x4
+	b	.L201
+	.p2align 2,,3
+.L216:
+	mov	x5, x12
+.L201:
+	ldr	q18, [x9]
+	add	x12, x5, 192
+	ldr	q1, [x5]
+	add	x9, x9, 192
+	ldr	q17, [x9, -144]
+	ldr	q16, [x9, -96]
+	ldr	q7, [x9, -48]
+	ldr	q3, [x5, 48]
+	ldr	q0, [x5, 96]
+	ldr	q2, [x5, 144]
+	and	v1.16b, v1.16b, v18.16b
+	and	v3.16b, v3.16b, v17.16b
+	and	v0.16b, v0.16b, v16.16b
+	and	v2.16b, v2.16b, v7.16b
+	ldr	q18, [x6]
+	ldr	q17, [x6, 96]
+	add	x6, x6, 384
+	ldr	q16, [x6, -192]
+	ldr	q7, [x6, -96]
+	and	v1.16b, v1.16b, v18.16b
+	and	v3.16b, v3.16b, v17.16b
+	and	v0.16b, v0.16b, v16.16b
+	and	v2.16b, v2.16b, v7.16b
 	cnt	v1.16b, v1.16b
 	cnt	v3.16b, v3.16b
 	cnt	v0.16b, v0.16b
@@ -589,781 +1415,459 @@ solve_sweep4_neon:
 	add	v0.16b, v0.16b, v2.16b
 	uadalp	v4.8h, v1.16b
 	uadalp	v5.8h, v0.16b
-	bne	.L76
-	add	w2, w8, 1
-	lsl	w2, w2, 2
-	add	w3, w2, 1
-.L75:
-	cmp	w4, w3
-	ble	.L77
-	add	w5, w2, w2, lsl 2
-	add	w3, w3, w3, lsl 2
-	add	w2, w2, 2
-	lsl	w8, w3, 3
-	lsl	w6, w5, 3
-	lsl	w3, w3, 4
-	lsl	w5, w5, 4
-	ldr	q3, [x11, w8, sxtw]
-	ldr	q2, [x13, w6, sxtw]
-	ldr	q0, [x13, w8, sxtw]
-	ldr	q1, [x11, w6, sxtw]
-	and	v0.16b, v0.16b, v3.16b
-	ldr	q3, [x7, w3, sxtw]
-	and	v1.16b, v1.16b, v2.16b
-	ldr	q2, [x7, w5, sxtw]
-	and	v0.16b, v0.16b, v3.16b
-	and	v1.16b, v1.16b, v2.16b
-	cnt	v0.16b, v0.16b
+	cmp	x11, x5
+	bne	.L216
+	add	w0, w0, 1
+	lsl	w0, w0, 2
+	add	w5, w0, 1
+.L200:
+	cmp	w8, w5
+	ble	.L202
+	add	w6, w0, w0, lsl 1
+	add	w5, w5, w5, lsl 1
+	add	w0, w0, 2
+	lsl	w11, w5, 4
+	lsl	w9, w6, 4
+	lsl	w5, w5, 5
+	lsl	w6, w6, 5
+	ldr	q3, [x2, w11, sxtw]
+	ldr	q2, [x2, w9, sxtw]
+	ldr	q1, [x4, w11, sxtw]
+	ldr	q0, [x4, w9, sxtw]
+	and	v1.16b, v1.16b, v3.16b
+	ldr	q3, [x1, w5, sxtw]
+	and	v0.16b, v0.16b, v2.16b
+	ldr	q2, [x1, w6, sxtw]
+	and	v1.16b, v1.16b, v3.16b
+	and	v0.16b, v0.16b, v2.16b
 	cnt	v1.16b, v1.16b
+	cnt	v0.16b, v0.16b
 	add	v0.16b, v0.16b, v1.16b
 	uadalp	v4.8h, v0.16b
-.L77:
-	cmp	w2, w4
-	bge	.L78
-	add	w2, w2, w2, lsl 2
-	lsl	w3, w2, 3
-	lsl	w2, w2, 4
-	ldr	q2, [x13, w3, sxtw]
-	ldr	q0, [x11, w3, sxtw]
-	ldr	q1, [x7, w2, sxtw]
+.L202:
+	cmp	w8, w0
+	ble	.L203
+	add	w0, w0, w0, lsl 1
+	lsl	w5, w0, 4
+	lsl	w0, w0, 5
+	ldr	q0, [x4, w5, sxtw]
+	ldr	q2, [x2, w5, sxtw]
+	ldr	q1, [x1, w0, sxtw]
 	and	v0.16b, v0.16b, v2.16b
 	and	v0.16b, v0.16b, v1.16b
 	cnt	v0.16b, v0.16b
 	uadalp	v5.8h, v0.16b
-.L78:
+.L203:
 	add	v4.8h, v4.8h, v5.8h
-	uadalp	v18.4s, v4.8h
+	uadalp	v6.4s, v4.8h
+	cmp	w3, 127
+	ble	.L199
+	ldr	w0, [sp]
+	mov	w6, -1
+	mov	x9, 0
+	add	w11, w0, w3
+	sbfiz	x0, x3, 1, 32
+	mov	w15, w11
+	add	x3, x0, w3, sxtw
+.L208:
+	add	w0, w21, w6
 	cmp	w0, 127
-	ble	.L72
-	ldr	w2, [sp, 168]
-	add	x10, x10, x10, lsl 1
-	mov	w13, -1
-	mov	x11, 0
-	add	w0, w2, w0
-	mov	w16, w0
-	.p2align 3,,7
-.L83:
-	add	w2, w30, w13
-	cmp	w2, 127
-	ble	.L143
-	sub	w2, w12, w13
-	sbfiz	x7, x1, 1, 32
-	and	w8, w2, 63
-	add	x7, x7, w1, sxtw
-	asr	w6, w2, 6
-	sub	w3, w28, w13
-	add	x6, x10, w6, sxtw
-	add	x6, x27, x6, lsl 3
-	sub	x6, x6, #3072
-	.p2align 3,,7
-.L85:
-	cmp	w3, w21
-	bge	.L81
-	sub	w5, w0, w3
-	add	w17, w13, w3
-	ldr	x2, [x6], -24
-	sbfiz	x14, x5, 1, 32
-	add	x5, x14, w5, sxtw
-	asr	w18, w17, 6
-	add	x14, x27, x5, lsl 3
-	add	x5, x7, w18, sxtw
-	lsr	x2, x2, x8
-	ldr	x5, [x27, x5, lsl 3]
-	ldr	x14, [x14, 16]
-	lsr	x5, x5, x17
-	lsr	x14, x14, x3
-	and	w5, w5, w14
-	and	x2, x2, x5
-	add	w3, w3, 1
-	and	x2, x2, 1
-	add	x11, x11, x2
-	cmp	w16, w3
-	bne	.L85
-.L81:
-	sub	w2, w24, w13
+	ble	.L238
+	sub	w0, w16, w6
+	sbfiz	x5, x7, 1, 32
+	and	w12, w0, 63
+	add	x5, x5, w7, sxtw
+	asr	w4, w0, 6
+	ldr	w0, [sp, 24]
+	add	x4, x3, w4, sxtw
+	sub	w1, w0, w6
+	add	x4, x10, x4, lsl 3
+	sub	x4, x4, #3072
+.L210:
+	cmp	w1, w26
+	bge	.L206
+	sub	w0, w11, w1
+	add	w13, w1, w6
+	asr	w2, w1, 6
+	asr	w14, w13, 6
+	sbfiz	x18, x0, 1, 32
+	add	x0, x18, w0, sxtw
+	add	x2, x0, w2, sxtw
+	add	x14, x5, w14, sxtw
+	ldr	x0, [x4], -24
+	ldr	x2, [x10, x2, lsl 3]
+	ldr	x14, [x10, x14, lsl 3]
+	lsr	x0, x0, x12
+	lsr	x2, x2, x1
 	add	w1, w1, 1
-	add	w0, w0, 2
-	add	w16, w16, 1
-	sub	w13, w13, #1
-	cmp	w4, w2
-	bge	.L83
-.L143:
+	lsr	x13, x14, x13
+	and	w2, w2, w13
+	and	x0, x0, x2
+	and	x0, x0, 1
+	add	x9, x9, x0
+	cmp	w1, w15
+	bne	.L210
+.L206:
+	mov	w0, 1
+	sub	w0, w0, w6
+	add	w7, w7, 1
+	add	w11, w11, 2
+	add	w15, w15, 1
+	sub	w6, w6, #1
+	cmp	w8, w0
+	bge	.L208
+.L238:
+	add	x20, x20, x9
+.L199:
+	sub	x0, x22, #1
+	ands	x22, x22, x0
+	bne	.L211
+	ldr	x25, [sp, 8]
+.L198:
+	add	x25, x25, 1
+	cmp	x25, 3
+	bne	.L212
 	ldr	x0, [sp, 16]
-	add	x0, x0, x11
+	sub	w21, w21, #1
+	add	w16, w16, 1
+	add	x23, x23, 1
+	add	x0, x0, 24
 	str	x0, [sp, 16]
-.L72:
-	sub	x0, x9, #1
-	ands	x9, x9, x0
-	bne	.L86
-.L71:
-	ldr	x0, [sp, 136]
-	add	x0, x0, 1
-	str	x0, [sp, 136]
-	cmp	x0, 3
-	bne	.L87
-	ldr	x1, [sp, 176]
-	sub	w30, w30, #1
-	ldr	x0, [sp, 48]
-	add	x1, x1, 1
-	str	x0, [sp, 40]
-	str	x1, [sp, 176]
-	cmp	w21, w0
-	bgt	.L88
-.L70:
-	uaddlv	d0, v18.4s
-	ldr	x1, [sp, 184]
+	cmn	w21, #1
+	bne	.L213
+.L196:
+	uaddlv	d0, v6.4s
+	ldp	x23, x24, [sp, 128]
+	.cfi_restore 24
+	.cfi_restore 23
+	ldp	x25, x26, [sp, 144]
+	.cfi_restore 26
+	.cfi_restore 25
 	fmov	x0, d0
-	str	x25, [x1]
-	ldr	x1, [sp, 16]
-	add	x0, x1, x0
-	ldr	x1, [sp, 192]
-	str	x0, [x1]
-.L3:
-	adrp	x0, :got:__stack_chk_guard
-	ldr	x0, [x0, #:got_lo12:__stack_chk_guard]
-	ldr	x2, [sp, 232]
-	ldr	x1, [x0]
-	subs	x2, x2, x1
-	mov	x1, 0
-	bne	.L145
-	ldp	x29, x30, [sp, 240]
-	ldp	x19, x20, [sp, 256]
-	ldp	x21, x22, [sp, 272]
-	ldp	x23, x24, [sp, 288]
-	ldp	x25, x26, [sp, 304]
-	ldp	x27, x28, [sp, 320]
-	add	sp, sp, 336
-	.cfi_remember_state
+	ldp	x27, x28, [sp, 160]
+	.cfi_restore 28
+	.cfi_restore 27
+	add	x0, x0, x20
+.L177:
+	ldr	x3, [sp, 40]
+	adrp	x1, :got:__stack_chk_guard
+	mov	w2, 1
+	ldr	x1, [x1, #:got_lo12:__stack_chk_guard]
+	str	w2, [x3]
+	stp	x0, xzr, [x3, 8]
+	ldr	x0, [sp, 72]
+	ldr	x2, [x1]
+	subs	x0, x0, x2
+	mov	x2, 0
+	bne	.L240
+	ldp	x29, x30, [sp, 80]
+	ldp	x19, x20, [sp, 96]
+	ldp	x21, x22, [sp, 112]
+	add	sp, sp, 176
 	.cfi_restore 29
 	.cfi_restore 30
-	.cfi_restore 27
-	.cfi_restore 28
-	.cfi_restore 25
-	.cfi_restore 26
-	.cfi_restore 23
-	.cfi_restore 24
 	.cfi_restore 21
 	.cfi_restore 22
 	.cfi_restore 19
 	.cfi_restore 20
 	.cfi_def_cfa_offset 0
 	ret
-.L90:
-	.cfi_restore_state
-	mov	x2, x22
-.L5:
-	add	x0, x21, x2
-	ldrb	w0, [x0, -1]
-	cmp	w0, 13
-	beq	.L146
-.L7:
-	cmp	w27, 191
-	ccmp	x20, x4, 2, le
-	bhi	.L8
-	cmn	w3, #1
-	beq	.L9
-	cmp	x20, w3, sxtw
-	bne	.L8
-.L9:
-	str	q0, [sp, 208]
-	str	xzr, [sp, 224]
-	cmp	x20, 7
-	bls	.L91
-	sub	x9, x23, #8
-	mov	x6, 0
-	mov	x1, 8
-	b	.L11
-.L148:
-	add	x0, x0, x0, lsl 7
-	lsr	x7, x6, 6
-	add	x3, x1, 8
-	add	x0, x0, x0, lsl 14
-	ldr	x8, [x19, x7, lsl 3]
-	add	x0, x0, x0, lsl 28
-	ubfx	x0, x0, 49, 8
-	lsl	x0, x0, x6
-	orr	x0, x0, x8
-	str	x0, [x19, x7, lsl 3]
-	add	x6, x6, 8
-	cmp	x3, x20
-	bhi	.L147
-	mov	x1, x3
-.L11:
-	ldr	x3, [x9, x1]
-	and	x0, x3, 72340172838076673
-	eor	x3, x3, x26
-	add	x7, x0, x0, lsl 1
-	add	x7, x0, x7, lsl 2
-	cmp	x3, x7
-	beq	.L148
-.L8:
-	adrp	x4, row.1
-	add	x4, x4, :lo12:row.1
-	mov	w10, -1
-	mov	w7, 0
-	mov	x1, 0
-	mov	w6, 46
-.L13:
-	mov	x0, x1
-.L26:
-	ldrb	w2, [x21, x0]
-	cmp	w2, 10
-	beq	.L17
-	add	x0, x0, 1
-	cmp	x22, x0
-	bhi	.L26
-.L17:
-	cmp	x0, x1
-	bls	.L19
-	sub	x2, x0, #1
-	ldrb	w3, [x21, x2]
-	cmp	w3, 13
-	beq	.L149
-	mov	x2, x0
-.L20:
-	cmp	w7, 4095
-	bgt	.L21
-	tbnz	w10, #31, .L150
-	sub	w3, w2, w1
-	cmp	w3, w10
-	bne	.L21
-.L23:
-	add	x1, x21, x1
-	add	x2, x21, x2
-	mov	x3, x1
-	b	.L24
-.L152:
-	add	x3, x3, 1
-	cmp	x2, x3
-	beq	.L151
-.L24:
-	ldrb	w5, [x3]
-	cmp	w5, 35
-	ccmp	w5, w6, 4, ne
-	beq	.L152
-.L21:
-	ldr	x1, [sp, 192]
-	mov	x0, -1
-	str	x0, [x1]
-	ldr	x1, [sp, 184]
-	str	x0, [x1]
-	b	.L3
-.L151:
-	str	x1, [x4, w7, sxtw 3]
-	add	w7, w7, 1
-.L19:
-	add	x1, x0, 1
-	cmp	x22, x1
-	bhi	.L13
-	cmp	w10, 0
-	csel	w1, w10, wzr, ge
-	cmp	w10, 1
-	ble	.L94
-	cmp	w7, 1
-	ble	.L94
-	cmp	w7, w1
-	adrp	x16, row.1
-	csel	w18, w7, w1, le
-	add	x15, x16, :lo12:row.1
-	sub	w14, w1, #2
-	mov	x9, 1
-	mov	x13, 0
-.L35:
-	mov	w12, w9
-	mov	w17, w9
-	add	x19, x15, x9, lsl 3
-	uxtw	x5, w14
-	mov	x6, 0
-.L37:
-	cmp	w1, w17
-	ble	.L34
-	cmp	w7, w6
-	mov	x2, x9
-	cset	w4, gt
-	add	x11, x15, x6, lsl 3
-	mov	x0, 0
-	b	.L31
-	.p2align 2,,3
-.L30:
-	add	x2, x2, 1
-	add	x3, x0, 1
-	cmp	x0, x5
-	beq	.L34
-.L95:
-	mov	x0, x3
-.L31:
-	cmp	w4, 0
-	ccmp	w1, w0, 4, ne
-	ble	.L30
-	ldr	x3, [x11]
-	ldrb	w8, [x3, x0]
-	cmp	w8, 35
-	bne	.L30
-	ldrb	w3, [x3, x2]
-	cmp	w3, 35
-	bne	.L30
-	ldr	x3, [x19, x6, lsl 3]
-	ldrb	w8, [x3, x0]
-	cmp	w8, 35
-	bne	.L30
-	ldrb	w3, [x3, x2]
-	add	x2, x2, 1
-	cmp	w3, 35
-	add	x3, x0, 1
-	cinc	x13, x13, eq
-	cmp	x0, x5
-	bne	.L95
-.L34:
-	add	x6, x6, 1
-	add	w0, w12, w6
-	cmp	w7, w0
-	bgt	.L37
-	add	x9, x9, 1
-	add	w12, w12, 1
-	sub	w14, w14, #1
-	cmp	w18, w9
-	bgt	.L35
-	cmp	w1, w12
-	ble	.L38
-.L27:
-	cbz	w7, .L96
-	adrp	x16, row.1
-.L38:
-	cmp	w7, w1
-	add	x16, x16, :lo12:row.1
-	csel	w14, w7, w1, le
-	mov	x19, 0
-	mov	w0, 0
-	mov	w20, 1
-.L40:
-	add	w18, w0, 1
-	cmp	w10, 0
-	ble	.L53
-	mov	w17, w0
-	add	w18, w0, 1
-	mov	x15, 0
-	ldr	x22, [x16]
-	b	.L51
-.L41:
-	add	x15, x15, 1
-	add	w17, w17, 1
-	cmp	w1, w15
-	ble	.L53
-.L51:
-	ldrb	w3, [x22, x15]
-	cmp	w3, 35
-	bne	.L41
-	cmp	w7, 1
-	ble	.L41
-	cmp	w14, 1
-	ble	.L41
-	cmp	w7, w14
-	mov	w11, w18
-	csel	w21, w7, w14, le
-	add	w12, w15, 1
-	sub	w2, w20, w15
-	mov	x3, 1
-.L47:
-	mov	w0, w3
-	cmp	w11, w7
-	bge	.L44
-	cmp	w12, w1
-	bge	.L44
-	add	w8, w0, w17
-	mov	w5, w12
-	mov	x4, x16
-	mov	x0, x15
-	sxtw	x23, w12
-	.p2align 3,,7
-.L46:
-	cmp	w1, w0
-	ble	.L45
-	ldr	x9, [x16, x3, lsl 3]
-	ldrb	w9, [x9, x0]
-	cmp	w9, 35
-	beq	.L153
-.L45:
-	add	x0, x0, 1
-	sub	x4, x4, #8
-	add	w6, w2, w0
-	add	w5, w5, 1
-	cmp	w6, w14
-	blt	.L46
-.L44:
-	add	x3, x3, 1
-	add	w11, w11, 1
-	add	w12, w12, 1
-	add	w2, w2, 1
-	cmp	w21, w3
-	bgt	.L47
-	add	x15, x15, 1
-	add	w17, w17, 1
-	cmp	w1, w15
-	bgt	.L51
-.L53:
-	mov	w0, w18
-	add	x16, x16, 8
-	cmp	w18, w7
-	bne	.L40
-.L39:
-	ldr	x0, [sp, 184]
-	str	x13, [x0]
-	ldr	x0, [sp, 192]
-	str	x19, [x0]
-	b	.L3
-	.p2align 2,,3
-.L144:
-	ldr	x2, [sp, 152]
-	mov	w14, 3
-	add	w16, w12, 1
-	and	w19, w23, 63
-	add	w16, w16, w4
-	add	w6, w12, 129
-	smaddl	x14, w0, w14, x2
-	sub	w18, w0, w12
-	add	x17, x10, x10, lsl 1
-	add	x14, x27, x14, lsl 3
-	.p2align 3,,7
-.L74:
-	add	w7, w18, w6
-	asr	w2, w6, 6
-	ldr	x11, [x14], 24
-	sbfiz	x13, x7, 1, 32
-	add	x7, x13, w7, sxtw
-	sxtw	x2, w2
-	add	x7, x7, x2
-	add	x2, x17, x2
-	and	w13, w6, 63
-	lsr	x11, x11, x19
-	add	w6, w6, 1
-	ldr	x7, [x27, x7, lsl 3]
-	ldr	x2, [x27, x2, lsl 3]
-	lsr	x7, x7, x13
-	and	w7, w7, w11
-	lsr	x2, x2, x13
-	and	x2, x2, x7
-	and	x2, x2, 1
-	add	x25, x25, x2
-	cmp	w16, w6
-	bne	.L74
-	b	.L73
-.L98:
+.L215:
+	.cfi_def_cfa_offset 176
+	.cfi_offset 19, -80
+	.cfi_offset 20, -72
+	.cfi_offset 21, -64
+	.cfi_offset 22, -56
+	.cfi_offset 23, -48
+	.cfi_offset 24, -40
+	.cfi_offset 25, -32
+	.cfi_offset 26, -24
+	.cfi_offset 27, -16
+	.cfi_offset 28, -8
+	.cfi_offset 29, -96
+	.cfi_offset 30, -88
 	movi	v5.4s, 0
-	mov	w3, 1
-	mov	w2, 0
+	mov	w5, 1
+	mov	w0, 0
 	mov	v4.16b, v5.16b
-	b	.L75
-.L147:
-	cmp	x1, x20
-	bcs	.L12
-.L10:
-	add	x0, x21, x1
-	ldrb	w0, [x0, x5]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x3, x1, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x5, x1, 1
-	ldr	x6, [x19, x3, lsl 3]
-	lsl	x0, x0, x1
-	orr	x0, x0, x6
-	str	x0, [x19, x3, lsl 3]
-	cmp	x20, x5
-	bls	.L12
-	ldrb	w0, [x23, x5]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x6, x5, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x3, x1, 2
-	ldr	x7, [x19, x6, lsl 3]
-	lsl	x0, x0, x5
-	orr	x0, x0, x7
-	str	x0, [x19, x6, lsl 3]
-	cmp	x20, x3
-	bls	.L12
-	ldrb	w0, [x23, x3]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x6, x3, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x5, x1, 3
-	ldr	x7, [x19, x6, lsl 3]
-	lsl	x0, x0, x3
-	orr	x0, x0, x7
-	str	x0, [x19, x6, lsl 3]
-	cmp	x20, x5
-	bls	.L12
-	ldrb	w0, [x23, x5]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x6, x5, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x3, x1, 4
-	ldr	x7, [x19, x6, lsl 3]
-	lsl	x0, x0, x5
-	orr	x0, x0, x7
-	str	x0, [x19, x6, lsl 3]
-	cmp	x20, x3
-	bls	.L12
-	ldrb	w0, [x23, x3]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x6, x3, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x5, x1, 5
-	ldr	x7, [x19, x6, lsl 3]
-	lsl	x0, x0, x3
-	orr	x0, x0, x7
-	str	x0, [x19, x6, lsl 3]
-	cmp	x20, x5
-	bls	.L12
-	ldrb	w0, [x23, x5]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x6, x5, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x3, x1, 6
-	ldr	x7, [x19, x6, lsl 3]
-	lsl	x0, x0, x5
-	orr	x0, x0, x7
-	str	x0, [x19, x6, lsl 3]
-	cmp	x20, x3
-	bls	.L12
-	ldrb	w0, [x23, x3]
-	cmp	w0, 46
-	ccmp	w0, w24, 4, ne
-	bne	.L8
-	lsr	x5, x3, 6
-	cmp	w0, 35
-	cset	x0, eq
-	add	x1, x1, 7
-	ldr	x6, [x19, x5, lsl 3]
-	lsl	x0, x0, x3
-	orr	x0, x0, x6
-	str	x0, [x19, x5, lsl 3]
-	cmp	x20, x1
-	bls	.L12
-	ldrb	w0, [x23, x1]
-	cmp	w0, 35
-	ccmp	w0, w28, 4, ne
-	bne	.L8
-	lsr	x3, x1, 6
-	cmp	w0, 35
-	cset	x0, eq
-	ldr	x5, [x19, x3, lsl 3]
-	lsl	x0, x0, x1
-	orr	x0, x0, x5
-	str	x0, [x19, x3, lsl 3]
-.L12:
-	sbfiz	x0, x27, 1, 32
-	mov	w3, w20
-	add	x0, x0, w27, sxtw
-	add	w27, w27, 1
-	ldr	q1, [sp, 208]
-	lsl	x0, x0, 3
-	add	x1, x0, x25
-	ldr	x5, [sp, 224]
-	str	q1, [x25, x0]
-	str	x5, [x1, 16]
-	b	.L6
-.L146:
-	subs	x20, x20, #1
-	beq	.L6
-	b	.L7
-.L149:
-	cmp	x2, x1
-	bhi	.L20
-	b	.L19
-	.p2align 2,,3
-.L4:
-	adrp	x20, AJ
-	adrp	x19, MD
-	add	x0, x20, :lo12:AJ
-	add	x3, x19, :lo12:MD
-	movi	v0.4s, 0
-	adrp	x1, CR
-	mov	w4, 6
-	add	x2, x1, :lo12:CR
-	adrp	x22, CK
-	str	x1, [sp, 32]
-	add	x1, x22, :lo12:CK
-	mov	w18, 3
-	mov	w21, 0
-	str	w4, [sp, 8]
-	mov	w4, 2
-	str	w18, [sp, 16]
-	str	w4, [sp, 24]
-	str	xzr, [x3, 64]
-	str	xzr, [x0, 160]
-	stp	q0, q0, [x0]
-	stp	q0, q0, [x3]
-	stp	q0, q0, [x2]
-	stp	q0, q0, [x1]
-	stp	q0, q0, [x0, 32]
-	stp	q0, q0, [x3, 32]
-	stp	q0, q0, [x2, 32]
-	stp	q0, q0, [x1, 32]
-	stp	q0, q0, [x0, 64]
-	stp	q0, q0, [x2, 64]
-	stp	q0, q0, [x1, 64]
-	stp	q0, q0, [x0, 96]
-	stp	q0, q0, [x0, 128]
-.L16:
-	adrp	x0, LR
-	mov	w28, 0
-	mov	w7, 0
-	str	x0, [sp, 144]
-	b	.L66
-.L97:
-	mov	x25, 0
-	str	xzr, [sp, 16]
-	b	.L70
-.L91:
-	mov	x1, 0
-	b	.L10
-.L150:
-	sub	w10, w2, w1
-	b	.L23
-.L94:
-	mov	x13, 0
-	b	.L27
-	.p2align 2,,3
-.L153:
-	sub	w9, w8, w0
-	cmp	w7, w9
-	bls	.L45
-	cmp	w5, w1
-	bge	.L45
-	ldr	x9, [x4, x3, lsl 3]
-	ldrb	w9, [x9, w5, sxtw]
-	cmp	w9, 35
-	bne	.L45
-	sub	w6, w17, w0
-	cmp	w7, w6
-	bls	.L45
-	ldr	x6, [x4]
-	ldrb	w6, [x6, x23]
-	cmp	w6, 35
-	cinc	x19, x19, eq
-	b	.L45
-.L96:
-	mov	x19, 0
-	b	.L39
-.L145:
+	b	.L200
+.L239:
+	.cfi_restore 23
+	.cfi_restore 24
+	.cfi_restore 25
+	.cfi_restore 26
+	.cfi_restore 27
+	.cfi_restore 28
+	mov	x0, x20
+	mov	x1, x21
+	add	x3, sp, 64
+	add	x2, sp, 56
+	bl	solve_ref
+	ldr	x0, [sp, 64]
+	b	.L177
+.L240:
+	stp	x23, x24, [sp, 128]
+	.cfi_offset 24, -40
+	.cfi_offset 23, -48
+	stp	x25, x26, [sp, 144]
+	.cfi_offset 26, -24
+	.cfi_offset 25, -32
+	stp	x27, x28, [sp, 160]
+	.cfi_offset 28, -8
+	.cfi_offset 27, -16
 	bl	__stack_chk_fail
 	.cfi_endproc
-.LFE4415:
-	.size	solve_sweep4_neon, .-solve_sweep4_neon
-	.align	2
-	.p2align 4,,11
-	.type	bench_p2, %function
-bench_p2:
-.LFB4426:
-	.cfi_startproc
-	sub	sp, sp, #64
-	.cfi_def_cfa_offset 64
-	adrp	x2, :got:__stack_chk_guard
-	add	x3, sp, 16
-	stp	x29, x30, [sp, 32]
-	.cfi_offset 29, -32
-	.cfi_offset 30, -24
-	add	x29, sp, 32
-	ldr	x4, [x2, #:got_lo12:__stack_chk_guard]
-	str	x19, [sp, 48]
-	.cfi_offset 19, -16
-	add	x2, sp, 8
-	mov	x19, x8
-	ldr	x5, [x4]
-	str	x5, [sp, 24]
-	mov	x5, 0
-	bl	solve_sweep4_neon
-	adrp	x0, :got:__stack_chk_guard
-	mov	w2, 1
-	ldr	x1, [sp, 16]
-	str	w2, [x19]
-	ldr	x0, [x0, #:got_lo12:__stack_chk_guard]
-	stp	x1, xzr, [x19, 8]
-	ldr	x2, [sp, 24]
-	ldr	x1, [x0]
-	subs	x2, x2, x1
-	mov	x1, 0
-	bne	.L157
-	ldp	x29, x30, [sp, 32]
-	ldr	x19, [sp, 48]
-	add	sp, sp, 64
-	.cfi_remember_state
-	.cfi_restore 29
-	.cfi_restore 30
-	.cfi_restore 19
-	.cfi_def_cfa_offset 0
-	ret
-.L157:
-	.cfi_restore_state
-	bl	__stack_chk_fail
-	.cfi_endproc
-.LFE4426:
+.LFE4443:
 	.size	bench_p2, .-bench_p2
 	.align	2
 	.p2align 4,,11
 	.type	bench_p1, %function
 bench_p1:
-.LFB4425:
+.LFB4442:
 	.cfi_startproc
-	sub	sp, sp, #64
-	.cfi_def_cfa_offset 64
+	sub	sp, sp, #112
+	.cfi_def_cfa_offset 112
 	adrp	x2, :got:__stack_chk_guard
-	add	x3, sp, 16
 	stp	x29, x30, [sp, 32]
-	.cfi_offset 29, -32
-	.cfi_offset 30, -24
+	.cfi_offset 29, -80
+	.cfi_offset 30, -72
 	add	x29, sp, 32
-	ldr	x4, [x2, #:got_lo12:__stack_chk_guard]
-	str	x19, [sp, 48]
-	.cfi_offset 19, -16
-	add	x2, sp, 8
-	mov	x19, x8
-	ldr	x5, [x4]
-	str	x5, [sp, 24]
-	mov	x5, 0
-	bl	solve_sweep4_neon
+	ldr	x2, [x2, #:got_lo12:__stack_chk_guard]
+	stp	x19, x20, [sp, 48]
+	.cfi_offset 19, -64
+	.cfi_offset 20, -56
+	mov	x20, x8
+	stp	x21, x22, [sp, 64]
+	.cfi_offset 21, -48
+	.cfi_offset 22, -40
+	mov	x21, x0
+	mov	x22, x1
+	ldr	x3, [x2]
+	str	x3, [sp, 24]
+	mov	x3, 0
+	add	x2, sp, 4
+	bl	load_masks7
+	cmp	w0, 0
+	blt	.L275
+	mov	x8, 0
+	beq	.L256
+	stp	x25, x26, [sp, 96]
+	.cfi_offset 26, -8
+	.cfi_offset 25, -16
+	ldr	w25, [sp, 4]
+	cbnz	w25, .L276
+	ldp	x25, x26, [sp, 96]
+	.cfi_restore 26
+	.cfi_restore 25
+.L256:
 	adrp	x0, :got:__stack_chk_guard
-	mov	w2, 1
-	ldr	x1, [sp, 8]
-	str	w2, [x19]
+	mov	w1, 1
+	str	w1, [x20]
 	ldr	x0, [x0, #:got_lo12:__stack_chk_guard]
-	stp	x1, xzr, [x19, 8]
+	stp	x8, xzr, [x20, 8]
 	ldr	x2, [sp, 24]
 	ldr	x1, [x0]
 	subs	x2, x2, x1
 	mov	x1, 0
-	bne	.L161
+	bne	.L277
 	ldp	x29, x30, [sp, 32]
-	ldr	x19, [sp, 48]
-	add	sp, sp, 64
-	.cfi_remember_state
+	ldp	x19, x20, [sp, 48]
+	ldp	x21, x22, [sp, 64]
+	add	sp, sp, 112
 	.cfi_restore 29
 	.cfi_restore 30
+	.cfi_restore 21
+	.cfi_restore 22
 	.cfi_restore 19
+	.cfi_restore 20
 	.cfi_def_cfa_offset 0
 	ret
-.L161:
-	.cfi_restore_state
+.L276:
+	.cfi_def_cfa_offset 112
+	.cfi_offset 19, -64
+	.cfi_offset 20, -56
+	.cfi_offset 21, -48
+	.cfi_offset 22, -40
+	.cfi_offset 25, -16
+	.cfi_offset 26, -8
+	.cfi_offset 29, -80
+	.cfi_offset 30, -72
+	mov	w26, 40
+	stp	x23, x24, [sp, 80]
+	.cfi_offset 24, -24
+	.cfi_offset 23, -32
+	adrp	x24, KB
+	smull	x2, w25, w26
+	add	x22, x24, :lo12:KB
+	mov	w19, w0
+	mov	x3, 7680
+	mov	w1, 0
+	mov	x0, x22
+	adrp	x23, DB
+	add	x21, x23, :lo12:DB
+	bl	__memset_chk
+	add	w2, w19, w25
+	mov	x0, x21
+	sub	w2, w2, #1
+	mov	x3, 15360
+	mov	w1, 0
+	smull	x2, w2, w26
+	bl	__memset_chk
+	adrp	x6, RB
+	adrp	x7, RW
+	add	x6, x6, :lo12:RB
+	add	x7, x7, :lo12:RW
+	mov	x10, x6
+	mov	x9, x7
+	mov	w5, 0
+	mov	w11, 1
+.L249:
+	and	w4, w5, 7
+	asr	w3, w5, 3
+	ldp	x0, x1, [x9]
+	lsl	w4, w11, w4
+	sxtw	x3, w3
+	and	w4, w4, 255
+	ldr	x2, [x9, 16]
+	mov	x8, 0
+	stp	x0, x1, [x10]
+	str	x2, [x10, 16]
+	stp	xzr, xzr, [x10, 24]
+.L245:
+	lsl	w13, w8, 6
+	ldr	x2, [x9, x8, lsl 3]
+	cbz	x2, .L248
+	.p2align 3,,7
+.L247:
+	rbit	x1, x2
+	sub	x12, x2, #1
+	clz	x1, x1
+	ands	x2, x2, x12
+	add	w1, w13, w1
+	sub	w0, w1, w5
+	add	w0, w0, w19
+	sbfiz	x14, x1, 2, 32
+	sub	w0, w0, #1
+	add	x1, x14, w1, sxtw
+	sbfiz	x12, x0, 2, 32
+	add	x1, x22, x1, lsl 3
+	add	x0, x12, w0, sxtw
+	add	x0, x21, x0, lsl 3
+	ldrb	w12, [x1, x3]
+	orr	w12, w4, w12
+	strb	w12, [x1, x3]
+	ldrb	w1, [x0, x3]
+	orr	w1, w4, w1
+	strb	w1, [x0, x3]
+	bne	.L247
+.L248:
+	add	x8, x8, 1
+	cmp	x8, 3
+	bne	.L245
+	add	w5, w5, 1
+	add	x10, x10, 40
+	add	x9, x9, 24
+	cmp	w19, w5
+	bgt	.L249
+	sub	w11, w25, #1
+	add	x13, x24, :lo12:KB
+	add	x12, x23, :lo12:DB
+	sub	w4, w19, #1
+	mov	x16, 0
+	mov	x8, 0
+	mov	w5, 40
+.L255:
+	mov	w10, w16
+	add	w14, w16, 1
+	mov	x15, 0
+.L254:
+	ldr	x3, [x7, x15, lsl 3]
+	cbz	x3, .L250
+	lsl	w9, w15, 6
+	.p2align 3,,7
+.L253:
+	rbit	x0, x3
+	clz	x0, x0
+	add	w0, w9, w0
+	sub	w1, w0, w10
+	sub	w17, w11, w0
+	add	w1, w1, w19
+	cmp	w17, w4
+	sub	w1, w1, #1
+	csel	w17, w17, w4, le
+	smull	x18, w0, w5
+	smull	x30, w1, w5
+	cmp	w17, 0
+	ble	.L251
+	add	w2, w0, 1
+	mov	w21, 0
+	.p2align 3,,7
+.L252:
+	add	w0, w14, w21
+	add	w1, w2, w21
+	and	w22, w0, 7
+	and	w23, w1, 7
+	asr	w0, w0, 3
+	asr	w24, w1, 3
+	add	w21, w21, 56
+	sxtw	x0, w0
+	add	x25, x18, x0
+	add	x1, x30, x0
+	ldr	x0, [x6, w24, sxtw]
+	ldr	x1, [x12, x1]
+	ldr	x24, [x13, x25]
+	lsr	x0, x0, x23
+	lsr	x1, x1, x22
+	and	x1, x1, 72057594037927935
+	lsr	x23, x24, x22
+	and	x0, x0, x23
+	and	x0, x0, x1
+	fmov	d0, x0
+	cnt	v0.8b, v0.8b
+	addv	b0, v0.8b
+	fmov	x0, d0
+	add	x8, x8, x0
+	cmp	w17, w21
+	bgt	.L252
+.L251:
+	sub	x0, x3, #1
+	ands	x3, x3, x0
+	bne	.L253
+.L250:
+	add	x15, x15, 1
+	cmp	x15, 3
+	bne	.L254
+	add	x16, x16, 1
+	add	x7, x7, 24
+	sub	w4, w4, #1
+	add	x6, x6, 40
+	cmp	w19, w16
+	bgt	.L255
+	ldp	x23, x24, [sp, 80]
+	.cfi_restore 24
+	.cfi_restore 23
+	ldp	x25, x26, [sp, 96]
+	.cfi_restore 26
+	.cfi_restore 25
+	b	.L256
+.L275:
+	mov	x1, x22
+	mov	x0, x21
+	add	x3, sp, 16
+	add	x2, sp, 8
+	bl	solve_ref
+	ldr	x8, [sp, 8]
+	b	.L256
+.L277:
+	stp	x23, x24, [sp, 80]
+	.cfi_offset 24, -24
+	.cfi_offset 23, -32
+	stp	x25, x26, [sp, 96]
+	.cfi_offset 26, -8
+	.cfi_offset 25, -16
 	bl	__stack_chk_fail
 	.cfi_endproc
-.LFE4425:
+.LFE4442:
 	.size	bench_p1, .-bench_p1
 	.global	bench_entry
 	.section	.rodata.str1.8,"aMS",@progbits,1
@@ -1375,10 +1879,14 @@ bench_p1:
 	.string	"advent_of_lean"
 	.align	3
 .LC2:
-	.string	"v4 sweep (NEON / AVX-512), else v3 in C"
+	.string	"v8: part 1 from masks per tree; part 2 the v4 sweep on three line families; SIMD row reading"
 	.section	.rodata
 	.align	4
 	.set	.LANCHOR0,. + 0
+	.type	WT.3, %object
+	.size	WT.3, 16
+WT.3:
+	.ascii	"\001\002\004\b\020 @\200\001\002\004\b\020 @\200"
 	.type	Z.0, %object
 	.size	Z.0, 24
 Z.0:
@@ -1394,10 +1902,18 @@ row.1:
 sink:
 	.zero	8
 	.zero	8
-	.type	MD, %object
-	.size	MD, 9408
-MD:
-	.zero	9408
+	.type	RB, %object
+	.size	RB, 7680
+RB:
+	.zero	7680
+	.type	DB, %object
+	.size	DB, 15360
+DB:
+	.zero	15360
+	.type	KB, %object
+	.size	KB, 7680
+KB:
+	.zero	7680
 	.type	AJ, %object
 	.size	AJ, 9408
 AJ:
@@ -1407,26 +1923,18 @@ AJ:
 CK:
 	.zero	9408
 	.zero	48
-	.type	LM, %object
-	.size	LM, 125440
-LM:
-	.zero	125440
-	.type	LK, %object
-	.size	LK, 125440
-LK:
-	.zero	125440
 	.type	LA, %object
-	.size	LA, 125440
+	.size	LA, 150528
 LA:
-	.zero	125440
+	.zero	150528
 	.type	LC, %object
-	.size	LC, 125440
+	.size	LC, 150528
 LC:
-	.zero	125440
+	.zero	150528
 	.type	LR, %object
-	.size	LR, 125440
+	.size	LR, 150528
 LR:
-	.zero	125440
+	.zero	150528
 	.type	CR, %object
 	.size	CR, 4800
 CR:

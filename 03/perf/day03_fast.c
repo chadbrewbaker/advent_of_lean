@@ -377,7 +377,9 @@ static unsigned long long sweep_high(int h, int w, int r, int c, int A)
 /* A slot holds one shifted copy of a line: 24 bytes written (192 bits), and a load reads 16 bytes at byte
    k >> 3 <= 23 (k < 192), so bytes 0 .. 39 are read and 40 bytes suffice (03/Day03/MemSafety.lean, `slot_ok`).
    v3 used 48; 40 cuts the lines' footprint by a sixth and the whole solve by about 6% on the M2. */
+#ifndef SLOT
 #define SLOT 40
+#endif
 #define NLINE (2 * MAXD + 8)
 static uint8_t LR[8][NLINE][SLOT] __attribute__((aligned(64)));   /* rows R[i], bit = column */
 static uint8_t LC[8][NLINE][SLOT] __attribute__((aligned(64)));   /* Crev[col], bit j = row H-1-j */
@@ -573,6 +575,477 @@ static void solve_sweep4_x86(const uint8_t *p, size_t n, unsigned long long *a1,
 }
 #endif
 
+
+/* ---- v6: the rows read with the width known ----
+
+   load_masks looks for every newline (memchr) and builds a row 8 characters at a time. All rows have the
+   same width, so after the first newline every row starts at r (W + 1) and only its last byte needs checking.
+   A row is then read 64 characters per compare on x86 (AVX-512BW: one mask register is 64 bits of the row)
+   and 16 per compare on NEON (bit weights and two across-vector adds give 16 bits). Any byte other than '#'
+   and '.', a carriage return, a blank line or a short row sends the map to load_masks, which decides. The
+   text may be read up to 63 bytes past its end (bench.h guarantees 64 readable bytes there). */
+#if defined(__x86_64__) && defined(__AVX512BW__)
+static inline int row_bits(const uint8_t *q, int w, uint64_t m[3])
+{
+    const __m512i H = _mm512_set1_epi8('#'), D = _mm512_set1_epi8('.');
+    int ok = 1;
+    for (int k = 0; k < 3; k++) {
+        int left = w - 64 * k;
+        if (left <= 0) { m[k] = 0; continue; }
+        __mmask64 lane = left >= 64 ? ~0ULL : (1ULL << left) - 1;
+        __m512i v = _mm512_maskz_loadu_epi8(lane, q + 64 * k);
+        __mmask64 t = _mm512_mask_cmpeq_epi8_mask(lane, v, H), d = _mm512_mask_cmpeq_epi8_mask(lane, v, D);
+        ok &= (t | d) == lane;
+        m[k] = t;
+    }
+    return ok;
+}
+#elif defined(__aarch64__)
+static inline int row_bits(const uint8_t *q, int w, uint64_t m[3])
+{
+    static const uint8_t WT[16] = {1, 2, 4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128};
+    const uint8x16_t wt = vld1q_u8(WT), H = vdupq_n_u8('#'), D = vdupq_n_u8('.');
+    uint8x16_t bad = vdupq_n_u8(0);
+    m[0] = m[1] = m[2] = 0;
+    int c = 0;
+    for (; c + 16 <= w; c += 16) {
+        uint8x16_t v = vld1q_u8(q + c), t = vceqq_u8(v, H);
+        bad = vorrq_u8(bad, vmvnq_u8(vorrq_u8(t, vceqq_u8(v, D))));
+        uint8x16_t b = vandq_u8(t, wt);
+        uint64_t bits = (uint64_t)vaddv_u8(vget_low_u8(b)) | ((uint64_t)vaddv_u8(vget_high_u8(b)) << 8);
+        m[c >> 6] |= bits << (c & 63);
+    }
+    int ok = vmaxvq_u8(bad) == 0;
+    for (; c < w; c++) {
+        uint8_t ch = q[c];
+        ok &= ch == '#' || ch == '.';
+        m[c >> 6] |= (uint64_t)(ch == '#') << (c & 63);
+    }
+    return ok;
+}
+#endif
+
+static int load_masks6(const uint8_t *p, size_t n, int *wp)
+{
+#if (defined(__x86_64__) && defined(__AVX512BW__)) || defined(__aarch64__)
+    const uint8_t *nl = memchr(p, '\n', n < MAXD + 1 ? n : MAXD + 1);
+    if (!nl) return load_masks(p, n, wp);
+    size_t w = (size_t)(nl - p), stride = w + 1;
+    if (w == 0 || w > MAXD || p[w - 1] == '\r') return load_masks(p, n, wp);
+    size_t h = n / stride;
+    if (n % stride == w) h++;                      /* no newline after the last row */
+    else if (n % stride != 0) return load_masks(p, n, wp);
+    if (h > MAXD) return load_masks(p, n, wp);
+    int ok = 1;
+    for (size_t r = 0; r < h; r++) {
+        const uint8_t *q = p + r * stride;
+        if (r + 1 < h || n % stride == 0) ok &= q[w] == '\n';
+        ok &= row_bits(q, (int)w, RW[r]);
+    }
+    if (!ok) return load_masks(p, n, wp);
+    *wp = (int)w;
+    return (int)h;
+#else
+    return load_masks(p, n, wp);
+#endif
+}
+
+
+/* ---- v7: the row reader without a scalar tail ----
+
+   A row of W >= 16 characters is read as whole 16-character blocks and one more block ending at its last
+   character, overlapping the one before: ORing the same bits twice changes nothing, and the overlap is
+   checked for stray characters like the rest. On the input (W = 141) that replaces 13 characters a row
+   done one at a time (1,833 per call, half of v6's reading) by one NEON block. On x86 v6's masked 64-byte
+   compares already have no tail, so v7 reads the same way there. */
+#if defined(__aarch64__)
+static inline int row_bits7(const uint8_t *q, int w, uint64_t m[3])
+{
+    if (w < 16) return row_bits(q, w, m);
+    static const uint8_t WT[16] = {1, 2, 4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128};
+    const uint8x16_t wt = vld1q_u8(WT), H = vdupq_n_u8('#'), D = vdupq_n_u8('.');
+    uint8x16_t bad = vdupq_n_u8(0);
+    m[0] = m[1] = m[2] = 0;
+    for (int c = 0;; c += 16) {
+        if (c + 16 > w) c = w - 16;
+        uint8x16_t v = vld1q_u8(q + c), t = vceqq_u8(v, H);
+        bad = vorrq_u8(bad, vmvnq_u8(vorrq_u8(t, vceqq_u8(v, D))));
+        uint8x16_t b = vandq_u8(t, wt);
+        uint64_t bits = (uint64_t)vaddv_u8(vget_low_u8(b)) | ((uint64_t)vaddv_u8(vget_high_u8(b)) << 8);
+        m[c >> 6] |= bits << (c & 63);
+        if ((c & 63) > 48) m[(c >> 6) + 1] |= bits >> (64 - (c & 63));
+        if (c + 16 >= w) break;
+    }
+    return vmaxvq_u8(bad) == 0;
+}
+#else
+#define row_bits7 row_bits
+#endif
+
+static int load_masks7(const uint8_t *p, size_t n, int *wp)
+{
+#if (defined(__x86_64__) && defined(__AVX512BW__)) || defined(__aarch64__)
+    const uint8_t *nl = memchr(p, '\n', n < MAXD + 1 ? n : MAXD + 1);
+    if (!nl) return load_masks(p, n, wp);
+    size_t w = (size_t)(nl - p), stride = w + 1;
+    if (w == 0 || w > MAXD || p[w - 1] == '\r') return load_masks(p, n, wp);
+    size_t h = n / stride;
+    if (n % stride == w) h++;
+    else if (n % stride != 0) return load_masks(p, n, wp);
+    if (h > MAXD) return load_masks(p, n, wp);
+    int ok = 1;
+    for (size_t r = 0; r < h; r++) {
+        const uint8_t *q = p + r * stride;
+        if (r + 1 < h || n % stride == 0) ok &= q[w] == '\n';
+        ok &= row_bits7(q, (int)w, RW[r]);
+    }
+    if (!ok) return load_masks(p, n, wp);
+    *wp = (int)w;
+    return (int)h;
+#else
+    return load_masks(p, n, wp);
+#endif
+}
+
+/* ---- v5: each part on its own ----
+
+   The bench times the two parts separately, and v4 computes both every time. Part 1 needs none of the
+   shifted lines: at a tree (r, c) its squares' steps a are the set bits of C[c] >> (r+1), R[r] >> (c+1) and
+   MD[c-r+H-1] >> (r+1) (column, row and diagonal through the tree; bit a-1), so part 1 is three 192-bit
+   shifts and ANDs and a popcount per tree, about 1,500 of them, with no tables at all (p1_v5). Part 2
+   (p2_v5) is v4's sweep without part 1's three loads per tree, and without building part 1's two line
+   families (columns and diagonals, 8 shifted copies each): three families instead of five. */
+
+/* Part 1's masks as bytes, 40 per line (24 used, the rest zero): a shift by k is an 8-byte load at byte k / 8
+   and a shift by k % 8, which leaves 57 good bits; a tree's A steps take ceil(A / 56) such chunks. Bits past a
+   line's end are zero, so nothing past step A survives the AND. The largest byte read is 191 / 8 + 7 = 30. */
+static uint8_t KB[MAXD][40], DB[2 * MAXD][40], RB[MAXD][40];
+
+static inline uint64_t ld8(const uint8_t *q) { uint64_t x; memcpy(&x, q, 8); return x; }
+
+static void p1_v5(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    int w, h = load_masks(p, n, &w);
+    if (h < 0) { solve_ref(p, n, a1, a2); *a2 = 0; return; }
+    if (h == 0 || w == 0) { *a1 = *a2 = 0; return; }
+    int nd = h + w - 1;
+    memset(KB, 0, sizeof KB[0] * (size_t)w);
+    memset(DB, 0, sizeof DB[0] * (size_t)nd);
+    for (int r = 0; r < h; r++) {
+        memcpy(RB[r], RW[r], 24);
+        memset(RB[r] + 24, 0, 16);
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m);
+                KB[c][r >> 3] |= (uint8_t)(1u << (r & 7));
+                DB[c - r + h - 1][r >> 3] |= (uint8_t)(1u << (r & 7));
+            }
+    }
+    const uint64_t M56 = (1ULL << 56) - 1;
+    unsigned long long n1 = 0;
+    for (int r = 0; r < h; r++)
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m);
+                int A = h - 1 - r < w - 1 - c ? h - 1 - r : w - 1 - c;
+                const uint8_t *col = KB[c], *dia = DB[c - r + h - 1], *row = RB[r];
+                for (int off = 0; off < A; off += 56) {
+                    int kc = r + 1 + off, kr = c + 1 + off;
+                    uint64_t x = (ld8(col + (kc >> 3)) >> (kc & 7)) & (ld8(dia + (kc >> 3)) >> (kc & 7))
+                               & (ld8(row + (kr >> 3)) >> (kr & 7));
+                    n1 += (unsigned long long)__builtin_popcountll(x & M56);
+                }
+            }
+    *a1 = n1;
+    *a2 = 0;
+}
+
+static void p1_v6(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    int w, h = load_masks6(p, n, &w);
+    if (h < 0) { solve_ref(p, n, a1, a2); *a2 = 0; return; }
+    if (h == 0 || w == 0) { *a1 = *a2 = 0; return; }
+    int nd = h + w - 1;
+    memset(KB, 0, sizeof KB[0] * (size_t)w);
+    memset(DB, 0, sizeof DB[0] * (size_t)nd);
+    for (int r = 0; r < h; r++) {
+        memcpy(RB[r], RW[r], 24);
+        memset(RB[r] + 24, 0, 16);
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m);
+                KB[c][r >> 3] |= (uint8_t)(1u << (r & 7));
+                DB[c - r + h - 1][r >> 3] |= (uint8_t)(1u << (r & 7));
+            }
+    }
+    const uint64_t M56 = (1ULL << 56) - 1;
+    unsigned long long n1 = 0;
+    for (int r = 0; r < h; r++)
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m);
+                int A = h - 1 - r < w - 1 - c ? h - 1 - r : w - 1 - c;
+                const uint8_t *col = KB[c], *dia = DB[c - r + h - 1], *row = RB[r];
+                for (int off = 0; off < A; off += 56) {
+                    int kc = r + 1 + off, kr = c + 1 + off;
+                    uint64_t x = (ld8(col + (kc >> 3)) >> (kc & 7)) & (ld8(dia + (kc >> 3)) >> (kc & 7))
+                               & (ld8(row + (kr >> 3)) >> (kr & 7));
+                    n1 += (unsigned long long)__builtin_popcountll(x & M56);
+                }
+            }
+    *a1 = n1;
+    *a2 = 0;
+}
+
+static void p1_v7(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    int w, h = load_masks7(p, n, &w);
+    if (h < 0) { solve_ref(p, n, a1, a2); *a2 = 0; return; }
+    if (h == 0 || w == 0) { *a1 = *a2 = 0; return; }
+    int nd = h + w - 1;
+    memset(KB, 0, sizeof KB[0] * (size_t)w);
+    memset(DB, 0, sizeof DB[0] * (size_t)nd);
+    for (int r = 0; r < h; r++) {
+        memcpy(RB[r], RW[r], 24);
+        memset(RB[r] + 24, 0, 16);
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m);
+                KB[c][r >> 3] |= (uint8_t)(1u << (r & 7));
+                DB[c - r + h - 1][r >> 3] |= (uint8_t)(1u << (r & 7));
+            }
+    }
+    const uint64_t M56 = (1ULL << 56) - 1;
+    unsigned long long n1 = 0;
+    for (int r = 0; r < h; r++)
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m);
+                int A = h - 1 - r < w - 1 - c ? h - 1 - r : w - 1 - c;
+                const uint8_t *col = KB[c], *dia = DB[c - r + h - 1], *row = RB[r];
+                for (int off = 0; off < A; off += 56) {
+                    int kc = r + 1 + off, kr = c + 1 + off;
+                    uint64_t x = (ld8(col + (kc >> 3)) >> (kc & 7)) & (ld8(dia + (kc >> 3)) >> (kc & 7))
+                               & (ld8(row + (kr >> 3)) >> (kr & 7));
+                    n1 += (unsigned long long)__builtin_popcountll(x & M56);
+                }
+            }
+    *a1 = n1;
+    *a2 = 0;
+}
+
+static void build_lines5(int h, int w)
+{
+    int nd = h + w - 1;
+    memset(CR, 0, sizeof CR[0] * (size_t)(w + 4));
+    memset(CK, 0, sizeof CK[0] * (size_t)(w + 4));
+    memset(AJ, 0, sizeof AJ[0] * (size_t)(nd + 8));
+    for (int r = 0; r < h; r++)
+        for (int q = 0; q < 3; q++)
+            for (uint64_t m = RW[r][q]; m; m &= m - 1) {
+                int c = 64 * q + __builtin_ctzll(m), j = h - 1 - r, jj = (c - r + h - 1) >> 1;
+                CR[c][j >> 6] |= 1ULL << (j & 63);
+                CK[c][r >> 6] |= 1ULL << (r & 63);
+                AJ[r + c][jj >> 6] |= 1ULL << (jj & 63);
+            }
+    static const uint64_t Z[3] = {0, 0, 0};
+    for (int i = 0; i < h + 4; i++) put_line(LR, i, i < h ? RW[i] : Z);
+    for (int i = 0; i < w + 4; i++) put_line(LC, i, CR[i]);
+    for (int i = 0; i < nd + 8; i++) put_line(LA, i, AJ[i]);
+}
+
+/* The sweep for part 2 alone: the same trees, loads and bounds as v4 (MemSafety.lean's reads), no part 1. */
+#define SWEEP5(...) SWEEP5L(load_masks, __VA_ARGS__)
+#define SWEEP5L(LOAD, ...)                                                              \
+    int w, h = LOAD(p, n, &w);                                                          \
+    if (h < 0) { solve_ref(p, n, a1, a2); *a1 = 0; return; }                            \
+    build_lines5(h, w);                                                                 \
+    unsigned long long n2 = 0;                                                          \
+    for (int c = 0; c < w; c++)                                                         \
+        for (int q = 0; q < 3; q++)                                                     \
+            for (uint64_t m = CK[c][q]; m; m &= m - 1) {                                \
+                int r = 64 * q + __builtin_ctzll(m);                                    \
+                int A = h - 1 - r < w - 1 - c ? h - 1 - r : w - 1 - c;                  \
+                if (A <= 0) continue;                                                   \
+                int j0 = (c - r + h - 1) >> 1;                                          \
+                const uint8_t *pR = at(LR, r + 1, c), *pC = at(LC, c + 1, h - 1 - r),   \
+                              *pA = at(LA, r + c + 2, j0);                              \
+                __VA_ARGS__                                                             \
+                n2 += sweep_high(h, w, r, c, A);                                        \
+            }                                                                           \
+    *a1 = 0;                                                                            \
+    *a2 = n2;
+
+static void p2_v5_c(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    SWEEP5(
+        for (int a = 0; a < A; a++) {
+            uint64_t x[2], y[2], z[2];
+            memcpy(x, pR + SLOT * a, 16); memcpy(y, pC + SLOT * a, 16); memcpy(z, pA + 2 * SLOT * a, 16);
+            n2 += (unsigned long long)__builtin_popcountll(x[0] & y[0] & z[0])
+                + (unsigned long long)__builtin_popcountll(x[1] & y[1] & z[1]);
+        }
+    )
+}
+
+#if defined(__aarch64__)
+static void p2_v5(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    uint32x4_t tot = vdupq_n_u32(0);
+    SWEEP5(
+        {
+            uint16x8_t acc0 = vdupq_n_u16(0), acc1 = vdupq_n_u16(0);
+            int a = 0;
+            for (; a + 4 <= A; a += 4) {
+                acc0 = vpadalq_u8(acc0, vaddq_u8(vcntq_u8(UNIT_NEON(a)), vcntq_u8(UNIT_NEON(a + 1))));
+                acc1 = vpadalq_u8(acc1, vaddq_u8(vcntq_u8(UNIT_NEON(a + 2)), vcntq_u8(UNIT_NEON(a + 3))));
+            }
+            if (a + 2 <= A) {
+                acc0 = vpadalq_u8(acc0, vaddq_u8(vcntq_u8(UNIT_NEON(a)), vcntq_u8(UNIT_NEON(a + 1))));
+                a += 2;
+            }
+            if (a < A) acc1 = vpadalq_u8(acc1, vcntq_u8(UNIT_NEON(a)));
+            tot = vpadalq_u16(tot, vaddq_u16(acc0, acc1));
+        }
+    )
+    *a2 += vaddlvq_u32(tot);
+}
+#elif defined(HAVE_AVX512)
+static void p2_v5(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    __m128i t0 = _mm_setzero_si128(), t1 = _mm_setzero_si128();
+    SWEEP5(
+        {
+            int a = 0;
+            for (; a + 4 <= A; a += 4) {
+                t0 = _mm_add_epi64(t0, _mm_add_epi64(UNIT_X86(a), UNIT_X86(a + 1)));
+                t1 = _mm_add_epi64(t1, _mm_add_epi64(UNIT_X86(a + 2), UNIT_X86(a + 3)));
+            }
+            if (a + 2 <= A) { t0 = _mm_add_epi64(t0, _mm_add_epi64(UNIT_X86(a), UNIT_X86(a + 1))); a += 2; }
+            if (a < A) t1 = _mm_add_epi64(t1, UNIT_X86(a));
+        }
+    )
+    __m128i tot = _mm_add_epi64(t0, t1);
+    *a2 += (unsigned long long)(_mm_cvtsi128_si64(tot) + _mm_extract_epi64(tot, 1));
+}
+#else
+#define p2_v5 p2_v5_c
+#endif
+
+#if defined(__aarch64__)
+static void p2_v6(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    uint32x4_t tot = vdupq_n_u32(0);
+    SWEEP5L(load_masks6, 
+        {
+            uint16x8_t acc0 = vdupq_n_u16(0), acc1 = vdupq_n_u16(0);
+            int a = 0;
+            for (; a + 4 <= A; a += 4) {
+                acc0 = vpadalq_u8(acc0, vaddq_u8(vcntq_u8(UNIT_NEON(a)), vcntq_u8(UNIT_NEON(a + 1))));
+                acc1 = vpadalq_u8(acc1, vaddq_u8(vcntq_u8(UNIT_NEON(a + 2)), vcntq_u8(UNIT_NEON(a + 3))));
+            }
+            if (a + 2 <= A) {
+                acc0 = vpadalq_u8(acc0, vaddq_u8(vcntq_u8(UNIT_NEON(a)), vcntq_u8(UNIT_NEON(a + 1))));
+                a += 2;
+            }
+            if (a < A) acc1 = vpadalq_u8(acc1, vcntq_u8(UNIT_NEON(a)));
+            tot = vpadalq_u16(tot, vaddq_u16(acc0, acc1));
+        }
+    )
+    *a2 += vaddlvq_u32(tot);
+}
+#elif defined(HAVE_AVX512)
+static void p2_v6(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    __m128i t0 = _mm_setzero_si128(), t1 = _mm_setzero_si128();
+    SWEEP5L(load_masks6, 
+        {
+            int a = 0;
+            for (; a + 4 <= A; a += 4) {
+                t0 = _mm_add_epi64(t0, _mm_add_epi64(UNIT_X86(a), UNIT_X86(a + 1)));
+                t1 = _mm_add_epi64(t1, _mm_add_epi64(UNIT_X86(a + 2), UNIT_X86(a + 3)));
+            }
+            if (a + 2 <= A) { t0 = _mm_add_epi64(t0, _mm_add_epi64(UNIT_X86(a), UNIT_X86(a + 1))); a += 2; }
+            if (a < A) t1 = _mm_add_epi64(t1, UNIT_X86(a));
+        }
+    )
+    __m128i tot = _mm_add_epi64(t0, t1);
+    *a2 += (unsigned long long)(_mm_cvtsi128_si64(tot) + _mm_extract_epi64(tot, 1));
+}
+#else
+#define p2_v6 p2_v5_c
+#endif
+
+#if defined(__aarch64__)
+static void p2_v7(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    uint32x4_t tot = vdupq_n_u32(0);
+    SWEEP5L(load_masks7, 
+        {
+            uint16x8_t acc0 = vdupq_n_u16(0), acc1 = vdupq_n_u16(0);
+            int a = 0;
+            for (; a + 4 <= A; a += 4) {
+                acc0 = vpadalq_u8(acc0, vaddq_u8(vcntq_u8(UNIT_NEON(a)), vcntq_u8(UNIT_NEON(a + 1))));
+                acc1 = vpadalq_u8(acc1, vaddq_u8(vcntq_u8(UNIT_NEON(a + 2)), vcntq_u8(UNIT_NEON(a + 3))));
+            }
+            if (a + 2 <= A) {
+                acc0 = vpadalq_u8(acc0, vaddq_u8(vcntq_u8(UNIT_NEON(a)), vcntq_u8(UNIT_NEON(a + 1))));
+                a += 2;
+            }
+            if (a < A) acc1 = vpadalq_u8(acc1, vcntq_u8(UNIT_NEON(a)));
+            tot = vpadalq_u16(tot, vaddq_u16(acc0, acc1));
+        }
+    )
+    *a2 += vaddlvq_u32(tot);
+}
+#elif defined(HAVE_AVX512)
+static void p2_v7(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    __m128i t0 = _mm_setzero_si128(), t1 = _mm_setzero_si128();
+    SWEEP5L(load_masks7, 
+        {
+            int a = 0;
+            for (; a + 4 <= A; a += 4) {
+                t0 = _mm_add_epi64(t0, _mm_add_epi64(UNIT_X86(a), UNIT_X86(a + 1)));
+                t1 = _mm_add_epi64(t1, _mm_add_epi64(UNIT_X86(a + 2), UNIT_X86(a + 3)));
+            }
+            if (a + 2 <= A) { t0 = _mm_add_epi64(t0, _mm_add_epi64(UNIT_X86(a), UNIT_X86(a + 1))); a += 2; }
+            if (a < A) t1 = _mm_add_epi64(t1, UNIT_X86(a));
+        }
+    )
+    __m128i tot = _mm_add_epi64(t0, t1);
+    *a2 += (unsigned long long)(_mm_cvtsi128_si64(tot) + _mm_extract_epi64(tot, 1));
+}
+#else
+#define p2_v7 p2_v5_c
+#endif
+
+/* both answers from the two v5 kernels (for the tests) */
+static void solve_v7(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    unsigned long long x, y;
+    p1_v7(p, n, a1, &x);
+    p2_v7(p, n, &y, a2);
+}
+static void solve_v6(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    unsigned long long x, y;
+    p1_v6(p, n, a1, &x);
+    p2_v6(p, n, &y, a2);
+}
+static void solve_v5(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    unsigned long long x, y;
+    p1_v5(p, n, a1, &x);
+    p2_v5(p, n, &y, a2);
+}
+static void solve_v5_c(const uint8_t *p, size_t n, unsigned long long *a1, unsigned long long *a2)
+{
+    unsigned long long x, y;
+    p1_v5(p, n, a1, &x);
+    p2_v5_c(p, n, &y, a2);
+}
+
 /* ---- tests ---- */
 
 static int check(const char *name, solver f, const uint8_t *p, size_t n)
@@ -710,6 +1183,39 @@ static void tables_only(const uint8_t *p, size_t n, unsigned long long *a1, unsi
 int main(int argc, char **argv)
 {
     const char *path = argc > 1 ? argv[1] : "03/input.txt";
+#ifdef D03_ONLY_BUILD
+    /* santa tune: time one version's part 1 and part 2 kernels after checking both answers */
+    {
+        FILE *g = fopen(path, "rb");
+        if (!g) { perror(path); return 1; }
+        static uint8_t d[1 << 16] __attribute__((aligned(64)));
+        size_t nn = fread(d, 1, sizeof d - 1024, g);
+        fclose(g);
+        solver f1, f2;
+        const char *v = D03_ONLY_BUILD;
+#if defined(__aarch64__)
+        solver v4 = solve_sweep4_neon;
+#elif defined(HAVE_AVX512)
+        solver v4 = solve_sweep4_x86;
+#else
+        solver v4 = solve_sweep3;
+#endif
+        if (!strcmp(v, "v4")) { f1 = v4; f2 = v4; }
+        else if (!strcmp(v, "v5")) { f1 = p1_v5; f2 = p2_v5; }
+        else if (!strcmp(v, "v7")) { f1 = p1_v7; f2 = p2_v7; }
+        else { f1 = p1_v6; f2 = p2_v6; }
+        unsigned long long r1, r2, x1, x2, y1, y2;
+        solve_ref(d, nn, &r1, &r2);
+        f1(d, nn, &x1, &y1);
+        f2(d, nn, &y1, &x2);
+        if (x1 != r1 || x2 != r2) { printf("MISMATCH %s\n", v); return 1; }
+        printf("answers agree\n");
+        g_p = d; g_n = nn;
+        printf("part 1 us  %.3f\n", time_solver(f1) / 1000);
+        printf("part 2 us  %.3f\n", time_solver(f2) / 1000);
+        return 0;
+    }
+#endif
     FILE *f = fopen(path, "rb");
     if (!f) { perror(path); return 1; }
     static uint8_t data[1 << 16] __attribute__((aligned(64)));
@@ -730,12 +1236,23 @@ int main(int argc, char **argv)
         { "v3 sweep (x86, 128-bit)", solve_sweep3_x86 },
         { "v4 sweep (x86, 4 units/step)", solve_sweep4_x86 },
 #endif
+        { "v5 both kernels (C)", solve_v5_c },
+        { "v5 both kernels", solve_v5 },
+        { "v5 part 1 alone (masks)", p1_v5 },
+        { "v5 part 2 alone (sweep)", p2_v5 },
+        { "v6 both kernels", solve_v6 },
+        { "v6 part 1 alone", p1_v6 },
+        { "v6 part 2 alone", p2_v6 },
+        { "v7 both kernels", solve_v7 },
+        { "v7 part 1 alone", p1_v7 },
+        { "v7 part 2 alone", p2_v7 },
     };
     int ns = (int)(sizeof S / sizeof S[0]);
     unsigned long long a1, a2;
     solve_ref(data, n, &a1, &a2);
     printf("answers: part 1 %llu, part 2 %llu\n", a1, a2);
     for (int i = 1; i < ns; i++) {
+        if (S[i].f == p1_v5 || S[i].f == p2_v5 || S[i].f == p1_v6 || S[i].f == p2_v6 || S[i].f == p1_v7 || S[i].f == p2_v7) continue;   /* one answer each: tested through solve_v5 */
         if (!check(S[i].name, S[i].f, data, n) || !test_random(S[i].name, S[i].f)) return 1;
     }
     printf("tests: every version agrees with ref on the input and 400 random maps\n");

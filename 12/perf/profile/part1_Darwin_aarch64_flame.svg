@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="138" viewBox="0 0 1200 138" font-family="Verdana, sans-serif" font-size="11">
+<style>.f:hover rect{stroke:#000;stroke-width:0.5} text{pointer-events:none}</style>
+<rect width="1200" height="138" fill="#fafafa"/>
+<text x="600.0" y="22" font-size="16" text-anchor="middle">Day 12, part 1: repo_best_frozen (Darwin_aarch64)</text>
+<text x="10" y="126" font-size="11" fill="#555">width: instructions per call (total 8,632,849). Click a frame to zoom, the bottom bar to reset.</text>
+<g id="frames">
+<g class="f" data-x="10.000" data-w="1180.000" data-d="0" onclick="zoom(this)"><title>all
+8,632,849 instructions per call (100.00%)</title><rect x="10.000" y="81" width="1180.000" height="16" rx="2" fill="rgb(251,105,41)"/><text x="13.000" y="93" data-t="all">all</text></g>
+<g class="f" data-x="10.000" data-w="1180.000" data-d="1" onclick="zoom(this)"><title>bench_p1
+8,632,849 instructions per call (100.00%)</title><rect x="10.000" y="64" width="1180.000" height="16" rx="2" fill="rgb(237,130,45)"/><text x="13.000" y="76" data-t="bench_p1">bench_p1</text></g>
+<g class="f" data-x="10.000" data-w="547.360" data-d="2" onclick="zoom(this)"><title>build_cg11
+4,004,474 instructions per call (46.39%)</title><rect x="10.000" y="47" width="547.360" height="16" rx="2" fill="rgb(235,82,42)"/><text x="13.000" y="59" data-t="build_cg11">build_cg11</text></g>
+<g class="f" data-x="10.000" data-w="547.360" data-d="3" onclick="zoom(this)"><title>self (other lines)
+4,004,474 instructions per call (46.39%)</title><rect x="10.000" y="30" width="547.360" height="16" rx="2" fill="rgb(241,141,48)"/><text x="13.000" y="42" data-t="self (other lines)">self (other lines)</text></g>
+<g class="f" data-x="557.360" data-w="218.251" data-d="2" onclick="zoom(this)"><title>build_prog9
+1,596,717 instructions per call (18.50%)</title><rect x="557.360" y="47" width="218.251" height="16" rx="2" fill="rgb(221,117,75)"/><text x="560.360" y="59" data-t="build_prog9">build_prog9</text></g>
+<g class="f" data-x="557.360" data-w="218.251" data-d="3" onclick="zoom(this)"><title>self (other lines)
+1,596,717 instructions per call (18.50%)</title><rect x="557.360" y="30" width="218.251" height="16" rx="2" fill="rgb(241,141,48)"/><text x="560.360" y="42" data-t="self (other lines)">self (other lines)</text></g>
+<g class="f" data-x="775.611" data-w="39.384" data-d="2" onclick="zoom(this)"><title>cond_ok
+288,133 instructions per call (3.34%)</title><rect x="775.611" y="47" width="39.384" height="16" rx="2" fill="rgb(233,149,53)"/><text x="778.611" y="59" data-t="cond_ok">con..</text></g>
+<g class="f" data-x="775.611" data-w="39.384" data-d="3" onclick="zoom(this)"><title>self (other lines)
+288,133 instructions per call (3.34%)</title><rect x="775.611" y="30" width="39.384" height="16" rx="2" fill="rgb(241,141,48)"/><text x="778.611" y="42" data-t="self (other lines)">sel..</text></g>
+<g class="f" data-x="814.995" data-w="63.042" data-d="2" onclick="zoom(this)"><title>level0_v9
+461,212 instructions per call (5.34%)</title><rect x="814.995" y="47" width="63.042" height="16" rx="2" fill="rgb(239,131,57)"/><text x="817.995" y="59" data-t="level0_v9">level0..</text></g>
+<g class="f" data-x="814.995" data-w="63.042" data-d="3" onclick="zoom(this)"><title>self (other lines)
+461,212 instructions per call (5.34%)</title><rect x="814.995" y="30" width="63.042" height="16" rx="2" fill="rgb(241,141,48)"/><text x="817.995" y="42" data-t="self (other lines)">self (..</text></g>
+<g class="f" data-x="878.037" data-w="0.467" data-d="2" onclick="zoom(this)"><title>make_ways
+3,420 instructions per call (0.04%)</title><rect x="878.037" y="47" width="0.467" height="16" rx="2" fill="rgb(222,112,45)"/><text x="881.037" y="59" data-t="make_ways"></text></g>
+<g class="f" data-x="878.037" data-w="0.467" data-d="3" onclick="zoom(this)"><title>self (other lines)
+3,420 instructions per call (0.04%)</title><rect x="878.037" y="30" width="0.467" height="16" rx="2" fill="rgb(241,141,48)"/><text x="881.037" y="42" data-t="self (other lines)"></text></g>
+<g class="f" data-x="878.504" data-w="18.977" data-d="2" onclick="zoom(this)"><title>needs_v9
+138,834 instructions per call (1.61%)</title><rect x="878.504" y="47" width="18.977" height="16" rx="2" fill="rgb(238,65,51)"/><text x="881.504" y="59" data-t="needs_v9"></text></g>
+<g class="f" data-x="878.504" data-w="18.977" data-d="3" onclick="zoom(this)"><title>self (other lines)
+138,834 instructions per call (1.61%)</title><rect x="878.504" y="30" width="18.977" height="16" rx="2" fill="rgb(241,141,48)"/><text x="881.504" y="42" data-t="self (other lines)"></text></g>
+<g class="f" data-x="897.481" data-w="20.669" data-d="2" onclick="zoom(this)"><title>parse_fast
+151,213 instructions per call (1.75%)</title><rect x="897.481" y="47" width="20.669" height="16" rx="2" fill="rgb(244,158,69)"/><text x="900.481" y="59" data-t="parse_fast"></text></g>
+<g class="f" data-x="897.481" data-w="20.669" data-d="3" onclick="zoom(this)"><title>self (other lines)
+151,213 instructions per call (1.75%)</title><rect x="897.481" y="30" width="20.669" height="16" rx="2" fill="rgb(241,141,48)"/><text x="900.481" y="42" data-t="self (other lines)"></text></g>
+<g class="f" data-x="918.150" data-w="268.366" data-d="2" onclick="zoom(this)"><title>prog_room
+1,963,359 instructions per call (22.74%)</title><rect x="918.150" y="47" width="268.366" height="16" rx="2" fill="rgb(223,125,65)"/><text x="921.150" y="59" data-t="prog_room">prog_room</text></g>
+<g class="f" data-x="918.150" data-w="268.366" data-d="3" onclick="zoom(this)"><title>self (other lines)
+1,963,359 instructions per call (22.74%)</title><rect x="918.150" y="30" width="268.366" height="16" rx="2" fill="rgb(241,141,48)"/><text x="921.150" y="42" data-t="self (other lines)">self (other lines)</text></g>
+<g class="f" data-x="1186.516" data-w="3.484" data-d="2" onclick="zoom(this)"><title>self (other lines)
+25,487 instructions per call (0.30%)</title><rect x="1186.516" y="47" width="3.484" height="16" rx="2" fill="rgb(241,141,48)"/><text x="1189.516" y="59" data-t="self (other lines)"></text></g>
+</g>
+<script><![CDATA[
+var W = 1200, PAD = 10;
+function fit(g, x, w) {
+  var t = g.querySelector('text'), s = t.getAttribute('data-t');
+  var n = Math.floor((w - 6) / 6.5);
+  t.textContent = n < 3 ? '' : (s.length > n ? s.slice(0, n - 2) + '..' : s);
+  t.setAttribute('x', x + 3);
+}
+function draw(x0, w0, d0) {
+  var gs = document.querySelectorAll('#frames g');
+  for (var i = 0; i < gs.length; i++) {
+    var g = gs[i], x = +g.dataset.x, w = +g.dataset.w, d = +g.dataset.d, r = g.querySelector('rect');
+    var inside = x >= x0 - 1e-6 && x + w <= x0 + w0 + 1e-6;
+    if (d >= d0 && !inside) { g.style.display = 'none'; continue; }
+    g.style.display = '';
+    var k = (W - 2 * PAD) / w0, nx = d < d0 ? PAD : PAD + (x - x0) * k, nw = d < d0 ? W - 2 * PAD : w * k;
+    r.setAttribute('x', nx); r.setAttribute('width', Math.max(nw, 0));
+    r.style.opacity = d < d0 ? 0.5 : 1;
+    fit(g, nx, nw);
+  }
+}
+function zoom(g) { draw(+g.dataset.x, +g.dataset.w, +g.dataset.d); }
+draw(PAD, W - 2 * PAD, 0);
+]]></script>
+</svg>

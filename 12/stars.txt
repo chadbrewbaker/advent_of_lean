@@ -1,0 +1,25 @@
+# The 23 stars before the last one: day, part, answer. AI-assisted (Claude), human review required.
+# Each answer is the one in that day's README (and its Lean theorem or C program).
+1 1 51261734
+1 2 317759715
+2 1 3690
+2 2 6115
+3 1 314
+3 2 1596
+4 1 8001
+4 2 1597
+5 1 23672
+5 2 40676585
+6 1 943
+6 2 43,58
+7 1 17845,13930
+7 2 11957,19491
+8 1 dqgcpfcbfqgcbvdq
+8 2 pfvdqgbcpfvdqqfb
+9 1 7917554176
+9 2 8650695882
+10 1 37021630464
+10 2 677055600
+11 1 22731085
+11 2 143417555920076
+12 1 999931864271214

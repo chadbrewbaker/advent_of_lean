@@ -1,0 +1,36 @@
+bench/day12/solutions/../frozen/repo_best.Darwin_aarch64.s: 862 blocks, 4429 instruction lines
+12/input.txt: part 1, 1000 calls, answers right
+annotated: .lake/tmp/bench/profile/day12-repo_best_frozen/repo_best.Darwin_aarch64.s.counts
+
+instructions executed per call: 8,632,849
+
+by function (instructions per call):
+       4,004,474   46.4%  _build_cg11  (repo_best.Darwin_aarch64.s)
+       1,963,359   22.7%  _prog_room  (repo_best.Darwin_aarch64.s)
+       1,596,717   18.5%  _build_prog9  (repo_best.Darwin_aarch64.s)
+         461,212    5.3%  _level0_v9  (repo_best.Darwin_aarch64.s)
+         288,133    3.3%  _cond_ok  (repo_best.Darwin_aarch64.s)
+         151,213    1.8%  _parse_fast  (repo_best.Darwin_aarch64.s)
+         138,834    1.6%  _needs_v9  (repo_best.Darwin_aarch64.s)
+          25,487    0.3%  _bench_p1  (repo_best.Darwin_aarch64.s)
+           3,420    0.0%  _make_ways  (repo_best.Darwin_aarch64.s)
+
+hottest lines (executions per call):
+      49,441.0  repo_best.Darwin_aarch64.s:5817  str	x0, [x9, x11, lsl #3]
+      49,441.0  repo_best.Darwin_aarch64.s:5818  mov	x4, x1
+      49,441.0  repo_best.Darwin_aarch64.s:5819  mov	x11, x17
+      49,441.0  repo_best.Darwin_aarch64.s:5820  cmp	x17, x10
+      49,441.0  repo_best.Darwin_aarch64.s:5821  b.eq	LBB9_11
+      49,441.0  repo_best.Darwin_aarch64.s:5825  ldrsw	x0, [x13, x11, lsl #2]
+      49,441.0  repo_best.Darwin_aarch64.s:5826  add	x17, x11, #1
+      49,441.0  repo_best.Darwin_aarch64.s:5827  ldr	w1, [x14, x17, lsl #2]
+      49,441.0  repo_best.Darwin_aarch64.s:5828  cmp	w4, w1
+      49,441.0  repo_best.Darwin_aarch64.s:5829  b.ge	LBB9_2
+      48,980.0  repo_best.Darwin_aarch64.s:5891  add	x10, x10, #16
+      48,980.0  repo_best.Darwin_aarch64.s:5892  subs	x11, x11, #1
+      48,980.0  repo_best.Darwin_aarch64.s:5893  b.eq	LBB9_20
+      48,980.0  repo_best.Darwin_aarch64.s:5895  ldr	w13, [x10, #12]
+      48,980.0  repo_best.Darwin_aarch64.s:5896  ldrsw	x12, [x10, #4]
+      48,980.0  repo_best.Darwin_aarch64.s:5897  ldr	x12, [x9, x12, lsl #3]
+folded stacks: .lake/tmp/bench/profile/day12-repo_best_frozen/flame.folded (9 stacks, 8,632,849 instructions per call)
+flame graph: .lake/tmp/bench/profile/day12-repo_best_frozen/flame.svg (19 frames)

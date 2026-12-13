@@ -41,17 +41,17 @@ x the measured clock. Lower is better; see `bench/README.md` to add a solution.
 
 | solution | author | Darwin aarch64 Apple M2 Ultra same | fresh | Linux aarch64 Apple aarch64 VM same | fresh | Linux x86 64 Intel R Xeon R Processor 2 10GHz same | fresh |
 |---|---|---:|---:|---:|---:|---:|---:|
-| repo_best | advent_of_lean | 209,010 |  | 206,386 |  | 319,289 |  |
-| repo_best_frozen | advent_of_lean | 209,011 |  | 203,859 |  | 264,336 |  |
-| ref | advent_of_lean | 41,354,516 |  | 25,103,431 |  | 41,111,913 |  |
+| repo_best | advent_of_lean | 19,021 | 18,400 | 206,386 |  | 319,289 |  |
+| repo_best_frozen | advent_of_lean | 19,030 | 18,520 | 25,381 | 26,162 | 264,336 |  |
+| ref | advent_of_lean | 41,837,070 | 43,271,886 | 25,103,431 |  | 41,111,913 |  |
 
 ## Day 3, part 2
 
 | solution | author | Darwin aarch64 Apple M2 Ultra same | fresh | Linux aarch64 Apple aarch64 VM same | fresh | Linux x86 64 Intel R Xeon R Processor 2 10GHz same | fresh |
 |---|---|---:|---:|---:|---:|---:|---:|
-| repo_best_frozen | advent_of_lean | 208,870 |  | 203,843 |  | 265,571 |  |
-| repo_best | advent_of_lean | 208,993 |  | 204,639 |  | 267,827 |  |
-| ref | advent_of_lean | 41,370,894 |  | 25,286,292 |  | 41,055,767 |  |
+| repo_best_frozen | advent_of_lean | 169,217 | 197,486 | 169,448 | 204,524 | 265,571 |  |
+| repo_best | advent_of_lean | 171,437 | 198,401 | 204,639 |  | 267,827 |  |
+| ref | advent_of_lean | 41,851,183 | 43,211,200 | 25,286,292 |  | 41,055,767 |  |
 
 ## Day 4, part 1
 
@@ -164,3 +164,19 @@ x the measured clock. Lower is better; see `bench/README.md` to add a solution.
 | repo_best_frozen | advent_of_lean | 58,166 | 16,052 | 101,064 | 23,460 |
 | repo_best | advent_of_lean | 58,426 | 15,989 |  |  |
 | ref | advent_of_lean | 53,864,946 | 52,005,070 |  |  |
+
+## Day 12, part 1
+
+| solution | author | Darwin aarch64 Apple M2 Ultra same | fresh | Linux aarch64 Apple aarch64 VM same | fresh | Linux x86 64 Intel R Xeon R Processor 2 30GHz same | fresh |
+|---|---|---:|---:|---:|---:|---:|---:|
+| repo_best | advent_of_lean | 3,719,282 | 31,142,838 |  |  | 5,402,225 | 42,667,528 |
+| repo_best_frozen | advent_of_lean | 3,723,877 | 31,143,825 | 3,818,266 | 31,217,382 | 5,717,016 | 45,367,542 |
+| ref | advent_of_lean | 2,639,227,802 | 2,630,575,530 |  |  | 2,761,811,707 | 2,779,146,802 |
+
+## Day 12, part 2
+
+| solution | author | Darwin aarch64 Apple M2 Ultra same | fresh | Linux aarch64 Apple aarch64 VM same | fresh | Linux x86 64 Intel R Xeon R Processor 2 30GHz same | fresh |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ref | advent_of_lean | 3 | 3 |  |  | 10 | 10 |
+| repo_best | advent_of_lean | 3 | 3 |  |  | 9 | 9 |
+| repo_best_frozen | advent_of_lean | 3 | 3 | 3 | 3 | 10 | 10 |
